@@ -2,15 +2,15 @@ calib-orden-h264.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b
 calib-video.264	ok fotogramas=10 64x48 huella=1698cd30ea3ce193fafcc25219f5a9325bd0b03989bf7b81343be71542fd4a0b
 cod-amf.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 cod-d3d12va.264	ok fotogramas=1 640x346 huella=7990e9d8e9f378cb3f2d3b06b60d470dae886ff695b43076e74bc00f7ec0c7c7
-cod-entrelazado.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+cod-entrelazado.264	ok fotogramas=60 640x352 huella=10d9183093154a3a58d63dae83be7304d1c5f72856e397a42e9a36827b475bd8
 cod-mediafoundation.264	ok fotogramas=60 640x346 huella=0d5f2049229fad5a636e7c31f77808dcdb716e7f487ce42a41f172ed5e922d7b
 cod-nvenc.264	ok fotogramas=60 640x346 huella=792e60c772de8cf77f049c2c05ee4718f2975f6bb4e6d85bf12f74041ac8b07c
 cod-qsv.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 cod-vulkan.264	ok fotogramas=60 640x352 huella=0dd38acfb591054297ccb3c1d042a7ec2c69941213e7f3a2985be28238e0942b
-cod-x264-10bit.264	rechazo motivo=Unsupported("bit_depth_>_8")
+cod-x264-10bit.264	ok fotogramas=60 640x346 huella=2170b1ae2123936286874a6635f20a0f7afdffe99cfd3bdea6fb7f0820ea7e20
 cod-x264-16refs.264	ok fotogramas=60 640x346 huella=5dfb0a36960f5155d7bc3fbb84a5c1a52e8abd6b8b0c8b75c51862a65f26a1e9
-cod-x264-422.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-cod-x264-444.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+cod-x264-422.264	ok fotogramas=60 640x346 huella=6412d7dc51dbd3ba09780e0a6c1449ea27857700813885e5f0cdeb6d988023a2
+cod-x264-444.264	ok fotogramas=60 640x346 huella=700902fff9b1a53c669205c10e090823667eb9a44c4c9f5ebdbd5cc7574d0b95
 cod-x264-8cortes.264	ok fotogramas=60 640x346 huella=98923ed28b8fafa3fc9cd46070ee518c15e0ab4e3a7c6d18e210fc3977dc426e
 cod-x264-baseline.264	ok fotogramas=60 640x346 huella=b8aee4e362ffd647c59156eda8f294308f6f77de5746fe46481484b3afe00c5b
 cod-x264-bpiramide-normal.264	ok fotogramas=60 640x346 huella=40685fcc785957f8903fe5c55b6d7064b72eef9479a8e400512c3e54284331ac
@@ -25,7 +25,7 @@ cod-x264-matrices-escala.264	ok fotogramas=60 640x346 huella=0f8eaede3a87994c973
 cod-x264-rango-completo.264	ok fotogramas=60 640x346 huella=06f52163d9ff7a75bc3d38424bfeb9cf17dec927e37a1ac6f9b3fbac8d4a4687
 cod-x264-recorte-impar.264	ok fotogramas=60 638x358 huella=24ee3e61352f38c55990b02184c1677374a95c2860f1fc07cc65f7f536a76cd7
 cod-x264-sin-8x8dct.264	ok fotogramas=60 640x346 huella=6d6e5a81199d108206b033c7790592a30adcbee44bfc4e5a671faf22e9895f00
-cod-x264-sin-perdidas.264	rechazo motivo=Unsupported("transform-bypass_(lossless)_macroblock")
+cod-x264-sin-perdidas.264	ok fotogramas=60 640x346 huella=41ed8a88c9e312acd7f1a08899d821dcff131425e255bbb3874849698ef47826
 cod-x264-weightb-weightp.264	ok fotogramas=60 640x346 huella=7e68c65fe9141707af1ca44c66137a9acc6e6a6cd0c0ce8dcce811ba7a58657e
 real-bf0.264	ok fotogramas=120 1280x690 huella=e1210b63dc3eb6282839f35aa29cd1856e300cc1417af76b5f641bb76dcaf99e
 real-bf3main.264	ok fotogramas=120 1280x690 huella=dae0ef13a70d7b374654e6f3347ed7e5a34d0c9202f4aea0212fbe8339d02f6f
@@ -53,8 +53,8 @@ uit-CABA3_SVA_B.264	ok fotogramas=33 176x144 huella=d7818f876ab1afc5cf4932941ef0
 uit-CABA3_Sony_C.264	ok fotogramas=300 176x144 huella=6cecfeacc4a52e11dd27badef0882043eb4980bca14e32eead08694bbbdf4896
 uit-CABA3_TOSHIBA_E.264	ok fotogramas=300 176x144 huella=3dd6454531b1e92bc796110fcfe69b1eee95a2dd58ae95c6e5ba97ae099518c2
 uit-CABACI3_Sony_B.264	ok fotogramas=300 176x144 huella=c203a0d90d2d41c85ed95a75aa03a2fb69dd7ca8b893f1fdcf39661d00af6bd0
-uit-CABAST3_Sony_E.264	rechazo motivo=Unsupported("B_without_references")
-uit-CABASTBR3_Sony_B.264	rechazo motivo=Unsupported("B_without_references")
+uit-CABAST3_Sony_E.264	ok fotogramas=25 352x288 huella=837e597af141b9e3475491c97ecfcbe0dd63a2dbd05bd8facb9b1da6d0958e54
+uit-CABASTBR3_Sony_B.264	ok fotogramas=25 352x288 huella=785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69
 uit-CACQP3_Sony_D.264	ok fotogramas=50 176x144 huella=cb75caf4271c78f70b1b315465bdfbe2f85178fb8e289626489c23b51f908c00
 uit-CANL1_SVA_B.264	ok fotogramas=17 176x144 huella=cf465778bdbdcb5fa59b2b85e945822c44bd78f10fc2608fcb10258933744037
 uit-CANL1_Sony_E.264	ok fotogramas=50 176x144 huella=40aaa20a4229228c6c5b9c15a27add985078a07cbaaac6a47967cc74e78fd06b
@@ -80,11 +80,12 @@ uit-CVSE2_Sony_B.264	ok fotogramas=278 176x144 huella=557249b0a37406a9b6a2034c44
 uit-CVSE3_Sony_H.264	ok fotogramas=278 176x144 huella=7fd988d955d910bcbd83ff71a03c8af5de9464fff8f5a52083aa3e8fa3b157ed
 uit-CVSEFDFT3_Sony_E.264	ok fotogramas=200 176x144 huella=5afbb5e9ad618e2f4610d9f45ae6ca6480e80f181912d62287d23f708dc00fc2
 uit-CVWP1_TOSHIBA_E.264	ok fotogramas=90 352x288 huella=520845befb96da799a75a811cd3392b2ddaa558a20606b55cfb7d5553b2f5989
-uit-CVWP2_TOSHIBA_E.264	rechazo motivo=Unsupported("explicit_B_weighted_prediction")
+uit-CVWP2_TOSHIBA_E.264	ok fotogramas=90 352x288 huella=33de403fa82d429124757614417fef90e4842ac058d1417f788cb2b33919a30b
 uit-CVWP3_TOSHIBA_E.264	ok fotogramas=90 352x288 huella=9404d6b9c2df6b9ae4ca27d4082ecf3753fd4857dc59eaad27e77bc25e119b98
 uit-CVWP5_TOSHIBA_E.264	ok fotogramas=90 352x288 huella=b8db8ec30a6b2ded0ed20d4b1cd79fa867bd524b133c20d1e578ed530057df7f
-uit-FM1_BT_B.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-uit-FM1_FT_E.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+uit-FM1_BT_B.264	ok fotogramas=400 176x144 huella=c7878de59a99874ecbae9346692ae153c3710d556d951c6304da431d82b15855
+uit-FM1_FT_E.264	ok fotogramas=300 176x144 huella=93e5711da86e607aeb595f5da8bc598a465c45b6b7d8469cd393479c950196b9
+uit-FM2_SVA_C.264	ok fotogramas=17 176x144 huella=6bac98e83251baa84ae611fb319890510bfe9e7089a9f65d1afd7351c247dbf7
 uit-FRExt1_Panasonic_D.264	ok fotogramas=8 352x288 huella=eed20ebf06fd1494c67e1ed3fc8264faef39bf50ce4f6604017ad079a46fcaa6
 uit-FRExt3_Panasonic_E.264	ok fotogramas=11 352x288 huella=0a17cbd91582323d0f84a8befdf5473ec1095548c132a9f969aae2513cdd5a87
 uit-HCAFR1_HHI_C.264	ok fotogramas=10 352x288 huella=0df5e4159c0eb2cf35887bed1a360b07f5eac989ec55d2f39055a62f9f7ed853
@@ -230,20 +231,20 @@ base-bytes-96.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macro
 base-bytes-97.264	rechazo motivo=Truncated
 base-bytes-98.264	rechazo motivo=Truncated
 base-bytes-99.264	rechazo motivo=Unsupported("B-slice_/_invalid_sub_mb_type")
-base-cabecera-1.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+base-cabecera-1.264	rechazo motivo=Truncated
 base-cabecera-10.264	rechazo motivo=Truncated
-base-cabecera-100.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+base-cabecera-100.264	rechazo motivo=Truncated
 base-cabecera-11.264	rechazo motivo=Truncated
-base-cabecera-12.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-12.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
 base-cabecera-13.264	rechazo motivo=Truncated
-base-cabecera-14.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-14.264	rechazo motivo=MissingParameterSet
 base-cabecera-15.264	rechazo motivo=Truncated
 base-cabecera-16.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
 base-cabecera-17.264	rechazo motivo=Truncated
-base-cabecera-18.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-18.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-19.264	rechazo motivo=Truncated
-base-cabecera-2.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-20.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+base-cabecera-2.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+base-cabecera-20.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 base-cabecera-21.264	rechazo motivo=Truncated
 base-cabecera-22.264	rechazo motivo=MissingParameterSet
 base-cabecera-23.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
@@ -253,14 +254,14 @@ base-cabecera-26.264	rechazo motivo=Truncated
 base-cabecera-27.264	rechazo motivo=Truncated
 base-cabecera-28.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 base-cabecera-29.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
-base-cabecera-3.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-30.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-3.264	rechazo motivo=MissingParameterSet
+base-cabecera-30.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-31.264	rechazo motivo=Truncated
-base-cabecera-32.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-base-cabecera-33.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-32.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+base-cabecera-33.264	rechazo motivo=Truncated
 base-cabecera-34.264	rechazo motivo=Truncated
 base-cabecera-35.264	rechazo motivo=Truncated
-base-cabecera-36.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-36.264	rechazo motivo=Truncated
 base-cabecera-37.264	rechazo motivo=Truncated
 base-cabecera-38.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 base-cabecera-39.264	rechazo motivo=Unsupported("crop_exceeds_frame")
@@ -270,10 +271,10 @@ base-cabecera-41.264	rechazo motivo=Truncated
 base-cabecera-42.264	rechazo motivo=Truncated
 base-cabecera-43.264	rechazo motivo=MissingParameterSet
 base-cabecera-44.264	rechazo motivo=Truncated
-base-cabecera-45.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-45.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-46.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 base-cabecera-47.264	rechazo motivo=Truncated
-base-cabecera-48.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-48.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-49.264	rechazo motivo=Truncated
 base-cabecera-5.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 base-cabecera-50.264	rechazo motivo=MissingParameterSet
@@ -283,53 +284,53 @@ base-cabecera-53.264	rechazo motivo=Truncated
 base-cabecera-54.264	rechazo motivo=MissingParameterSet
 base-cabecera-55.264	rechazo motivo=Truncated
 base-cabecera-56.264	rechazo motivo=Truncated
-base-cabecera-57.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-57.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-58.264	rechazo motivo=Truncated
 base-cabecera-59.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
 base-cabecera-6.264	rechazo motivo=Truncated
-base-cabecera-60.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-60.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-61.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 base-cabecera-62.264	rechazo motivo=Truncated
 base-cabecera-63.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-base-cabecera-64.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-64.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-65.264	rechazo motivo=Truncated
-base-cabecera-66.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-67.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-66.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+base-cabecera-67.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 base-cabecera-68.264	rechazo motivo=MissingParameterSet
 base-cabecera-69.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 base-cabecera-7.264	rechazo motivo=Truncated
-base-cabecera-70.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-71.264	rechazo motivo=Unsupported("SP/SI_slices")
+base-cabecera-70.264	rechazo motivo=Truncated
+base-cabecera-71.264	rechazo motivo=MissingParameterSet
 base-cabecera-72.264	rechazo motivo=Truncated
 base-cabecera-73.264	rechazo motivo=MissingParameterSet
 base-cabecera-74.264	rechazo motivo=MissingParameterSet
 base-cabecera-75.264	rechazo motivo=Truncated
-base-cabecera-76.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-77.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-78.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-79.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-76.264	rechazo motivo=Truncated
+base-cabecera-77.264	rechazo motivo=MissingParameterSet
+base-cabecera-78.264	rechazo motivo=MissingParameterSet
+base-cabecera-79.264	rechazo motivo=Truncated
 base-cabecera-8.264	rechazo motivo=Truncated
 base-cabecera-80.264	rechazo motivo=Truncated
 base-cabecera-81.264	rechazo motivo=Truncated
-base-cabecera-82.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-82.264	rechazo motivo=Unsupported("inter_without_reference")
 base-cabecera-83.264	rechazo motivo=Truncated
 base-cabecera-84.264	rechazo motivo=Truncated
-base-cabecera-85.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-85.264	rechazo motivo=Truncated
 base-cabecera-86.264	rechazo motivo=Truncated
 base-cabecera-87.264	rechazo motivo=MissingParameterSet
 base-cabecera-88.264	rechazo motivo=Truncated
-base-cabecera-89.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-base-cabecera-9.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-90.264	rechazo motivo=Unsupported("SP/SI_slices")
-base-cabecera-91.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-base-cabecera-92.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+base-cabecera-89.264	rechazo motivo=Truncated
+base-cabecera-9.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+base-cabecera-90.264	rechazo motivo=Unsupported("invalid_slice_type")
+base-cabecera-91.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
+base-cabecera-92.264	rechazo motivo=Unsupported("inter_without_reference")
 base-cabecera-93.264	rechazo motivo=Truncated
-base-cabecera-94.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-94.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-95.264	rechazo motivo=MissingParameterSet
 base-cabecera-96.264	rechazo motivo=Truncated
-base-cabecera-97.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+base-cabecera-97.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 base-cabecera-98.264	rechazo motivo=Truncated
-base-cabecera-99.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+base-cabecera-99.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 base-duplicar-1.264	rechazo motivo=Truncated
 base-duplicar-10.264	rechazo motivo=Truncated
 base-duplicar-100.264	rechazo motivo=Truncated
@@ -455,7 +456,7 @@ base-truncar-28.264	rechazo motivo=Truncated
 base-truncar-29.264	rechazo motivo=Truncated
 base-truncar-3.264	rechazo motivo=Truncated
 base-truncar-30.264	rechazo motivo=Truncated
-base-truncar-31.264	ok fotogramas=23 320x172 huella=ee87d3b40773b631e927c481083f537cb7b1a7e060d1803a54e0ec57c8c72c56
+base-truncar-31.264	rechazo motivo=Truncated
 base-truncar-32.264	rechazo motivo=Truncated
 base-truncar-33.264	rechazo motivo=Truncated
 base-truncar-34.264	rechazo motivo=Truncated
@@ -484,8 +485,8 @@ base-truncar-54.264	rechazo motivo=Truncated
 base-truncar-55.264	rechazo motivo=Truncated
 base-truncar-56.264	rechazo motivo=Truncated
 base-truncar-57.264	rechazo motivo=Truncated
-base-truncar-58.264	ok fotogramas=2 320x172 huella=ee7e192498e4097dca852854065cda4063d48c4576759b6423ddcb6352bf2157
-base-truncar-59.264	ok fotogramas=13 320x172 huella=87fcda37b9a1a507895698db290fadde168ad94e579f3dfa34f8c2be6b416ac9
+base-truncar-58.264	rechazo motivo=Truncated
+base-truncar-59.264	rechazo motivo=Truncated
 base-truncar-6.264	rechazo motivo=Truncated
 base-truncar-60.264	rechazo motivo=Truncated
 base-truncar-61.264	rechazo motivo=Truncated
@@ -504,7 +505,7 @@ base-truncar-72.264	rechazo motivo=Truncated
 base-truncar-73.264	rechazo motivo=Truncated
 base-truncar-74.264	rechazo motivo=Truncated
 base-truncar-75.264	rechazo motivo=Truncated
-base-truncar-76.264	ok fotogramas=27 320x172 huella=334a1754750242102c99077df780a98d825e580ffabcd3adc32a9530d968568f
+base-truncar-76.264	rechazo motivo=Truncated
 base-truncar-77.264	rechazo motivo=Truncated
 base-truncar-78.264	rechazo motivo=Truncated
 base-truncar-79.264	rechazo motivo=Truncated
@@ -519,10 +520,10 @@ base-truncar-86.264	rechazo motivo=Truncated
 base-truncar-87.264	rechazo motivo=Truncated
 base-truncar-88.264	rechazo motivo=Truncated
 base-truncar-89.264	rechazo motivo=Truncated
-base-truncar-9.264	ok fotogramas=17 320x172 huella=c39020d7c1a2a037c4b2633d269bc2a5417dc6096f08bebe6c19278f3fc44a6e
+base-truncar-9.264	rechazo motivo=Truncated
 base-truncar-90.264	rechazo motivo=Truncated
 base-truncar-91.264	rechazo motivo=Truncated
-base-truncar-92.264	ok fotogramas=26 320x172 huella=8144e088bf0fa41b1468ba917916c243c5d08528b70df595c9f521f77a2fe6e1
+base-truncar-92.264	rechazo motivo=Truncated
 base-truncar-93.264	rechazo motivo=Truncated
 base-truncar-94.264	rechazo motivo=Truncated
 base-truncar-95.264	rechazo motivo=Truncated
@@ -537,24 +538,24 @@ high-b-bytes-11.264	rechazo motivo=Truncated
 high-b-bytes-12.264	rechazo motivo=Truncated
 high-b-bytes-13.264	rechazo motivo=Truncated
 high-b-bytes-14.264	rechazo motivo=Truncated
-high-b-bytes-15.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-bytes-16.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-15.264	rechazo motivo=Truncated
+high-b-bytes-16.264	rechazo motivo=Truncated
 high-b-bytes-17.264	rechazo motivo=Truncated
 high-b-bytes-18.264	rechazo motivo=Truncated
 high-b-bytes-19.264	rechazo motivo=Truncated
 high-b-bytes-2.264	rechazo motivo=Truncated
 high-b-bytes-20.264	rechazo motivo=Truncated
-high-b-bytes-21.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-21.264	rechazo motivo=Truncated
 high-b-bytes-22.264	rechazo motivo=Truncated
 high-b-bytes-23.264	rechazo motivo=Truncated
 high-b-bytes-24.264	rechazo motivo=Truncated
 high-b-bytes-25.264	rechazo motivo=Truncated
-high-b-bytes-26.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-26.264	rechazo motivo=Truncated
 high-b-bytes-27.264	rechazo motivo=Truncated
 high-b-bytes-28.264	rechazo motivo=Truncated
 high-b-bytes-29.264	rechazo motivo=Truncated
 high-b-bytes-3.264	rechazo motivo=Truncated
-high-b-bytes-30.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-30.264	rechazo motivo=Truncated
 high-b-bytes-31.264	rechazo motivo=Truncated
 high-b-bytes-32.264	rechazo motivo=Truncated
 high-b-bytes-33.264	rechazo motivo=Truncated
@@ -562,7 +563,7 @@ high-b-bytes-34.264	rechazo motivo=Truncated
 high-b-bytes-35.264	rechazo motivo=Truncated
 high-b-bytes-36.264	rechazo motivo=Truncated
 high-b-bytes-37.264	rechazo motivo=Truncated
-high-b-bytes-38.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-38.264	rechazo motivo=Truncated
 high-b-bytes-39.264	rechazo motivo=Truncated
 high-b-bytes-4.264	rechazo motivo=Truncated
 high-b-bytes-40.264	rechazo motivo=Truncated
@@ -571,19 +572,19 @@ high-b-bytes-42.264	ok fotogramas=30 320x172 huella=bbac37bb95cc1dd96a50385301a6
 high-b-bytes-43.264	rechazo motivo=Truncated
 high-b-bytes-44.264	rechazo motivo=Truncated
 high-b-bytes-45.264	rechazo motivo=Truncated
-high-b-bytes-46.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-46.264	rechazo motivo=Truncated
 high-b-bytes-47.264	rechazo motivo=Truncated
 high-b-bytes-48.264	rechazo motivo=Truncated
 high-b-bytes-49.264	rechazo motivo=Truncated
-high-b-bytes-5.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-bytes-50.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-5.264	rechazo motivo=Truncated
+high-b-bytes-50.264	rechazo motivo=Truncated
 high-b-bytes-51.264	ok fotogramas=30 320x172 huella=7c5ba64bb7a84145fa40a79bce5cea52e85fb53f549d3cf602fc6d179bbda437
 high-b-bytes-52.264	rechazo motivo=Truncated
 high-b-bytes-53.264	rechazo motivo=Truncated
 high-b-bytes-54.264	rechazo motivo=Truncated
 high-b-bytes-55.264	rechazo motivo=Truncated
 high-b-bytes-56.264	rechazo motivo=Truncated
-high-b-bytes-57.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-57.264	rechazo motivo=Truncated
 high-b-bytes-58.264	rechazo motivo=Truncated
 high-b-bytes-59.264	rechazo motivo=Truncated
 high-b-bytes-6.264	rechazo motivo=Truncated
@@ -591,18 +592,18 @@ high-b-bytes-60.264	rechazo motivo=Truncated
 high-b-bytes-61.264	rechazo motivo=Truncated
 high-b-bytes-62.264	rechazo motivo=Truncated
 high-b-bytes-63.264	rechazo motivo=Truncated
-high-b-bytes-64.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-64.264	rechazo motivo=Truncated
 high-b-bytes-65.264	rechazo motivo=Truncated
 high-b-bytes-66.264	rechazo motivo=Truncated
 high-b-bytes-67.264	rechazo motivo=Truncated
-high-b-bytes-68.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-bytes-69.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-68.264	rechazo motivo=Truncated
+high-b-bytes-69.264	rechazo motivo=Truncated
 high-b-bytes-7.264	rechazo motivo=Truncated
-high-b-bytes-70.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-70.264	rechazo motivo=Truncated
 high-b-bytes-71.264	rechazo motivo=Truncated
 high-b-bytes-72.264	rechazo motivo=Truncated
 high-b-bytes-73.264	rechazo motivo=Truncated
-high-b-bytes-74.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-74.264	rechazo motivo=Truncated
 high-b-bytes-75.264	rechazo motivo=Truncated
 high-b-bytes-76.264	rechazo motivo=Truncated
 high-b-bytes-77.264	rechazo motivo=Truncated
@@ -612,7 +613,7 @@ high-b-bytes-8.264	rechazo motivo=Truncated
 high-b-bytes-80.264	rechazo motivo=Truncated
 high-b-bytes-81.264	rechazo motivo=Truncated
 high-b-bytes-82.264	rechazo motivo=Truncated
-high-b-bytes-83.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-83.264	rechazo motivo=Truncated
 high-b-bytes-84.264	rechazo motivo=Truncated
 high-b-bytes-85.264	rechazo motivo=Truncated
 high-b-bytes-86.264	rechazo motivo=Truncated
@@ -628,113 +629,113 @@ high-b-bytes-94.264	rechazo motivo=Truncated
 high-b-bytes-95.264	rechazo motivo=Truncated
 high-b-bytes-96.264	rechazo motivo=Truncated
 high-b-bytes-97.264	rechazo motivo=Truncated
-high-b-bytes-98.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-bytes-98.264	rechazo motivo=Truncated
 high-b-bytes-99.264	rechazo motivo=Truncated
-high-b-cabecera-1.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-high-b-cabecera-10.264	rechazo motivo=Unsupported("bit_depth_>_8")
-high-b-cabecera-100.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+high-b-cabecera-1.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+high-b-cabecera-10.264	rechazo motivo=Truncated
+high-b-cabecera-100.264	rechazo motivo=Truncated
 high-b-cabecera-11.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-high-b-cabecera-12.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-13.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+high-b-cabecera-12.264	rechazo motivo=MissingParameterSet
+high-b-cabecera-13.264	rechazo motivo=Unsupported("B_without_references")
 high-b-cabecera-14.264	rechazo motivo=Truncated
-high-b-cabecera-15.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-15.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-16.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
-high-b-cabecera-17.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-18.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-19.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-2.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-20.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-17.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-18.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-19.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-2.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-20.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-21.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 high-b-cabecera-22.264	rechazo motivo=MissingParameterSet
-high-b-cabecera-23.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+high-b-cabecera-23.264	rechazo motivo=Unsupported("num_slice_groups_minus1_>_7")
 high-b-cabecera-24.264	rechazo motivo=Truncated
-high-b-cabecera-25.264	rechazo motivo=Unsupported("SP/SI_slices")
+high-b-cabecera-25.264	rechazo motivo=MissingParameterSet
 high-b-cabecera-26.264	rechazo motivo=Truncated
 high-b-cabecera-27.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
-high-b-cabecera-28.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-29.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-3.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-28.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+high-b-cabecera-29.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-3.264	rechazo motivo=MissingParameterSet
 high-b-cabecera-30.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-high-b-cabecera-31.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-high-b-cabecera-32.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+high-b-cabecera-31.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+high-b-cabecera-32.264	rechazo motivo=Truncated
 high-b-cabecera-33.264	rechazo motivo=Truncated
 high-b-cabecera-34.264	rechazo motivo=Truncated
-high-b-cabecera-35.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-36.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-37.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-38.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-39.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-35.264	rechazo motivo=Unsupported("invalid_bit_depth_minus8")
+high-b-cabecera-36.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-37.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-38.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-39.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-4.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
-high-b-cabecera-40.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-high-b-cabecera-41.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-40.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+high-b-cabecera-41.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-42.264	rechazo motivo=Truncated
-high-b-cabecera-43.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-44.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-43.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-44.264	rechazo motivo=MissingParameterSet
 high-b-cabecera-45.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 high-b-cabecera-46.264	rechazo motivo=Truncated
-high-b-cabecera-47.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+high-b-cabecera-47.264	rechazo motivo=Truncated
 high-b-cabecera-48.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 high-b-cabecera-49.264	rechazo motivo=Unsupported("invalid_weight_denom")
 high-b-cabecera-5.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 high-b-cabecera-50.264	rechazo motivo=Truncated
-high-b-cabecera-51.264	rechazo motivo=Unsupported("SP/SI_slices")
-high-b-cabecera-52.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-53.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-51.264	rechazo motivo=MissingParameterSet
+high-b-cabecera-52.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-53.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-54.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 high-b-cabecera-55.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-high-b-cabecera-56.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-56.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-57.264	rechazo motivo=MissingParameterSet
-high-b-cabecera-58.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-high-b-cabecera-59.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-6.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-58.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+high-b-cabecera-59.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-6.264	rechazo motivo=Truncated
 high-b-cabecera-60.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 high-b-cabecera-61.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 high-b-cabecera-62.264	rechazo motivo=Truncated
 high-b-cabecera-63.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-high-b-cabecera-64.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-65.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-66.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-67.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-64.264	rechazo motivo=Truncated
+high-b-cabecera-65.264	rechazo motivo=Unsupported("invalid_chroma_format_idc")
+high-b-cabecera-66.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-67.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-68.264	rechazo motivo=MissingParameterSet
-high-b-cabecera-69.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-69.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-7.264	rechazo motivo=Unsupported("P_Skip_without_reference")
-high-b-cabecera-70.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-high-b-cabecera-71.264	rechazo motivo=Unsupported("SP/SI_slices")
-high-b-cabecera-72.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-70.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+high-b-cabecera-71.264	rechazo motivo=MissingParameterSet
+high-b-cabecera-72.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-73.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-high-b-cabecera-74.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-74.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-75.264	rechazo motivo=Unsupported("invalid_log2_max_pic_order_cnt_lsb")
 high-b-cabecera-76.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-high-b-cabecera-77.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-78.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-77.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-78.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-79.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 high-b-cabecera-8.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 high-b-cabecera-80.264	rechazo motivo=Truncated
 high-b-cabecera-81.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-high-b-cabecera-82.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-82.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-83.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
-high-b-cabecera-84.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-85.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-84.264	rechazo motivo=Truncated
+high-b-cabecera-85.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-86.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 high-b-cabecera-87.264	rechazo motivo=Truncated
-high-b-cabecera-88.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+high-b-cabecera-88.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 high-b-cabecera-89.264	rechazo motivo=Truncated
-high-b-cabecera-9.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-90.264	rechazo motivo=Unsupported("SP/SI_slices")
-high-b-cabecera-91.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-high-b-cabecera-92.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-high-b-cabecera-93.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-9.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+high-b-cabecera-90.264	rechazo motivo=Unsupported("invalid_slice_type")
+high-b-cabecera-91.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+high-b-cabecera-92.264	rechazo motivo=Truncated
+high-b-cabecera-93.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-94.264	rechazo motivo=Unsupported("invalid_log2_max_pic_order_cnt_lsb")
 high-b-cabecera-95.264	rechazo motivo=Truncated
 high-b-cabecera-96.264	rechazo motivo=Truncated
-high-b-cabecera-97.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+high-b-cabecera-97.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 high-b-cabecera-98.264	rechazo motivo=Truncated
-high-b-cabecera-99.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+high-b-cabecera-99.264	rechazo motivo=Truncated
 high-b-duplicar-1.264	ok fotogramas=30 320x172 huella=584a140fd7d1e8250658f65349cb87ded4a7ffc266e913d7d55f78181edce00f
 high-b-duplicar-10.264	rechazo motivo=Truncated
 high-b-duplicar-100.264	rechazo motivo=Truncated
 high-b-duplicar-11.264	rechazo motivo=Truncated
-high-b-duplicar-12.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-12.264	rechazo motivo=Truncated
 high-b-duplicar-13.264	rechazo motivo=Truncated
 high-b-duplicar-14.264	rechazo motivo=Truncated
 high-b-duplicar-15.264	rechazo motivo=Truncated
@@ -744,32 +745,32 @@ high-b-duplicar-18.264	rechazo motivo=Truncated
 high-b-duplicar-19.264	ok fotogramas=30 320x172 huella=c7f84217cfe0d066a12979363d64c9fab95b15a815606689d2ec272536b0a84a
 high-b-duplicar-2.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 high-b-duplicar-20.264	ok fotogramas=31 320x172 huella=6958104f5bdc5828c4e795deddf11ea57459cf73bb01f6187b12ea04e6c11e07
-high-b-duplicar-21.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-22.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-21.264	rechazo motivo=Truncated
+high-b-duplicar-22.264	rechazo motivo=Truncated
 high-b-duplicar-23.264	ok fotogramas=30 320x172 huella=18248f933ea3434afe273fa3b23cbb072e27ff00667d9fc23e91eeb42af8c8fc
 high-b-duplicar-24.264	rechazo motivo=Truncated
 high-b-duplicar-25.264	rechazo motivo=Truncated
 high-b-duplicar-26.264	rechazo motivo=Truncated
 high-b-duplicar-27.264	rechazo motivo=Truncated
-high-b-duplicar-28.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-28.264	rechazo motivo=Truncated
 high-b-duplicar-29.264	rechazo motivo=Truncated
 high-b-duplicar-3.264	rechazo motivo=Truncated
 high-b-duplicar-30.264	ok fotogramas=30 320x172 huella=45b89ab663f8183a71a60424425b3187fd6625bb644415114c744063ba764f70
-high-b-duplicar-31.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-31.264	rechazo motivo=Truncated
 high-b-duplicar-32.264	ok fotogramas=30 320x172 huella=8d358416fcf25028ac40e10ab5df2aadc960d1edb9a65823aeef8c54fa39b115
 high-b-duplicar-33.264	rechazo motivo=Truncated
-high-b-duplicar-34.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-34.264	rechazo motivo=Truncated
 high-b-duplicar-35.264	rechazo motivo=Truncated
 high-b-duplicar-36.264	ok fotogramas=30 320x172 huella=f31c4889a3864284cbb1e3cfc7658dceb40c99c47d49a09c928264301af3a0f6
-high-b-duplicar-37.264	rechazo motivo=Truncated
+high-b-duplicar-37.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 high-b-duplicar-38.264	rechazo motivo=Truncated
 high-b-duplicar-39.264	ok fotogramas=30 320x172 huella=70c82006f8f17f6b92b651b03bc454ad01aeec4d587f6242069781261c7423bd
-high-b-duplicar-4.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-4.264	rechazo motivo=Truncated
 high-b-duplicar-40.264	rechazo motivo=Truncated
 high-b-duplicar-41.264	ok fotogramas=30 320x172 huella=66495b5988a1361c50edae5337262d69c0d261da62568b31cae539943ac284d9
 high-b-duplicar-42.264	rechazo motivo=Truncated
-high-b-duplicar-43.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-44.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-43.264	rechazo motivo=Truncated
+high-b-duplicar-44.264	rechazo motivo=Truncated
 high-b-duplicar-45.264	rechazo motivo=Truncated
 high-b-duplicar-46.264	ok fotogramas=30 320x172 huella=51d0792dceb91db735b424d9f5870b2a63341b10aadebfc5912cc6b08735fc14
 high-b-duplicar-47.264	ok fotogramas=30 320x172 huella=3e4071d31eddf9a95a720cc90cd071f4107464dfef7f3be31018a9e3c40d2621
@@ -784,23 +785,23 @@ high-b-duplicar-54.264	ok fotogramas=30 320x172 huella=23dc68a7cf9fef45b7124faf0
 high-b-duplicar-55.264	ok fotogramas=32 320x172 huella=0f7d521554968e82066983349194fea5a7227a9084b528c375e724c51052226f
 high-b-duplicar-56.264	rechazo motivo=Truncated
 high-b-duplicar-57.264	ok fotogramas=30 320x172 huella=4c564caba4023d9fae2153855c10902b2f5d8d0f933ff2029853315be8e8d33a
-high-b-duplicar-58.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-58.264	rechazo motivo=Truncated
 high-b-duplicar-59.264	rechazo motivo=Truncated
 high-b-duplicar-6.264	ok fotogramas=30 320x172 huella=7b88f3eb34f810bd938d90f040f5f5a704d1967568e3a25dff202a935d8cdca3
 high-b-duplicar-60.264	rechazo motivo=Truncated
-high-b-duplicar-61.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-61.264	rechazo motivo=Truncated
 high-b-duplicar-62.264	ok fotogramas=30 320x172 huella=093dab28354b07c4158cad2e9491254695182e0255c109fafce1284a1bce0347
 high-b-duplicar-63.264	ok fotogramas=31 320x172 huella=a7b58b470678bd4ee80bbf019a22641eb1e4e6a0d1084055b1807e0f08a8ca68
 high-b-duplicar-64.264	rechazo motivo=Truncated
-high-b-duplicar-65.264	rechazo motivo=Truncated
+high-b-duplicar-65.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 high-b-duplicar-66.264	ok fotogramas=30 320x172 huella=c265a1a66eb3f01452dba4e6abcc4c1b6e7ebd6a65f3442b87c7e035353719ea
 high-b-duplicar-67.264	ok fotogramas=30 320x172 huella=8108321307429ec5803001d83f8eb2d092a7f9f0b18497b77f945b5c0818089a
 high-b-duplicar-68.264	rechazo motivo=Truncated
-high-b-duplicar-69.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-7.264	rechazo motivo=Truncated
+high-b-duplicar-69.264	rechazo motivo=Truncated
+high-b-duplicar-7.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 high-b-duplicar-70.264	rechazo motivo=Truncated
-high-b-duplicar-71.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-72.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-71.264	rechazo motivo=Truncated
+high-b-duplicar-72.264	rechazo motivo=Truncated
 high-b-duplicar-73.264	rechazo motivo=Truncated
 high-b-duplicar-74.264	ok fotogramas=32 320x172 huella=b706c499acbd117e5125ae208029623f1f1fb7fff0cd8c520fb57136083c9b47
 high-b-duplicar-75.264	rechazo motivo=Truncated
@@ -808,28 +809,28 @@ high-b-duplicar-76.264	ok fotogramas=30 320x172 huella=87e875a3283ecb38e252134c4
 high-b-duplicar-77.264	rechazo motivo=Truncated
 high-b-duplicar-78.264	rechazo motivo=Truncated
 high-b-duplicar-79.264	rechazo motivo=Truncated
-high-b-duplicar-8.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-8.264	rechazo motivo=Truncated
 high-b-duplicar-80.264	rechazo motivo=Truncated
 high-b-duplicar-81.264	rechazo motivo=Truncated
-high-b-duplicar-82.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-83.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-82.264	rechazo motivo=Truncated
+high-b-duplicar-83.264	rechazo motivo=Truncated
 high-b-duplicar-84.264	ok fotogramas=30 320x172 huella=c0e055094850aed01aa73ebe442849235a22ae4f8181f92593042e8fd70f548b
 high-b-duplicar-85.264	ok fotogramas=30 320x172 huella=35cba84208566677322ac1b5ca7e55e4df5055ad0562d23c9a84853b6a89abd0
-high-b-duplicar-86.264	rechazo motivo=Inconsistent("mapa_de_POC")
-high-b-duplicar-87.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-86.264	rechazo motivo=Truncated
+high-b-duplicar-87.264	rechazo motivo=Truncated
 high-b-duplicar-88.264	rechazo motivo=Truncated
 high-b-duplicar-89.264	rechazo motivo=Truncated
-high-b-duplicar-9.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-9.264	rechazo motivo=Truncated
 high-b-duplicar-90.264	rechazo motivo=Truncated
-high-b-duplicar-91.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-91.264	rechazo motivo=Truncated
 high-b-duplicar-92.264	rechazo motivo=Truncated
 high-b-duplicar-93.264	rechazo motivo=Truncated
-high-b-duplicar-94.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-94.264	rechazo motivo=Truncated
 high-b-duplicar-95.264	rechazo motivo=Truncated
 high-b-duplicar-96.264	rechazo motivo=Truncated
 high-b-duplicar-97.264	ok fotogramas=30 320x172 huella=4721da8700789612d9bb86a019ee7fa28699ab6f6ef17b7ddd2df3a148492f47
 high-b-duplicar-98.264	ok fotogramas=30 320x172 huella=d6cf518b4bdab1ea1a8fad096fd1a2d9e67bac9b229ac6f33d2b9b331d33d2b5
-high-b-duplicar-99.264	rechazo motivo=Inconsistent("mapa_de_POC")
+high-b-duplicar-99.264	rechazo motivo=Truncated
 high-b-truncar-1.264	ok fotogramas=17 320x172 huella=d85ef9c554dc04cf29eab012e1c2abf4726e5fe196adf42961f8e4b1cbd057ed
 high-b-truncar-10.264	ok fotogramas=2 320x172 huella=9b9f3e790697e440d806dbf268dbb730431a464a48ac7a9966f1836f170adbbc
 high-b-truncar-100.264	ok fotogramas=11 320x172 huella=4544c3ff73c740be4c1173b89ee2606c13c1e0b37f6a53c09fd06a93e6ffa28e
@@ -853,7 +854,7 @@ high-b-truncar-26.264	ok fotogramas=25 320x172 huella=1bb9261ac03a3abdc7e7240348
 high-b-truncar-27.264	ok fotogramas=17 320x172 huella=2d8941202ac8c952cf93133125e0893362f95461e961ff0b15e088522747240d
 high-b-truncar-28.264	ok fotogramas=2 320x172 huella=78ee9ccb2b28f621814894108b10be2f89fbe5129479e570ebf27691c2a95d11
 high-b-truncar-29.264	ok fotogramas=18 320x172 huella=d833ebbcb82b97a6c473490a59952727d35bbbb8e7533ddfe80a43646ad7f860
-high-b-truncar-3.264	ok fotogramas=18 320x172 huella=6a560f38f2f1b47156d2fe92662f1672d77fb68495ca3fbf94626629de59e979
+high-b-truncar-3.264	rechazo motivo=Truncated
 high-b-truncar-30.264	ok fotogramas=11 320x172 huella=baa71ba6c99a6ce816877a34b62fcb6cadfdf9a9139f2daf288e956853a6d53c
 high-b-truncar-31.264	ok fotogramas=28 320x172 huella=b143a94ca4729a4de5ee35d8517a5237f91b82f17927139add136bbeb4c2a851
 high-b-truncar-32.264	ok fotogramas=17 320x172 huella=210c0621fac2d28c1349541ad63fd89bda4de6741f923856f5c0284a569692cc
@@ -919,7 +920,7 @@ high-b-truncar-86.264	ok fotogramas=19 320x172 huella=6e802d386c625f3b367fda08d3
 high-b-truncar-87.264	ok fotogramas=11 320x172 huella=2fba5a6c524ec4067bc3b06b7cc3f58fc3e57917699a480a4891af23501c981f
 high-b-truncar-88.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 high-b-truncar-89.264	ok fotogramas=17 320x172 huella=615c12cda896e2f2ba523b748205cbd7da5c2cac4d4f3e9d2ad63137ff6126fe
-high-b-truncar-9.264	ok fotogramas=14 320x172 huella=934dfa4ce4c488089e3ecd8507966baaa4caee5197f7fff9749f98eefe5404d1
+high-b-truncar-9.264	rechazo motivo=Truncated
 high-b-truncar-90.264	ok fotogramas=2 320x172 huella=32b0002944e4d934d51dfed72cf005252b13ab3170d36499c7252e8132db4fda
 high-b-truncar-91.264	ok fotogramas=22 320x172 huella=dfd7a218bb5cbd25b6c1ce36815d1b14773d19c3c3e7df89ad4cb5c5ab3476ff
 high-b-truncar-92.264	ok fotogramas=16 320x172 huella=2272becf73f5b130112d0a24a7a2fa608120622de2bc8fe80b8edf15ccbf6b6b
@@ -930,158 +931,158 @@ high-b-truncar-96.264	ok fotogramas=25 320x172 huella=b9bd6fb1b698d1e7847f66d9d4
 high-b-truncar-97.264	ok fotogramas=17 320x172 huella=9945d761e45a3f3c3885fa86df5e78f6c97c0d43acad1d14482f28d226d47f0c
 high-b-truncar-98.264	ok fotogramas=2 320x172 huella=95e1a871e735bdc5b20c4e61bd5b4fc4dde9fb62c2e6e60a89585675bf2e3df9
 high-b-truncar-99.264	ok fotogramas=19 320x172 huella=b9904dad4e8f4ecf2c983ba988f992cba1c5f541f2952a23e41dae48a79af53c
-main-slices-bytes-1.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-1.264	rechazo motivo=Truncated
 main-slices-bytes-10.264	rechazo motivo=Truncated
-main-slices-bytes-100.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-11.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-12.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-13.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-14.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-15.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-16.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-17.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-18.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-19.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-2.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-20.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-21.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-22.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-23.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-24.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-25.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-26.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-27.264	ok fotogramas=30 320x172 huella=966537d9b289a82455824fba01566be4657dbbb79a6fb001a23c3a0e5d5c24f0
-main-slices-bytes-28.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-29.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-3.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-30.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-31.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-32.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-33.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-34.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-35.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-36.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-37.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-38.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-39.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-4.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-40.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-41.264	ok fotogramas=30 320x172 huella=6dc382f1705590c4c417bcebcd87caaebf98d2ac1ea0d776f71b619a4479f17f
-main-slices-bytes-42.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-43.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-44.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-45.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-100.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-11.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-12.264	rechazo motivo=Truncated
+main-slices-bytes-13.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-14.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-15.264	rechazo motivo=Truncated
+main-slices-bytes-16.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-17.264	rechazo motivo=Truncated
+main-slices-bytes-18.264	rechazo motivo=Truncated
+main-slices-bytes-19.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-2.264	rechazo motivo=Truncated
+main-slices-bytes-20.264	rechazo motivo=Truncated
+main-slices-bytes-21.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-22.264	rechazo motivo=Truncated
+main-slices-bytes-23.264	rechazo motivo=Truncated
+main-slices-bytes-24.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-25.264	rechazo motivo=Truncated
+main-slices-bytes-26.264	rechazo motivo=Truncated
+main-slices-bytes-27.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-28.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-29.264	rechazo motivo=Truncated
+main-slices-bytes-3.264	rechazo motivo=Truncated
+main-slices-bytes-30.264	rechazo motivo=Truncated
+main-slices-bytes-31.264	rechazo motivo=Truncated
+main-slices-bytes-32.264	rechazo motivo=Truncated
+main-slices-bytes-33.264	rechazo motivo=Truncated
+main-slices-bytes-34.264	rechazo motivo=Truncated
+main-slices-bytes-35.264	rechazo motivo=Truncated
+main-slices-bytes-36.264	rechazo motivo=Truncated
+main-slices-bytes-37.264	rechazo motivo=Truncated
+main-slices-bytes-38.264	rechazo motivo=Truncated
+main-slices-bytes-39.264	rechazo motivo=Truncated
+main-slices-bytes-4.264	rechazo motivo=Truncated
+main-slices-bytes-40.264	rechazo motivo=Truncated
+main-slices-bytes-41.264	rechazo motivo=Truncated
+main-slices-bytes-42.264	rechazo motivo=Truncated
+main-slices-bytes-43.264	rechazo motivo=Truncated
+main-slices-bytes-44.264	rechazo motivo=Truncated
+main-slices-bytes-45.264	rechazo motivo=Truncated
 main-slices-bytes-46.264	rechazo motivo=Truncated
-main-slices-bytes-47.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-48.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-49.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-5.264	ok fotogramas=30 320x172 huella=68ab200475d10a9a7fa5756098d046dfcf4df71091eeb3e34b19d71f76cd7ce4
+main-slices-bytes-47.264	rechazo motivo=Truncated
+main-slices-bytes-48.264	rechazo motivo=Truncated
+main-slices-bytes-49.264	rechazo motivo=Truncated
+main-slices-bytes-5.264	rechazo motivo=Truncated
 main-slices-bytes-50.264	rechazo motivo=Truncated
-main-slices-bytes-51.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-52.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-53.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-54.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-55.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-56.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-51.264	rechazo motivo=Truncated
+main-slices-bytes-52.264	rechazo motivo=Truncated
+main-slices-bytes-53.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-54.264	rechazo motivo=Truncated
+main-slices-bytes-55.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-56.264	rechazo motivo=Truncated
 main-slices-bytes-57.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
 main-slices-bytes-58.264	ok fotogramas=30 320x172 huella=95d25da5f4de9c25f4cf534afb1c47d9ec82e1a62567a242cd1870cf92445aee
-main-slices-bytes-59.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-6.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-60.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-61.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-62.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-63.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-64.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-65.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-66.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-67.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-68.264	ok fotogramas=30 320x172 huella=36699cd8653c94ebb43fa840ac788a326c43f2406867532c5918a9e8dbd80c5f
-main-slices-bytes-69.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-bytes-7.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-59.264	rechazo motivo=Truncated
+main-slices-bytes-6.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-60.264	rechazo motivo=Truncated
+main-slices-bytes-61.264	rechazo motivo=Truncated
+main-slices-bytes-62.264	rechazo motivo=Truncated
+main-slices-bytes-63.264	rechazo motivo=Truncated
+main-slices-bytes-64.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-65.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-66.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-67.264	rechazo motivo=Truncated
+main-slices-bytes-68.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-69.264	rechazo motivo=Truncated
+main-slices-bytes-7.264	rechazo motivo=Truncated
 main-slices-bytes-70.264	ok fotogramas=30 320x172 huella=f2e565885db74d8abfd2ca749e528b9ef6949c79bc4be398e2e547aad257eb22
-main-slices-bytes-71.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-72.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-73.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-71.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-72.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-73.264	rechazo motivo=Truncated
 main-slices-bytes-74.264	rechazo motivo=Truncated
-main-slices-bytes-75.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-76.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-bytes-77.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-78.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-79.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-8.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-80.264	ok fotogramas=30 320x172 huella=e45316e318a0cff44f86831edad929bee3bf7206179c22e9e847aea9cd983acc
-main-slices-bytes-81.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-82.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-83.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-84.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-85.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-bytes-86.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-75.264	rechazo motivo=Truncated
+main-slices-bytes-76.264	rechazo motivo=Truncated
+main-slices-bytes-77.264	rechazo motivo=Truncated
+main-slices-bytes-78.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-79.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-8.264	rechazo motivo=Truncated
+main-slices-bytes-80.264	rechazo motivo=Truncated
+main-slices-bytes-81.264	rechazo motivo=Truncated
+main-slices-bytes-82.264	rechazo motivo=Truncated
+main-slices-bytes-83.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-84.264	rechazo motivo=Truncated
+main-slices-bytes-85.264	rechazo motivo=Truncated
+main-slices-bytes-86.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 main-slices-bytes-87.264	rechazo motivo=Truncated
-main-slices-bytes-88.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-89.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-9.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-90.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-91.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-92.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-bytes-88.264	rechazo motivo=Truncated
+main-slices-bytes-89.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-9.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-90.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-91.264	rechazo motivo=Truncated
+main-slices-bytes-92.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 main-slices-bytes-93.264	rechazo motivo=Truncated
-main-slices-bytes-94.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-95.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-96.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-97.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-bytes-98.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-bytes-99.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-1.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-main-slices-cabecera-10.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-100.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-main-slices-cabecera-11.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-main-slices-cabecera-12.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-bytes-94.264	rechazo motivo=Truncated
+main-slices-bytes-95.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-96.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-bytes-97.264	rechazo motivo=Truncated
+main-slices-bytes-98.264	rechazo motivo=Truncated
+main-slices-bytes-99.264	rechazo motivo=Truncated
+main-slices-cabecera-1.264	rechazo motivo=Truncated
+main-slices-cabecera-10.264	rechazo motivo=Truncated
+main-slices-cabecera-100.264	rechazo motivo=Truncated
+main-slices-cabecera-11.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+main-slices-cabecera-12.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 main-slices-cabecera-13.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-main-slices-cabecera-14.264	rechazo motivo=Unsupported("SP/SI_slices")
+main-slices-cabecera-14.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-15.264	rechazo motivo=Truncated
 main-slices-cabecera-16.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-17.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-17.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 main-slices-cabecera-18.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-19.264	rechazo motivo=Unsupported("invalid_weight_denom")
 main-slices-cabecera-2.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-main-slices-cabecera-20.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-main-slices-cabecera-21.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-20.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+main-slices-cabecera-21.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 main-slices-cabecera-22.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-23.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-main-slices-cabecera-24.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-24.264	rechazo motivo=Truncated
 main-slices-cabecera-25.264	rechazo motivo=Truncated
 main-slices-cabecera-26.264	rechazo motivo=Truncated
 main-slices-cabecera-27.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-28.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-28.264	rechazo motivo=Truncated
 main-slices-cabecera-29.264	rechazo motivo=Unsupported("invalid_weight_denom")
 main-slices-cabecera-3.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-30.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-31.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-32.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-main-slices-cabecera-33.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-32.264	rechazo motivo=Truncated
+main-slices-cabecera-33.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 main-slices-cabecera-34.264	rechazo motivo=Truncated
 main-slices-cabecera-35.264	rechazo motivo=Truncated
 main-slices-cabecera-36.264	rechazo motivo=Truncated
 main-slices-cabecera-37.264	rechazo motivo=Unsupported("invalid_weight_denom")
-main-slices-cabecera-38.264	rechazo motivo=Unsupported("SP/SI_slices")
+main-slices-cabecera-38.264	rechazo motivo=Unsupported("invalid_slice_type")
 main-slices-cabecera-39.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-main-slices-cabecera-4.264	rechazo motivo=Unsupported("SP/SI_slices")
+main-slices-cabecera-4.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-40.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-41.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 main-slices-cabecera-42.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 main-slices-cabecera-43.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-44.264	rechazo motivo=Truncated
-main-slices-cabecera-45.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-main-slices-cabecera-46.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-47.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-48.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-main-slices-cabecera-49.264	rechazo motivo=Unsupported("SP/SI_slices")
-main-slices-cabecera-5.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-45.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+main-slices-cabecera-46.264	rechazo motivo=Truncated
+main-slices-cabecera-47.264	rechazo motivo=MissingParameterSet
+main-slices-cabecera-48.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+main-slices-cabecera-49.264	rechazo motivo=MissingParameterSet
+main-slices-cabecera-5.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-50.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-51.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-51.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 main-slices-cabecera-52.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-53.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-53.264	rechazo motivo=Truncated
 main-slices-cabecera-54.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-55.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-55.264	rechazo motivo=Truncated
 main-slices-cabecera-56.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-57.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-58.264	rechazo motivo=MissingParameterSet
@@ -1089,147 +1090,147 @@ main-slices-cabecera-59.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-6.264	rechazo motivo=Truncated
 main-slices-cabecera-60.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-61.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-main-slices-cabecera-62.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-62.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
 main-slices-cabecera-63.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 main-slices-cabecera-64.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-65.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-65.264	rechazo motivo=Truncated
 main-slices-cabecera-66.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 main-slices-cabecera-67.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-68.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-69.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-69.264	rechazo motivo=Truncated
 main-slices-cabecera-7.264	rechazo motivo=Truncated
-main-slices-cabecera-70.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-main-slices-cabecera-71.264	rechazo motivo=Unsupported("SP/SI_slices")
-main-slices-cabecera-72.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-73.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-70.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+main-slices-cabecera-71.264	rechazo motivo=MissingParameterSet
+main-slices-cabecera-72.264	rechazo motivo=Unsupported("invalid_weight_denom")
+main-slices-cabecera-73.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 main-slices-cabecera-74.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-75.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+main-slices-cabecera-75.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 main-slices-cabecera-76.264	rechazo motivo=Truncated
 main-slices-cabecera-77.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 main-slices-cabecera-78.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-79.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 main-slices-cabecera-8.264	rechazo motivo=Truncated
 main-slices-cabecera-80.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-main-slices-cabecera-81.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-81.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 main-slices-cabecera-82.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 main-slices-cabecera-83.264	rechazo motivo=Truncated
-main-slices-cabecera-84.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-84.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 main-slices-cabecera-85.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-main-slices-cabecera-86.264	rechazo motivo=Unsupported("inter_without_reference")
-main-slices-cabecera-87.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-86.264	rechazo motivo=Truncated
+main-slices-cabecera-87.264	rechazo motivo=Unsupported("invalid_slice_type")
 main-slices-cabecera-88.264	rechazo motivo=MissingParameterSet
-main-slices-cabecera-89.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-main-slices-cabecera-9.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-cabecera-90.264	rechazo motivo=Unsupported("SP/SI_slices")
-main-slices-cabecera-91.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-89.264	rechazo motivo=Truncated
+main-slices-cabecera-9.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-cabecera-90.264	rechazo motivo=Unsupported("invalid_slice_type")
+main-slices-cabecera-91.264	rechazo motivo=Truncated
 main-slices-cabecera-92.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-main-slices-cabecera-93.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-93.264	rechazo motivo=Unsupported("invalid_weight_denom")
 main-slices-cabecera-94.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 main-slices-cabecera-95.264	rechazo motivo=MissingParameterSet
 main-slices-cabecera-96.264	rechazo motivo=Truncated
 main-slices-cabecera-97.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 main-slices-cabecera-98.264	rechazo motivo=Truncated
-main-slices-cabecera-99.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-main-slices-duplicar-1.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-10.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-100.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-11.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-12.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-13.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-cabecera-99.264	rechazo motivo=Truncated
+main-slices-duplicar-1.264	rechazo motivo=Truncated
+main-slices-duplicar-10.264	rechazo motivo=Truncated
+main-slices-duplicar-100.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-11.264	rechazo motivo=Truncated
+main-slices-duplicar-12.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-13.264	rechazo motivo=Truncated
 main-slices-duplicar-14.264	ok fotogramas=30 320x172 huella=e78ea002085c2fb63d8e8a524b792eb2458918c33311702ecac6f2a192bb28db
 main-slices-duplicar-15.264	rechazo motivo=Truncated
 main-slices-duplicar-16.264	rechazo motivo=Truncated
-main-slices-duplicar-17.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-18.264	ok fotogramas=30 320x172 huella=e4ddee384476c98acd619fe7d9e3120b62810a3348f34f02cb234a208a4699bd
-main-slices-duplicar-19.264	ok fotogramas=30 320x172 huella=61cb457404b29d009efa8337705ec95f3c55112479ad0a98ebdc7009d9a840a3
-main-slices-duplicar-2.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-20.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-21.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-22.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-17.264	rechazo motivo=Truncated
+main-slices-duplicar-18.264	rechazo motivo=Truncated
+main-slices-duplicar-19.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-2.264	rechazo motivo=Truncated
+main-slices-duplicar-20.264	rechazo motivo=Truncated
+main-slices-duplicar-21.264	rechazo motivo=Truncated
+main-slices-duplicar-22.264	rechazo motivo=Truncated
 main-slices-duplicar-23.264	ok fotogramas=30 320x172 huella=b3119685ca976876eec04bbe63ed4d89e74d006f6dc04256ef179d55c997bfe6
-main-slices-duplicar-24.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-25.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-24.264	rechazo motivo=Truncated
+main-slices-duplicar-25.264	rechazo motivo=Truncated
 main-slices-duplicar-26.264	rechazo motivo=Truncated
-main-slices-duplicar-27.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-27.264	rechazo motivo=Truncated
 main-slices-duplicar-28.264	rechazo motivo=Truncated
-main-slices-duplicar-29.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-3.264	rechazo motivo=Unsupported("B_without_references")
-main-slices-duplicar-30.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-29.264	rechazo motivo=Truncated
+main-slices-duplicar-3.264	rechazo motivo=Truncated
+main-slices-duplicar-30.264	rechazo motivo=Truncated
 main-slices-duplicar-31.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-main-slices-duplicar-32.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-33.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-34.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-32.264	rechazo motivo=Truncated
+main-slices-duplicar-33.264	rechazo motivo=Truncated
+main-slices-duplicar-34.264	rechazo motivo=Truncated
 main-slices-duplicar-35.264	rechazo motivo=Truncated
 main-slices-duplicar-36.264	rechazo motivo=Truncated
 main-slices-duplicar-37.264	rechazo motivo=Truncated
-main-slices-duplicar-38.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-39.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-4.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-40.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-38.264	rechazo motivo=Truncated
+main-slices-duplicar-39.264	rechazo motivo=Truncated
+main-slices-duplicar-4.264	rechazo motivo=Truncated
+main-slices-duplicar-40.264	rechazo motivo=Truncated
 main-slices-duplicar-41.264	rechazo motivo=Truncated
-main-slices-duplicar-42.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-43.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-42.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-43.264	rechazo motivo=Truncated
 main-slices-duplicar-44.264	rechazo motivo=Truncated
-main-slices-duplicar-45.264	ok fotogramas=31 320x172 huella=318c03331fb5ee9d11334809e03810a005887c4a779af971354245ad56a64a26
-main-slices-duplicar-46.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-45.264	rechazo motivo=Truncated
+main-slices-duplicar-46.264	rechazo motivo=Truncated
 main-slices-duplicar-47.264	rechazo motivo=Truncated
-main-slices-duplicar-48.264	ok fotogramas=33 320x172 huella=643f45574415ebe295f9fd31bc4f3f206dcc43b62530b709ee4fed16b7b9bbbf
+main-slices-duplicar-48.264	rechazo motivo=Truncated
 main-slices-duplicar-49.264	rechazo motivo=Unsupported("invalid_weight_denom")
 main-slices-duplicar-5.264	rechazo motivo=Truncated
-main-slices-duplicar-50.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-51.264	ok fotogramas=30 320x172 huella=ddb53e794cb3a946bac6f48c8a6ab0f118777b4c70cded11ee7cc375ab6524dd
-main-slices-duplicar-52.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-53.264	ok fotogramas=30 320x172 huella=d1493e0d4a9b25a64925117ccd686f60fad2734631611cef1131dd951901119d
-main-slices-duplicar-54.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-50.264	rechazo motivo=Truncated
+main-slices-duplicar-51.264	rechazo motivo=Truncated
+main-slices-duplicar-52.264	rechazo motivo=Truncated
+main-slices-duplicar-53.264	rechazo motivo=Truncated
+main-slices-duplicar-54.264	rechazo motivo=Truncated
 main-slices-duplicar-55.264	rechazo motivo=Truncated
 main-slices-duplicar-56.264	rechazo motivo=Truncated
 main-slices-duplicar-57.264	rechazo motivo=Truncated
 main-slices-duplicar-58.264	rechazo motivo=Truncated
-main-slices-duplicar-59.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-6.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-60.264	ok fotogramas=30 320x172 huella=d2a57abc1ca9503b8e39c3c02ab6c41e0df92b4f91312553f4d53a32fc51d492
-main-slices-duplicar-61.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-62.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-63.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-59.264	rechazo motivo=Truncated
+main-slices-duplicar-6.264	rechazo motivo=Truncated
+main-slices-duplicar-60.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-61.264	rechazo motivo=Truncated
+main-slices-duplicar-62.264	rechazo motivo=Truncated
+main-slices-duplicar-63.264	rechazo motivo=Truncated
 main-slices-duplicar-64.264	rechazo motivo=Truncated
-main-slices-duplicar-65.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-66.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-65.264	rechazo motivo=Truncated
+main-slices-duplicar-66.264	rechazo motivo=Truncated
 main-slices-duplicar-67.264	ok fotogramas=30 320x172 huella=aaaaaaead6b51029314db157d0ab0d1790ab6f10ef4b2621d89cf2c7455190f1
 main-slices-duplicar-68.264	rechazo motivo=Truncated
 main-slices-duplicar-69.264	rechazo motivo=Truncated
 main-slices-duplicar-7.264	rechazo motivo=Truncated
-main-slices-duplicar-70.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-71.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-72.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-73.264	rechazo motivo=Truncated
-main-slices-duplicar-74.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-75.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-70.264	rechazo motivo=Truncated
+main-slices-duplicar-71.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-72.264	rechazo motivo=Truncated
+main-slices-duplicar-73.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+main-slices-duplicar-74.264	rechazo motivo=Truncated
+main-slices-duplicar-75.264	rechazo motivo=Truncated
 main-slices-duplicar-76.264	rechazo motivo=Truncated
 main-slices-duplicar-77.264	rechazo motivo=Truncated
 main-slices-duplicar-78.264	rechazo motivo=Truncated
-main-slices-duplicar-79.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-79.264	rechazo motivo=Truncated
 main-slices-duplicar-8.264	rechazo motivo=Truncated
 main-slices-duplicar-80.264	ok fotogramas=31 320x172 huella=c7742c9b8a98c0373b983cbc8cad418b2f938cb7a23effed0d4908525eb4cda0
-main-slices-duplicar-81.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-82.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-83.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-84.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-85.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-86.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-81.264	rechazo motivo=Truncated
+main-slices-duplicar-82.264	rechazo motivo=Truncated
+main-slices-duplicar-83.264	rechazo motivo=Truncated
+main-slices-duplicar-84.264	rechazo motivo=Truncated
+main-slices-duplicar-85.264	rechazo motivo=Truncated
+main-slices-duplicar-86.264	rechazo motivo=Truncated
 main-slices-duplicar-87.264	rechazo motivo=Truncated
 main-slices-duplicar-88.264	rechazo motivo=Truncated
 main-slices-duplicar-89.264	rechazo motivo=Truncated
-main-slices-duplicar-9.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-90.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-91.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-9.264	rechazo motivo=Truncated
+main-slices-duplicar-90.264	rechazo motivo=Truncated
+main-slices-duplicar-91.264	rechazo motivo=Truncated
 main-slices-duplicar-92.264	ok fotogramas=30 320x172 huella=4708f12db07b103653df22c0b9232b2125b6e90546bc92a831bb6d3f82c74b1c
 main-slices-duplicar-93.264	ok fotogramas=30 320x172 huella=db5e0d50fa6e02165ef0486689c7254f4a112a9fab6c937b535d53225d26bf96
-main-slices-duplicar-94.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-main-slices-duplicar-95.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-duplicar-94.264	rechazo motivo=Truncated
+main-slices-duplicar-95.264	rechazo motivo=Truncated
 main-slices-duplicar-96.264	rechazo motivo=Truncated
-main-slices-duplicar-97.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-98.264	rechazo motivo=Inconsistent("mapa_de_POC")
-main-slices-duplicar-99.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+main-slices-duplicar-97.264	rechazo motivo=Truncated
+main-slices-duplicar-98.264	rechazo motivo=Truncated
+main-slices-duplicar-99.264	rechazo motivo=Truncated
 main-slices-truncar-1.264	ok fotogramas=2 320x172 huella=b423732378a0c45878ebbf6e314b9cc82fdee3725732e8b85ecf4af6bb922341
 main-slices-truncar-10.264	ok fotogramas=12 320x172 huella=3c85afa3f005de2295153074c4194f8602bfccb5af45e88922f1e4082b4ec311
 main-slices-truncar-100.264	ok fotogramas=12 320x172 huella=810e777a46c7247f9daeee74ae26ec20d08f760b470e378ff08953dc0ee8bbc8
@@ -1271,7 +1272,7 @@ main-slices-truncar-42.264	ok fotogramas=2 320x172 huella=0dfd659dc1156015e9f643
 main-slices-truncar-43.264	ok fotogramas=12 320x172 huella=aeab48f3ba4c173bf7c68afb7c63e034876c049ffe7a6d58efeab8171fe949a3
 main-slices-truncar-44.264	ok fotogramas=22 320x172 huella=82204fb4ccbe20541b7582eeaffc451ccdc51be657719000b6b1fc4ec3d8e7a9
 main-slices-truncar-45.264	ok fotogramas=2 320x172 huella=0268d419823d990e13c1f5bb4254c675f70afacfce00e5e1fe28b1b004d68cc5
-main-slices-truncar-46.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-truncar-46.264	rechazo motivo=Truncated
 main-slices-truncar-47.264	ok fotogramas=27 320x172 huella=0cc4335a938493628592283fd97a9fab0efde7fa1ff3eca2c7d11168ad8433bc
 main-slices-truncar-48.264	ok fotogramas=9 320x172 huella=a76779ee8cd16c1834cd6174f44030f89ae0754fa5ff4ff67d5d5b5b2a857725
 main-slices-truncar-49.264	ok fotogramas=19 320x172 huella=15d93ce893592093bdaf8964b476d49a91681e064e5c0beb15ca27052cd18b90
@@ -1283,7 +1284,7 @@ main-slices-truncar-53.264	ok fotogramas=2 320x172 huella=faf0a9efa17ce03b47ab5c
 main-slices-truncar-54.264	ok fotogramas=12 320x172 huella=f6d6e324082dc5e092af1ae3b81cacd9ab80e68bbe0b25b82d4a3c895e76d63d
 main-slices-truncar-55.264	ok fotogramas=25 320x172 huella=845ff0a8eb46177e6effa5031ed0a08f5e53f3fd7a0d3a33e52950baa8e0873c
 main-slices-truncar-56.264	ok fotogramas=6 320x172 huella=c135ca8b4b020d0fa98f74eef5d53fac0ba8e750f66590a95f5c9a0252c6f1e9
-main-slices-truncar-57.264	ok fotogramas=15 320x172 huella=6112df9488844cfa99a3f773759ceb90fcdc36498b733a49116f346f7ac2dc22
+main-slices-truncar-57.264	rechazo motivo=Truncated
 main-slices-truncar-58.264	ok fotogramas=29 320x172 huella=cd91327f06a51bffc383f95df23a07b4e530880861a1d7cbd63361c65dd37253
 main-slices-truncar-59.264	ok fotogramas=12 320x172 huella=1c27af8e635fae53abaaa4a2e1ab86e7eb8c9322d0805992778a653f99d748a8
 main-slices-truncar-6.264	ok fotogramas=27 320x172 huella=7401eff53bc5c1767fb187ec438acaea9446b8e8bc4b667e6d2aec81e50cd598
@@ -1295,7 +1296,7 @@ main-slices-truncar-64.264	ok fotogramas=2 320x172 huella=74239d58c1fc973452e447
 main-slices-truncar-65.264	ok fotogramas=13 320x172 huella=3332ca3c1d3e40c53cfd098ae3c74d8b08e5e81c7f60aa162b0f6b744b03d39e
 main-slices-truncar-66.264	ok fotogramas=23 320x172 huella=fcc8b3b4fd531caecd98aef979132b7945bed2ce991a25416f2c2a6fd4436943
 main-slices-truncar-67.264	ok fotogramas=9 320x172 huella=47c457213bce8f6dba893391db053e869a28d92fe68f9dba9b16613e3d3141b2
-main-slices-truncar-68.264	rechazo motivo=Inconsistent("mapa_de_POC")
+main-slices-truncar-68.264	rechazo motivo=Truncated
 main-slices-truncar-69.264	ok fotogramas=28 320x172 huella=9e1d3c65d05e5182f12292d4da06a8ba989b8902778f7292457c0c638aa4228d
 main-slices-truncar-7.264	rechazo motivo=Truncated
 main-slices-truncar-70.264	ok fotogramas=12 320x172 huella=c47e65928ad22c1b23ac3991da0eeaeadbae2078470b2f5dacaefb6d40fd08b1
@@ -1336,9 +1337,9 @@ orden-h264-bytes-100.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-11.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-12.264	ok fotogramas=9 32x32 huella=f1bd82c8a5a8a7263fc02fa92353ab95274f294625b42efebd609a50486774fd
 orden-h264-bytes-13.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
-orden-h264-bytes-14.264	rechazo motivo=MissingParameterSet
+orden-h264-bytes-14.264	rechazo motivo=Unsupported("data_partitioning_with_CABAC")
 orden-h264-bytes-15.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-bytes-16.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+orden-h264-bytes-16.264	rechazo motivo=Unsupported("num_slice_groups_minus1_>_7")
 orden-h264-bytes-17.264	ok fotogramas=10 32x32 huella=624e4cbc4928fa4c7864ea8fa270a4b9bc721b72d61d6b2ebe12ab55688c403e
 orden-h264-bytes-18.264	rechazo motivo=Truncated
 orden-h264-bytes-19.264	rechazo motivo=MissingParameterSet
@@ -1351,7 +1352,7 @@ orden-h264-bytes-24.264	ok fotogramas=10 32x32 huella=9518e181198342ee6c0b6c940d
 orden-h264-bytes-25.264	rechazo motivo=Truncated
 orden-h264-bytes-26.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-27.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
-orden-h264-bytes-28.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-bytes-28.264	rechazo motivo=Truncated
 orden-h264-bytes-29.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-3.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-30.264	ok fotogramas=8 32x32 huella=fafaa6a9bd5efc95de4ad5a8e1a2ce7d8c1c175e6c1007f7fbe34988264b667b
@@ -1379,7 +1380,7 @@ orden-h264-bytes-5.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c80
 orden-h264-bytes-50.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-51.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-52.264	rechazo motivo=MissingParameterSet
-orden-h264-bytes-53.264	rechazo motivo=Unsupported("SP/SI_slices")
+orden-h264-bytes-53.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-54.264	ok fotogramas=9 32x32 huella=e8404b9f7dd3c67443dda3210d6d291ca6ea49e843bbc4b6d39067ab9600872a
 orden-h264-bytes-55.264	ok fotogramas=10 32x32 huella=2c9163666e9875400d0d570130678c723b9888806b6c06fc42140f3bcd8f84e6
 orden-h264-bytes-56.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
@@ -1387,16 +1388,16 @@ orden-h264-bytes-57.264	rechazo motivo=Unsupported("invalid_disable_deblocking_f
 orden-h264-bytes-58.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-59.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-6.264	rechazo motivo=Truncated
-orden-h264-bytes-60.264	ok fotogramas=9 32x32 huella=10009dce0d9666da2425744728774d6aa69e7f76356f4930b5d77a2ebf812d04
+orden-h264-bytes-60.264	rechazo motivo=Unsupported("invalid_MMCO")
 orden-h264-bytes-61.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-62.264	rechazo motivo=Truncated
 orden-h264-bytes-63.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-64.264	ok fotogramas=10 32x32 huella=0affc6e7a6158f9134439040f11ece7a8587cb44325e1bcc6177c81e15b4855b
 orden-h264-bytes-65.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-bytes-66.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-bytes-66.264	rechazo motivo=Truncated
 orden-h264-bytes-67.264	ok fotogramas=10 32x32 huella=e4164d9b7cb2889893e948e7c3467fe0dde82cb6281701749807f66dfe3ed5c9
 orden-h264-bytes-68.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
-orden-h264-bytes-69.264	rechazo motivo=Unsupported("SP/SI_slices")
+orden-h264-bytes-69.264	rechazo motivo=Unsupported("invalid_slice_type")
 orden-h264-bytes-7.264	rechazo motivo=Truncated
 orden-h264-bytes-70.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-71.264	rechazo motivo=Truncated
@@ -1406,10 +1407,10 @@ orden-h264-bytes-74.264	rechazo motivo=Unsupported("inter_without_reference")
 orden-h264-bytes-75.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-76.264	rechazo motivo=MissingParameterSet
 orden-h264-bytes-77.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-bytes-78.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-bytes-78.264	rechazo motivo=Truncated
 orden-h264-bytes-79.264	rechazo motivo=Truncated
 orden-h264-bytes-8.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-orden-h264-bytes-80.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-bytes-80.264	rechazo motivo=Truncated
 orden-h264-bytes-81.264	ok fotogramas=9 32x32 huella=10009dce0d9666da2425744728774d6aa69e7f76356f4930b5d77a2ebf812d04
 orden-h264-bytes-82.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-83.264	ok fotogramas=10 32x32 huella=4b6fcff76d38a51ba5e55229d2232957e18380f5a9e704fde8e4922b2fa43427
@@ -1423,113 +1424,113 @@ orden-h264-bytes-9.264	ok fotogramas=9 32x32 huella=7841144e0fc3a2dd5d304852aa4d
 orden-h264-bytes-90.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-91.264	ok fotogramas=10 32x32 huella=f2daa15549cdac49e131a65cd9e33216c794144b4c62ddbf7eda53fc756b2d48
 orden-h264-bytes-92.264	rechazo motivo=MissingParameterSet
-orden-h264-bytes-93.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-bytes-93.264	rechazo motivo=Unsupported("invalid_bit_depth_minus8")
 orden-h264-bytes-94.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-bytes-95.264	ok fotogramas=9 32x32 huella=2468d2635754c86637ce8a8c7df1e7594e5a7e4498707720ae156e68e6e7d8f7
-orden-h264-bytes-96.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-bytes-96.264	rechazo motivo=Truncated
 orden-h264-bytes-97.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 orden-h264-bytes-98.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 orden-h264-bytes-99.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
-orden-h264-cabecera-1.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-10.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-100.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-11.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-12.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-1.264	rechazo motivo=Truncated
+orden-h264-cabecera-10.264	rechazo motivo=Truncated
+orden-h264-cabecera-100.264	rechazo motivo=Truncated
+orden-h264-cabecera-11.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+orden-h264-cabecera-12.264	rechazo motivo=Truncated
 orden-h264-cabecera-13.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-14.264	rechazo motivo=Truncated
-orden-h264-cabecera-15.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-15.264	rechazo motivo=Truncated
 orden-h264-cabecera-16.264	rechazo motivo=Unsupported("inter_without_reference")
 orden-h264-cabecera-17.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 orden-h264-cabecera-18.264	rechazo motivo=Truncated
 orden-h264-cabecera-19.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-cabecera-2.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-20.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-21.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-2.264	rechazo motivo=Truncated
+orden-h264-cabecera-20.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+orden-h264-cabecera-21.264	rechazo motivo=Unsupported("B_without_references")
 orden-h264-cabecera-22.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-23.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-23.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 orden-h264-cabecera-24.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
-orden-h264-cabecera-25.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-26.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-27.264	rechazo motivo=Unsupported("inter_without_reference")
+orden-h264-cabecera-25.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+orden-h264-cabecera-26.264	rechazo motivo=Unsupported("invalid_chroma_format_idc")
+orden-h264-cabecera-27.264	rechazo motivo=Truncated
 orden-h264-cabecera-28.264	rechazo motivo=Truncated
 orden-h264-cabecera-29.264	rechazo motivo=Truncated
-orden-h264-cabecera-3.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-3.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-30.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-31.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-32.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-33.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-34.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-35.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+orden-h264-cabecera-31.264	rechazo motivo=Unsupported("invalid_weight_denom")
+orden-h264-cabecera-32.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+orden-h264-cabecera-33.264	rechazo motivo=Truncated
+orden-h264-cabecera-34.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+orden-h264-cabecera-35.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 orden-h264-cabecera-36.264	rechazo motivo=Unsupported("inter_without_reference")
-orden-h264-cabecera-37.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+orden-h264-cabecera-37.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 orden-h264-cabecera-38.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
-orden-h264-cabecera-39.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-39.264	rechazo motivo=Truncated
 orden-h264-cabecera-4.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-orden-h264-cabecera-40.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-41.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
+orden-h264-cabecera-40.264	rechazo motivo=Unsupported("invalid_weight_denom")
+orden-h264-cabecera-41.264	rechazo motivo=Unsupported("B_without_references")
 orden-h264-cabecera-42.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 orden-h264-cabecera-43.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-orden-h264-cabecera-44.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-45.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-44.264	rechazo motivo=Unsupported("invalid_chroma_format_idc")
+orden-h264-cabecera-45.264	rechazo motivo=Truncated
 orden-h264-cabecera-46.264	rechazo motivo=Unsupported("invalid_weight_denom")
 orden-h264-cabecera-47.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 orden-h264-cabecera-48.264	rechazo motivo=Truncated
 orden-h264-cabecera-49.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-cabecera-5.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-50.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-51.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-52.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-53.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-5.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+orden-h264-cabecera-50.264	rechazo motivo=Unsupported("inter_without_reference")
+orden-h264-cabecera-51.264	rechazo motivo=MissingParameterSet
+orden-h264-cabecera-52.264	rechazo motivo=MissingParameterSet
+orden-h264-cabecera-53.264	rechazo motivo=Truncated
 orden-h264-cabecera-54.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-55.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-56.264	rechazo motivo=Truncated
 orden-h264-cabecera-57.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-58.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-59.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-6.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-58.264	rechazo motivo=Truncated
+orden-h264-cabecera-59.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+orden-h264-cabecera-6.264	rechazo motivo=Truncated
 orden-h264-cabecera-60.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-61.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 orden-h264-cabecera-62.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
-orden-h264-cabecera-63.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-64.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-63.264	rechazo motivo=Truncated
+orden-h264-cabecera-64.264	rechazo motivo=Truncated
 orden-h264-cabecera-65.264	rechazo motivo=Truncated
 orden-h264-cabecera-66.264	rechazo motivo=Truncated
 orden-h264-cabecera-67.264	rechazo motivo=Unsupported("P_Skip_without_reference")
 orden-h264-cabecera-68.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-69.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-7.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-70.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-71.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-69.264	rechazo motivo=Truncated
+orden-h264-cabecera-7.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+orden-h264-cabecera-70.264	rechazo motivo=MissingParameterSet
+orden-h264-cabecera-71.264	rechazo motivo=Truncated
 orden-h264-cabecera-72.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 orden-h264-cabecera-73.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-orden-h264-cabecera-74.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-75.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-76.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-74.264	rechazo motivo=Truncated
+orden-h264-cabecera-75.264	rechazo motivo=Truncated
+orden-h264-cabecera-76.264	rechazo motivo=MissingParameterSet
 orden-h264-cabecera-77.264	rechazo motivo=Truncated
 orden-h264-cabecera-78.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-79.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-8.264	rechazo motivo=Unsupported("inter_without_reference")
+orden-h264-cabecera-79.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+orden-h264-cabecera-8.264	rechazo motivo=Truncated
 orden-h264-cabecera-80.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
 orden-h264-cabecera-81.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-orden-h264-cabecera-82.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
-orden-h264-cabecera-83.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-82.264	rechazo motivo=Truncated
+orden-h264-cabecera-83.264	rechazo motivo=Unsupported("invalid_bit_depth_minus8")
 orden-h264-cabecera-84.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 orden-h264-cabecera-85.264	rechazo motivo=Truncated
 orden-h264-cabecera-86.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
 orden-h264-cabecera-87.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-orden-h264-cabecera-88.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-89.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-88.264	rechazo motivo=MissingParameterSet
+orden-h264-cabecera-89.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 orden-h264-cabecera-9.264	rechazo motivo=Truncated
 orden-h264-cabecera-90.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-orden-h264-cabecera-91.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-91.264	rechazo motivo=Truncated
 orden-h264-cabecera-92.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-93.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-orden-h264-cabecera-94.264	rechazo motivo=Unsupported("non-4:2:0_chroma")
+orden-h264-cabecera-93.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+orden-h264-cabecera-94.264	rechazo motivo=MissingParameterSet
 orden-h264-cabecera-95.264	rechazo motivo=MissingParameterSet
 orden-h264-cabecera-96.264	rechazo motivo=Truncated
 orden-h264-cabecera-97.264	rechazo motivo=MissingParameterSet
-orden-h264-cabecera-98.264	rechazo motivo=Unsupported("SP/SI_slices")
-orden-h264-cabecera-99.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+orden-h264-cabecera-98.264	rechazo motivo=Unsupported("invalid_slice_type")
+orden-h264-cabecera-99.264	rechazo motivo=MissingParameterSet
 orden-h264-duplicar-1.264	rechazo motivo=MissingParameterSet
 orden-h264-duplicar-10.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-duplicar-100.264	rechazo motivo=MissingParameterSet
@@ -1608,7 +1609,7 @@ orden-h264-duplicar-76.264	rechazo motivo=Truncated
 orden-h264-duplicar-77.264	rechazo motivo=MissingParameterSet
 orden-h264-duplicar-78.264	rechazo motivo=MissingParameterSet
 orden-h264-duplicar-79.264	rechazo motivo=Truncated
-orden-h264-duplicar-8.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-duplicar-8.264	rechazo motivo=Truncated
 orden-h264-duplicar-80.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
 orden-h264-duplicar-81.264	ok fotogramas=20 32x32 huella=198e35572590ac040749e0f0dedfc3a049b1625f3b2827c8a95501ba8d237804
 orden-h264-duplicar-82.264	ok fotogramas=20 32x32 huella=834ea816c9bff4471b2a12bd0220c98886823b49a1a68fd056b101d66ae4de17
@@ -1620,7 +1621,7 @@ orden-h264-duplicar-87.264	ok fotogramas=20 32x32 huella=834ea816c9bff4471b2a12b
 orden-h264-duplicar-88.264	rechazo motivo=MissingParameterSet
 orden-h264-duplicar-89.264	ok fotogramas=20 32x32 huella=834ea816c9bff4471b2a12bd0220c98886823b49a1a68fd056b101d66ae4de17
 orden-h264-duplicar-9.264	ok fotogramas=20 32x32 huella=834ea816c9bff4471b2a12bd0220c98886823b49a1a68fd056b101d66ae4de17
-orden-h264-duplicar-90.264	rechazo motivo=Inconsistent("mapa_de_POC")
+orden-h264-duplicar-90.264	rechazo motivo=Truncated
 orden-h264-duplicar-91.264	ok fotogramas=20 32x32 huella=834ea816c9bff4471b2a12bd0220c98886823b49a1a68fd056b101d66ae4de17
 orden-h264-duplicar-92.264	ok fotogramas=20 32x32 huella=198e35572590ac040749e0f0dedfc3a049b1625f3b2827c8a95501ba8d237804
 orden-h264-duplicar-93.264	ok fotogramas=10 32x32 huella=10bda18ffc3d6b24ee6c7ec0c806b058dc0953e7366e6c2ae28009db80d70bdf
@@ -1747,7 +1748,7 @@ video-bytes-20.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macr
 video-bytes-21.264	rechazo motivo=Truncated
 video-bytes-22.264	ok fotogramas=10 64x48 huella=1698cd30ea3ce193fafcc25219f5a9325bd0b03989bf7b81343be71542fd4a0b
 video-bytes-23.264	rechazo motivo=Truncated
-video-bytes-24.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-bytes-24.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-bytes-25.264	rechazo motivo=Truncated
 video-bytes-26.264	rechazo motivo=Truncated
 video-bytes-27.264	rechazo motivo=Truncated
@@ -1755,7 +1756,7 @@ video-bytes-28.264	rechazo motivo=MissingParameterSet
 video-bytes-29.264	ok fotogramas=10 64x48 huella=e55a1ba5843763d60be6ee551f548a1760f48ec11d626ff22ba930cf185b30a7
 video-bytes-3.264	rechazo motivo=Truncated
 video-bytes-30.264	rechazo motivo=Truncated
-video-bytes-31.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-bytes-31.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-bytes-32.264	rechazo motivo=Truncated
 video-bytes-33.264	rechazo motivo=Truncated
 video-bytes-34.264	rechazo motivo=Truncated
@@ -1772,7 +1773,7 @@ video-bytes-43.264	rechazo motivo=Truncated
 video-bytes-44.264	rechazo motivo=MissingParameterSet
 video-bytes-45.264	rechazo motivo=Truncated
 video-bytes-46.264	rechazo motivo=Truncated
-video-bytes-47.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+video-bytes-47.264	rechazo motivo=Unsupported("num_slice_groups_minus1_>_7")
 video-bytes-48.264	rechazo motivo=Truncated
 video-bytes-49.264	rechazo motivo=Truncated
 video-bytes-5.264	ok fotogramas=10 64x48 huella=1698cd30ea3ce193fafcc25219f5a9325bd0b03989bf7b81343be71542fd4a0b
@@ -1806,7 +1807,7 @@ video-bytes-74.264	rechazo motivo=MissingParameterSet
 video-bytes-75.264	rechazo motivo=Truncated
 video-bytes-76.264	rechazo motivo=Truncated
 video-bytes-77.264	rechazo motivo=Truncated
-video-bytes-78.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-bytes-78.264	rechazo motivo=Truncated
 video-bytes-79.264	rechazo motivo=Truncated
 video-bytes-8.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
 video-bytes-80.264	rechazo motivo=Truncated
@@ -1830,25 +1831,25 @@ video-bytes-96.264	rechazo motivo=Truncated
 video-bytes-97.264	rechazo motivo=Truncated
 video-bytes-98.264	rechazo motivo=Truncated
 video-bytes-99.264	ok fotogramas=10 64x48 huella=d75f724965cc65ac6850e4117fc6b227d9a7af712093616783630745428bf373
-video-cabecera-1.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+video-cabecera-1.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 video-cabecera-10.264	rechazo motivo=Truncated
 video-cabecera-100.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-11.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-video-cabecera-12.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-video-cabecera-13.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-12.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+video-cabecera-13.264	rechazo motivo=MissingParameterSet
 video-cabecera-14.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-15.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-16.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-17.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-18.264	rechazo motivo=Truncated
 video-cabecera-19.264	rechazo motivo=Unsupported("inter_without_reference")
-video-cabecera-2.264	rechazo motivo=Unsupported("slice_continues_a_missing_picture")
-video-cabecera-20.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+video-cabecera-2.264	rechazo motivo=Unsupported("inter_without_reference")
+video-cabecera-20.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 video-cabecera-21.264	rechazo motivo=Unsupported("B_without_references")
 video-cabecera-22.264	rechazo motivo=Truncated
 video-cabecera-23.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-24.264	rechazo motivo=Truncated
-video-cabecera-25.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-25.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-26.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-27.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-28.264	rechazo motivo=Truncated
@@ -1858,15 +1859,15 @@ video-cabecera-30.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-31.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 video-cabecera-32.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 video-cabecera-33.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
-video-cabecera-34.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-video-cabecera-35.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+video-cabecera-34.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+video-cabecera-35.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 video-cabecera-36.264	rechazo motivo=Unsupported("inter_without_reference")
-video-cabecera-37.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
+video-cabecera-37.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
 video-cabecera-38.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 video-cabecera-39.264	rechazo motivo=Truncated
-video-cabecera-4.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-4.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-40.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-video-cabecera-41.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-41.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-42.264	rechazo motivo=MissingParameterSet
 video-cabecera-43.264	rechazo motivo=Truncated
 video-cabecera-44.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
@@ -1877,41 +1878,41 @@ video-cabecera-48.264	rechazo motivo=Truncated
 video-cabecera-49.264	rechazo motivo=Unsupported("invalid_MMCO")
 video-cabecera-5.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-50.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-video-cabecera-51.264	rechazo motivo=Unsupported("SP/SI_slices")
-video-cabecera-52.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-video-cabecera-53.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-51.264	rechazo motivo=Unsupported("invalid_slice_type")
+video-cabecera-52.264	rechazo motivo=MissingParameterSet
+video-cabecera-53.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-54.264	rechazo motivo=Truncated
 video-cabecera-55.264	rechazo motivo=Unsupported("only_I_4x4_/_I_16x16_/_I_PCM_macroblocks")
 video-cabecera-56.264	rechazo motivo=MissingParameterSet
 video-cabecera-57.264	rechazo motivo=MissingParameterSet
-video-cabecera-58.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-video-cabecera-59.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-58.264	rechazo motivo=Unsupported("num_slice_groups_minus1_>_7")
+video-cabecera-59.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-6.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-60.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
 video-cabecera-61.264	rechazo motivo=Truncated
 video-cabecera-62.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-63.264	rechazo motivo=Unsupported("frame_too_large")
-video-cabecera-64.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-64.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-65.264	rechazo motivo=Truncated
 video-cabecera-66.264	rechazo motivo=Unsupported("deblocking_filter_offset_out_of_range")
 video-cabecera-67.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-68.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-69.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
-video-cabecera-7.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-7.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-70.264	rechazo motivo=MissingParameterSet
-video-cabecera-71.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-71.264	rechazo motivo=Truncated
 video-cabecera-72.264	rechazo motivo=Unsupported("crop_exceeds_frame")
-video-cabecera-73.264	rechazo motivo=Unsupported("slice_groups_(FMO)")
-video-cabecera-74.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-73.264	rechazo motivo=Unsupported("slice_group_map_type_>_6")
+video-cabecera-74.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-75.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-76.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-77.264	rechazo motivo=Truncated
 video-cabecera-78.264	rechazo motivo=MissingParameterSet
-video-cabecera-79.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-79.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-8.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
 video-cabecera-80.264	rechazo motivo=Truncated
 video-cabecera-81.264	rechazo motivo=Truncated
-video-cabecera-82.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-82.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
 video-cabecera-83.264	rechazo motivo=Unsupported("invalid_log2_max_pic_order_cnt_lsb")
 video-cabecera-84.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-85.264	rechazo motivo=Unsupported("inter_without_reference")
@@ -1922,8 +1923,8 @@ video-cabecera-89.264	rechazo motivo=Unsupported("inter_without_reference")
 video-cabecera-9.264	rechazo motivo=Truncated
 video-cabecera-90.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-91.264	rechazo motivo=Unsupported("invalid_weight_denom")
-video-cabecera-92.264	rechazo motivo=Unsupported("interlace_/_field_coding")
-video-cabecera-93.264	rechazo motivo=Unsupported("interlace_/_field_coding")
+video-cabecera-92.264	rechazo motivo=Truncated
+video-cabecera-93.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-94.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
 video-cabecera-95.264	rechazo motivo=Unsupported("crop_exceeds_frame")
 video-cabecera-96.264	rechazo motivo=Truncated
@@ -2130,3 +2131,403 @@ video-truncar-96.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb924
 video-truncar-97.264	rechazo motivo=Truncated
 video-truncar-98.264	rechazo motivo=Truncated
 video-truncar-99.264	rechazo motivo=Truncated
+x264-422-bytes-1.264	rechazo motivo=Truncated
+x264-422-bytes-10.264	rechazo motivo=Truncated
+x264-422-bytes-100.264	rechazo motivo=Truncated
+x264-422-bytes-11.264	rechazo motivo=Truncated
+x264-422-bytes-12.264	rechazo motivo=Truncated
+x264-422-bytes-13.264	rechazo motivo=Truncated
+x264-422-bytes-14.264	rechazo motivo=Truncated
+x264-422-bytes-15.264	rechazo motivo=Truncated
+x264-422-bytes-16.264	rechazo motivo=Truncated
+x264-422-bytes-17.264	rechazo motivo=Truncated
+x264-422-bytes-18.264	rechazo motivo=Truncated
+x264-422-bytes-19.264	rechazo motivo=Truncated
+x264-422-bytes-2.264	rechazo motivo=Truncated
+x264-422-bytes-20.264	rechazo motivo=Truncated
+x264-422-bytes-21.264	rechazo motivo=Truncated
+x264-422-bytes-22.264	rechazo motivo=Truncated
+x264-422-bytes-23.264	rechazo motivo=Truncated
+x264-422-bytes-24.264	rechazo motivo=Truncated
+x264-422-bytes-25.264	rechazo motivo=Truncated
+x264-422-bytes-26.264	rechazo motivo=Truncated
+x264-422-bytes-27.264	rechazo motivo=Truncated
+x264-422-bytes-28.264	rechazo motivo=Truncated
+x264-422-bytes-29.264	rechazo motivo=Truncated
+x264-422-bytes-3.264	rechazo motivo=Truncated
+x264-422-bytes-30.264	rechazo motivo=Truncated
+x264-422-bytes-31.264	rechazo motivo=Truncated
+x264-422-bytes-32.264	rechazo motivo=Truncated
+x264-422-bytes-33.264	rechazo motivo=Truncated
+x264-422-bytes-34.264	rechazo motivo=Truncated
+x264-422-bytes-35.264	rechazo motivo=Truncated
+x264-422-bytes-36.264	rechazo motivo=Truncated
+x264-422-bytes-37.264	rechazo motivo=Truncated
+x264-422-bytes-38.264	rechazo motivo=Truncated
+x264-422-bytes-39.264	ok fotogramas=3 640x346 huella=4d39536a1062c1d843affb85a4f44616dd94ea122589c382d8b14e5d4af5994e
+x264-422-bytes-4.264	rechazo motivo=Truncated
+x264-422-bytes-40.264	rechazo motivo=Truncated
+x264-422-bytes-41.264	ok fotogramas=3 640x346 huella=379d4b148b44023fce973fdf693b56ecbadcdb2e193dc787e1ab65b1a77fbf26
+x264-422-bytes-42.264	rechazo motivo=Truncated
+x264-422-bytes-43.264	rechazo motivo=Truncated
+x264-422-bytes-44.264	rechazo motivo=Truncated
+x264-422-bytes-45.264	rechazo motivo=Truncated
+x264-422-bytes-46.264	rechazo motivo=Truncated
+x264-422-bytes-47.264	rechazo motivo=Truncated
+x264-422-bytes-48.264	rechazo motivo=Truncated
+x264-422-bytes-49.264	rechazo motivo=Truncated
+x264-422-bytes-5.264	rechazo motivo=Truncated
+x264-422-bytes-50.264	rechazo motivo=Truncated
+x264-422-bytes-51.264	rechazo motivo=Truncated
+x264-422-bytes-52.264	rechazo motivo=Truncated
+x264-422-bytes-53.264	rechazo motivo=Truncated
+x264-422-bytes-54.264	rechazo motivo=Truncated
+x264-422-bytes-55.264	rechazo motivo=Truncated
+x264-422-bytes-56.264	rechazo motivo=Truncated
+x264-422-bytes-57.264	rechazo motivo=Truncated
+x264-422-bytes-58.264	rechazo motivo=Truncated
+x264-422-bytes-59.264	rechazo motivo=Truncated
+x264-422-bytes-6.264	rechazo motivo=Truncated
+x264-422-bytes-60.264	rechazo motivo=Truncated
+x264-422-bytes-61.264	rechazo motivo=Truncated
+x264-422-bytes-62.264	rechazo motivo=Truncated
+x264-422-bytes-63.264	rechazo motivo=Truncated
+x264-422-bytes-64.264	rechazo motivo=Truncated
+x264-422-bytes-65.264	rechazo motivo=Truncated
+x264-422-bytes-66.264	rechazo motivo=Truncated
+x264-422-bytes-67.264	rechazo motivo=Truncated
+x264-422-bytes-68.264	rechazo motivo=Truncated
+x264-422-bytes-69.264	rechazo motivo=Truncated
+x264-422-bytes-7.264	rechazo motivo=Truncated
+x264-422-bytes-70.264	rechazo motivo=Truncated
+x264-422-bytes-71.264	rechazo motivo=Truncated
+x264-422-bytes-72.264	rechazo motivo=Truncated
+x264-422-bytes-73.264	rechazo motivo=Truncated
+x264-422-bytes-74.264	rechazo motivo=Truncated
+x264-422-bytes-75.264	rechazo motivo=Truncated
+x264-422-bytes-76.264	rechazo motivo=Truncated
+x264-422-bytes-77.264	rechazo motivo=Truncated
+x264-422-bytes-78.264	rechazo motivo=Truncated
+x264-422-bytes-79.264	rechazo motivo=Truncated
+x264-422-bytes-8.264	rechazo motivo=Truncated
+x264-422-bytes-80.264	rechazo motivo=Truncated
+x264-422-bytes-81.264	rechazo motivo=Truncated
+x264-422-bytes-82.264	rechazo motivo=Truncated
+x264-422-bytes-83.264	rechazo motivo=Truncated
+x264-422-bytes-84.264	rechazo motivo=Truncated
+x264-422-bytes-85.264	rechazo motivo=Truncated
+x264-422-bytes-86.264	rechazo motivo=Truncated
+x264-422-bytes-87.264	rechazo motivo=Truncated
+x264-422-bytes-88.264	rechazo motivo=Truncated
+x264-422-bytes-89.264	rechazo motivo=Truncated
+x264-422-bytes-9.264	rechazo motivo=Truncated
+x264-422-bytes-90.264	rechazo motivo=Truncated
+x264-422-bytes-91.264	rechazo motivo=Truncated
+x264-422-bytes-92.264	rechazo motivo=Truncated
+x264-422-bytes-93.264	rechazo motivo=Truncated
+x264-422-bytes-94.264	rechazo motivo=Truncated
+x264-422-bytes-95.264	rechazo motivo=Truncated
+x264-422-bytes-96.264	rechazo motivo=Truncated
+x264-422-bytes-97.264	rechazo motivo=Truncated
+x264-422-bytes-98.264	rechazo motivo=Truncated
+x264-422-bytes-99.264	rechazo motivo=Truncated
+x264-422-cabecera-1.264	rechazo motivo=Truncated
+x264-422-cabecera-10.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-100.264	rechazo motivo=Truncated
+x264-422-cabecera-11.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-12.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-13.264	rechazo motivo=Unsupported("B_without_references")
+x264-422-cabecera-14.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-15.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-16.264	rechazo motivo=Truncated
+x264-422-cabecera-17.264	rechazo motivo=Truncated
+x264-422-cabecera-18.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-19.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
+x264-422-cabecera-2.264	rechazo motivo=Truncated
+x264-422-cabecera-20.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-21.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-22.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-23.264	rechazo motivo=Truncated
+x264-422-cabecera-24.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-25.264	rechazo motivo=Truncated
+x264-422-cabecera-26.264	rechazo motivo=Truncated
+x264-422-cabecera-27.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-28.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
+x264-422-cabecera-29.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-3.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+x264-422-cabecera-30.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-31.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-32.264	rechazo motivo=Truncated
+x264-422-cabecera-33.264	rechazo motivo=Truncated
+x264-422-cabecera-34.264	rechazo motivo=Truncated
+x264-422-cabecera-35.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-36.264	rechazo motivo=Truncated
+x264-422-cabecera-37.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-38.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-39.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-4.264	rechazo motivo=Truncated
+x264-422-cabecera-40.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-41.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-42.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
+x264-422-cabecera-43.264	rechazo motivo=Truncated
+x264-422-cabecera-44.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
+x264-422-cabecera-45.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-46.264	rechazo motivo=Unsupported("SP/SI_slices_outside_4:2:0_8-bit_4x4_(Extended_profile)")
+x264-422-cabecera-47.264	rechazo motivo=Truncated
+x264-422-cabecera-48.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-49.264	rechazo motivo=Truncated
+x264-422-cabecera-5.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-50.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-51.264	rechazo motivo=Truncated
+x264-422-cabecera-52.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-53.264	rechazo motivo=Truncated
+x264-422-cabecera-54.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
+x264-422-cabecera-55.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
+x264-422-cabecera-56.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-57.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-58.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-59.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-6.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-60.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
+x264-422-cabecera-61.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-62.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-63.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+x264-422-cabecera-64.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-65.264	rechazo motivo=Unsupported("invalid_ref_pic_list_modification")
+x264-422-cabecera-66.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-67.264	rechazo motivo=Unsupported("crop_exceeds_frame")
+x264-422-cabecera-68.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-69.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-7.264	rechazo motivo=Truncated
+x264-422-cabecera-70.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-71.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-72.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-73.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-74.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-75.264	rechazo motivo=Unsupported("invalid_log2_max_pic_order_cnt_lsb")
+x264-422-cabecera-76.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-77.264	rechazo motivo=Truncated
+x264-422-cabecera-78.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-79.264	rechazo motivo=Unsupported("invalid_log2_max_frame_num")
+x264-422-cabecera-8.264	rechazo motivo=Unsupported("invalid_pic_order_cnt_type")
+x264-422-cabecera-80.264	rechazo motivo=Truncated
+x264-422-cabecera-81.264	rechazo motivo=Truncated
+x264-422-cabecera-82.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-83.264	rechazo motivo=Truncated
+x264-422-cabecera-84.264	rechazo motivo=Truncated
+x264-422-cabecera-85.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-86.264	rechazo motivo=Unsupported("invalid_MMCO")
+x264-422-cabecera-87.264	rechazo motivo=Truncated
+x264-422-cabecera-88.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-89.264	rechazo motivo=Truncated
+x264-422-cabecera-9.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
+x264-422-cabecera-90.264	rechazo motivo=Unsupported("invalid_slice_type")
+x264-422-cabecera-91.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-92.264	rechazo motivo=Unsupported("invalid_disable_deblocking_filter_idc")
+x264-422-cabecera-93.264	rechazo motivo=Unsupported("invalid_cabac_init_idc")
+x264-422-cabecera-94.264	rechazo motivo=Unsupported("invalid_log2_max_pic_order_cnt_lsb")
+x264-422-cabecera-95.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-96.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-97.264	rechazo motivo=Unsupported("direct_8x8_inference_flag_0_with_frame_mbs_only_flag_0")
+x264-422-cabecera-98.264	rechazo motivo=MissingParameterSet
+x264-422-cabecera-99.264	rechazo motivo=Truncated
+x264-422-duplicar-1.264	rechazo motivo=Truncated
+x264-422-duplicar-10.264	rechazo motivo=Truncated
+x264-422-duplicar-100.264	rechazo motivo=Truncated
+x264-422-duplicar-11.264	rechazo motivo=Truncated
+x264-422-duplicar-12.264	rechazo motivo=Truncated
+x264-422-duplicar-13.264	rechazo motivo=Truncated
+x264-422-duplicar-14.264	rechazo motivo=Truncated
+x264-422-duplicar-15.264	rechazo motivo=Truncated
+x264-422-duplicar-16.264	rechazo motivo=Truncated
+x264-422-duplicar-17.264	rechazo motivo=Truncated
+x264-422-duplicar-18.264	rechazo motivo=Truncated
+x264-422-duplicar-19.264	rechazo motivo=Truncated
+x264-422-duplicar-2.264	rechazo motivo=Truncated
+x264-422-duplicar-20.264	rechazo motivo=Truncated
+x264-422-duplicar-21.264	rechazo motivo=Truncated
+x264-422-duplicar-22.264	rechazo motivo=Truncated
+x264-422-duplicar-23.264	rechazo motivo=Truncated
+x264-422-duplicar-24.264	rechazo motivo=Truncated
+x264-422-duplicar-25.264	rechazo motivo=Truncated
+x264-422-duplicar-26.264	rechazo motivo=Truncated
+x264-422-duplicar-27.264	rechazo motivo=Truncated
+x264-422-duplicar-28.264	ok fotogramas=3 640x346 huella=b01d056f211ad5fd46639e86f03222e78d16f8090de80ddcfaea3bde8d7a5810
+x264-422-duplicar-29.264	rechazo motivo=Truncated
+x264-422-duplicar-3.264	ok fotogramas=3 640x346 huella=0e5ea8ed8821d9a9b4922ea58b52969d172f78c9c26ab38ef4f884d7e21943fc
+x264-422-duplicar-30.264	rechazo motivo=Truncated
+x264-422-duplicar-31.264	rechazo motivo=Truncated
+x264-422-duplicar-32.264	rechazo motivo=Truncated
+x264-422-duplicar-33.264	rechazo motivo=Truncated
+x264-422-duplicar-34.264	ok fotogramas=3 640x346 huella=c2e3f860f83bc14e8750441624b83c42e4cb4c6dda849584748121fcfe7511a6
+x264-422-duplicar-35.264	rechazo motivo=Truncated
+x264-422-duplicar-36.264	rechazo motivo=Truncated
+x264-422-duplicar-37.264	rechazo motivo=Truncated
+x264-422-duplicar-38.264	rechazo motivo=Truncated
+x264-422-duplicar-39.264	ok fotogramas=3 640x346 huella=7691287e552a26e088086915e69b1ad6555cda1675802061fe46062d3466fdae
+x264-422-duplicar-4.264	rechazo motivo=Truncated
+x264-422-duplicar-40.264	ok fotogramas=3 640x346 huella=f7b75696c1a41b6bae881dff9da7f5b85cf0b0a908b17ce417950209249ceb9b
+x264-422-duplicar-41.264	rechazo motivo=Truncated
+x264-422-duplicar-42.264	ok fotogramas=3 640x346 huella=84bacb722feb23da5ddd954794e27d5d9867c8243440713ccc4c2087f7a02cc9
+x264-422-duplicar-43.264	rechazo motivo=Truncated
+x264-422-duplicar-44.264	ok fotogramas=3 640x346 huella=c9c2bb5f58dc40c655eac59076aeefad55e592f56d2b0daa1d41876d94336ac9
+x264-422-duplicar-45.264	rechazo motivo=Truncated
+x264-422-duplicar-46.264	rechazo motivo=Truncated
+x264-422-duplicar-47.264	rechazo motivo=Truncated
+x264-422-duplicar-48.264	rechazo motivo=Truncated
+x264-422-duplicar-49.264	rechazo motivo=Truncated
+x264-422-duplicar-5.264	rechazo motivo=Truncated
+x264-422-duplicar-50.264	rechazo motivo=Truncated
+x264-422-duplicar-51.264	rechazo motivo=Truncated
+x264-422-duplicar-52.264	rechazo motivo=Truncated
+x264-422-duplicar-53.264	ok fotogramas=3 640x346 huella=2ce530b5c95c25aeba0447bbcae487eb63222cb2ee2aa72d7c48deab97da0a4c
+x264-422-duplicar-54.264	rechazo motivo=Truncated
+x264-422-duplicar-55.264	rechazo motivo=Truncated
+x264-422-duplicar-56.264	rechazo motivo=Truncated
+x264-422-duplicar-57.264	rechazo motivo=Truncated
+x264-422-duplicar-58.264	rechazo motivo=Truncated
+x264-422-duplicar-59.264	ok fotogramas=3 640x346 huella=ea6385bc4d0f5db5227b18556a7f0c1ba60d67dc52e6875d43023a1cfa6b161b
+x264-422-duplicar-6.264	rechazo motivo=Truncated
+x264-422-duplicar-60.264	rechazo motivo=Truncated
+x264-422-duplicar-61.264	rechazo motivo=Truncated
+x264-422-duplicar-62.264	rechazo motivo=Truncated
+x264-422-duplicar-63.264	rechazo motivo=Truncated
+x264-422-duplicar-64.264	ok fotogramas=3 640x346 huella=d913e647e5ddb17e484585dd376baff42ee2a33904192a4d568c6c7c8b9e6b8f
+x264-422-duplicar-65.264	rechazo motivo=Truncated
+x264-422-duplicar-66.264	rechazo motivo=Truncated
+x264-422-duplicar-67.264	rechazo motivo=Truncated
+x264-422-duplicar-68.264	ok fotogramas=3 640x346 huella=691058466222704f30452e213a39ae72fca616ef78ba67dde7d8778cf8845ff5
+x264-422-duplicar-69.264	rechazo motivo=Truncated
+x264-422-duplicar-7.264	rechazo motivo=Truncated
+x264-422-duplicar-70.264	rechazo motivo=Truncated
+x264-422-duplicar-71.264	rechazo motivo=Truncated
+x264-422-duplicar-72.264	rechazo motivo=Truncated
+x264-422-duplicar-73.264	rechazo motivo=Truncated
+x264-422-duplicar-74.264	rechazo motivo=Truncated
+x264-422-duplicar-75.264	rechazo motivo=Truncated
+x264-422-duplicar-76.264	rechazo motivo=Truncated
+x264-422-duplicar-77.264	rechazo motivo=Truncated
+x264-422-duplicar-78.264	rechazo motivo=Truncated
+x264-422-duplicar-79.264	rechazo motivo=Truncated
+x264-422-duplicar-8.264	rechazo motivo=Truncated
+x264-422-duplicar-80.264	ok fotogramas=3 640x346 huella=3e9aaa4e1831896f74e60dada86ba3f6c616e141abf55e022d7224b82e025f4a
+x264-422-duplicar-81.264	rechazo motivo=Truncated
+x264-422-duplicar-82.264	rechazo motivo=Truncated
+x264-422-duplicar-83.264	ok fotogramas=3 640x346 huella=caf521c3d6e620293806243f09a1832b27364025f6a934ab643fb8390227fb21
+x264-422-duplicar-84.264	rechazo motivo=Truncated
+x264-422-duplicar-85.264	ok fotogramas=3 640x346 huella=8a8ff679b90e0161b2e2a28104654c49d41cab4ca8d546063f333faed4ea5eca
+x264-422-duplicar-86.264	ok fotogramas=3 640x346 huella=379d4b148b44023fce973fdf693b56ecbadcdb2e193dc787e1ab65b1a77fbf26
+x264-422-duplicar-87.264	rechazo motivo=Truncated
+x264-422-duplicar-88.264	rechazo motivo=Truncated
+x264-422-duplicar-89.264	ok fotogramas=3 640x346 huella=0344761fb4c9f96492b3cd056716fe012f3150ff91094ab26da57c9c7d08f264
+x264-422-duplicar-9.264	rechazo motivo=Truncated
+x264-422-duplicar-90.264	rechazo motivo=Truncated
+x264-422-duplicar-91.264	rechazo motivo=Truncated
+x264-422-duplicar-92.264	rechazo motivo=Truncated
+x264-422-duplicar-93.264	rechazo motivo=Truncated
+x264-422-duplicar-94.264	ok fotogramas=3 640x346 huella=1be66bf8da8c121476aed056aea0388e08fff1a56bcaa533805e082ed40275f5
+x264-422-duplicar-95.264	rechazo motivo=Truncated
+x264-422-duplicar-96.264	rechazo motivo=Truncated
+x264-422-duplicar-97.264	rechazo motivo=Truncated
+x264-422-duplicar-98.264	rechazo motivo=Truncated
+x264-422-duplicar-99.264	rechazo motivo=Unsupported("macroblock_coded_twice_in_one_picture")
+x264-422-truncar-1.264	ok fotogramas=2 640x346 huella=a3b81e35e47e0552ee0c2873ac75581dfee13786a9405de2b2c188eb7833d6a4
+x264-422-truncar-10.264	ok fotogramas=2 640x346 huella=cc5c1a08dab9e98f274f0897366fd6f6e6ddde37619a6fa6adf8bd8a4fe1ad45
+x264-422-truncar-100.264	ok fotogramas=2 640x346 huella=7ac900f4a53a6585ac674962b9b4efc21a6ed70a471c18780a8e91d3305b2993
+x264-422-truncar-11.264	ok fotogramas=2 640x346 huella=2203d7089e1f0e0d1025e415c60f7b195ad09527652b28b9e609c058b0efd287
+x264-422-truncar-12.264	ok fotogramas=2 640x346 huella=1cbc35ecb7a5f644e2cf4a640e3b2d1f709449889c6db0c824cacbc6cecc9d05
+x264-422-truncar-13.264	ok fotogramas=2 640x346 huella=565a5aadd84fe0b8885b0803f8e6b7ffa5e7033c83370f4163afe2bb57583f68
+x264-422-truncar-14.264	ok fotogramas=2 640x346 huella=c025e212e19281dcd3055f225f3e67e03230be0530800ed54c778c11c94636ae
+x264-422-truncar-15.264	ok fotogramas=2 640x346 huella=ede0357d6a40af272f43f2a15bce03483e65fb561695be3b317feec54f165921
+x264-422-truncar-16.264	ok fotogramas=2 640x346 huella=773629952d7bb00922d3789d084a3303458f1666b89a2a862ee9e9d2cb03a2a2
+x264-422-truncar-17.264	rechazo motivo=Truncated
+x264-422-truncar-18.264	ok fotogramas=3 640x346 huella=088ce1838665d8b647314d13f141f8528e942dc5da1f3b4dfb7f19a982a57b71
+x264-422-truncar-19.264	ok fotogramas=3 640x346 huella=42a208892acd3cab7f6a37e0430bedb586b818b0036f20f01541abf839779e10
+x264-422-truncar-2.264	ok fotogramas=2 640x346 huella=e6df177147a3c4fe46d1960c73778981a007dfc74853d1563e31ccb91dbf4dcf
+x264-422-truncar-20.264	ok fotogramas=2 640x346 huella=5ed66e3b3e49c00163c9bf2b885370b9a30670ff9f9254372069c9a2338365c1
+x264-422-truncar-21.264	ok fotogramas=2 640x346 huella=3c8fe1f835c09d5e1b604bfe6d9fc2a90eb2380af25eb633f8a5cf643d6c868b
+x264-422-truncar-22.264	ok fotogramas=2 640x346 huella=a39774aa67560341969e989a5c79602b1c693a100fcccd59ea62bb38da58aebf
+x264-422-truncar-23.264	ok fotogramas=2 640x346 huella=7e93ca25e698562208cba80ff479fc4c3437c8f41a1f4dcec17258b7c4374c86
+x264-422-truncar-24.264	ok fotogramas=2 640x346 huella=ae70961371964b1313570b779dd910dfcbef44f68d0b5f0c796a939542abd0b2
+x264-422-truncar-25.264	ok fotogramas=2 640x346 huella=9f088c607cb408e6ab3623daedad6cfcc0ea2066ed778b8c4ac4779156440ffe
+x264-422-truncar-26.264	ok fotogramas=2 640x346 huella=ce930093c2bb7545b0a6f08a2728b989ef158327625fe77908a2f07c6f42d618
+x264-422-truncar-27.264	ok fotogramas=2 640x346 huella=35f0ac9811a13bd5a9bf18772ec6ad803ca07add58c3904dd2ec4b92da267d50
+x264-422-truncar-28.264	ok fotogramas=2 640x346 huella=a451f56c77a399de6f6eb465b17ab32d5fb3777ec73222aa88132140066b6f0f
+x264-422-truncar-29.264	ok fotogramas=3 640x346 huella=175f9d12a28a43350a7305bb4c043528267e0523af343f9a840632fcd51bafa4
+x264-422-truncar-3.264	ok fotogramas=2 640x346 huella=efa79bfa518e9d7ffab78e2a61a5b38e327e374ec1464652c8779142dad7173a
+x264-422-truncar-30.264	ok fotogramas=3 640x346 huella=1090de40af94112aedac48b157ee9288ad1091931eddfc943f5c1c11a5f93005
+x264-422-truncar-31.264	ok fotogramas=2 640x346 huella=4733d4661affb2fb5adf9a4b6e8d18e3757612d9471c8f2119f49ccf1035330a
+x264-422-truncar-32.264	ok fotogramas=2 640x346 huella=0dcffb82157930d60f0815e58f486b77e381b50081897cf81623afb151bc09b6
+x264-422-truncar-33.264	ok fotogramas=2 640x346 huella=0220410fa0c9fd3383a13d1965144699ac96910ee068c65b0f18046178055e08
+x264-422-truncar-34.264	ok fotogramas=2 640x346 huella=7e2a5d652f24e300d071197c1bb88cbb02cf2857d3617ee3f61c6dbd69ee8729
+x264-422-truncar-35.264	ok fotogramas=2 640x346 huella=e0883af7e507de4e0be26dc9f257ad3f5850c23a39430ac456c9d33f3e9ef35a
+x264-422-truncar-36.264	ok fotogramas=2 640x346 huella=d04a6d8198cf40e3cd8d555af7340e42c4eeaf441fe1ff16ad395c0f3c53fbfe
+x264-422-truncar-37.264	ok fotogramas=2 640x346 huella=d7bc6d9a87d38a655706dfd1cead87963d90ad3d86ceda936dbbc4bd6ecd2781
+x264-422-truncar-38.264	ok fotogramas=2 640x346 huella=3a1daae1739b3881b529fd60e6f3da97275a856d79acf75319489e62c1d5d7ca
+x264-422-truncar-39.264	ok fotogramas=2 640x346 huella=7721a61f78587f804abf5f7b50fd3ce3ecda0c9a6fc45ab293e726b7734f1cb7
+x264-422-truncar-4.264	ok fotogramas=2 640x346 huella=e9adae126ee0d0a17d22de1eaf41bf590cdf6e3fc43083ec257e4df49ce7ddbb
+x264-422-truncar-40.264	ok fotogramas=2 640x346 huella=b73e8442b6ebf4421ac4edec8190c47804743f26504a4ef270c3615127530791
+x264-422-truncar-41.264	ok fotogramas=3 640x346 huella=b773e870bf2005c09ccd518b8413577ae6cbeca787784e72e323d0819e604789
+x264-422-truncar-42.264	ok fotogramas=3 640x346 huella=ce1f7e21d6fcc3e37d93de6587920424e50ab973c821739bafd2031effcf0db0
+x264-422-truncar-43.264	ok fotogramas=2 640x346 huella=bbc2d063fa0d4b0232529518c22eca1cac7ab68f964c6c0db9aac2843f72d31f
+x264-422-truncar-44.264	ok fotogramas=2 640x346 huella=f80642c777f15aaf90f4ee639d79a5fb25699c943722215edf5e69443a3ba037
+x264-422-truncar-45.264	ok fotogramas=2 640x346 huella=8df5bcdc949a9dcf90690f8068ac0b61e78e1ed14f4a0a31f4f943337eb64408
+x264-422-truncar-46.264	ok fotogramas=2 640x346 huella=b7a2260d7e3401317c218c49f8c092700f50498d71ed5b48111ffc01cd4adaeb
+x264-422-truncar-47.264	ok fotogramas=2 640x346 huella=af71138e98d995c772e0cc94344d665f07e21123eba171277937fffa7ac28bc3
+x264-422-truncar-48.264	ok fotogramas=2 640x346 huella=db6646ed885f344563fa2efc6bb42227b47c02ca1b9853b271186ab443e18520
+x264-422-truncar-49.264	ok fotogramas=2 640x346 huella=62f9ae05574870b1bb177c00b45996b00b8bdea489ab6c6fefe658006148a863
+x264-422-truncar-5.264	ok fotogramas=2 640x346 huella=ae715d98f5587ab526cd827cd9f903157acff1ee73d57f479b91c7f17e416a98
+x264-422-truncar-50.264	ok fotogramas=2 640x346 huella=8b4d36d2f9f5ba7984ed813a71813b4a5cb8102ee6611e8cb0bb64d3bad2144b
+x264-422-truncar-51.264	ok fotogramas=2 640x346 huella=fc3a2b60050e6766af6435cfbbcdb2593e89949b408162c9924c3d9c9aa978ca
+x264-422-truncar-52.264	ok fotogramas=3 640x346 huella=3e41f2c0b9a683acee3d3a957d7298442936bca575d05269b1c8e20cbc299ee6
+x264-422-truncar-53.264	ok fotogramas=3 640x346 huella=968082d67f7cc865477d74b3853c378d2da04e5fe4cc98fcc49e41d8c5857e4e
+x264-422-truncar-54.264	ok fotogramas=2 640x346 huella=878622ff3fe18b84a3ec20d1f0dd5a99616372406166a0dd6745d336f0fadda2
+x264-422-truncar-55.264	ok fotogramas=2 640x346 huella=b9665529ff252ce1e5cb3394c8bb624cc04644aa7ba48afbf9cd392d2ad7399f
+x264-422-truncar-56.264	ok fotogramas=2 640x346 huella=809fb8e7e12c38caf8ba9b5e444f5f2cb251d97830d3c6553f981c5fefb5e7f2
+x264-422-truncar-57.264	ok fotogramas=2 640x346 huella=471e92ab0deac64e1e6f44ab34574e42f81a0d82267fe68b4e5bb9e8ac1c50dd
+x264-422-truncar-58.264	ok fotogramas=2 640x346 huella=9714dd59383f08c7caa5a2785c9b056e7a8fd1cabdfed67eb4b2716e0e4ea0c1
+x264-422-truncar-59.264	ok fotogramas=2 640x346 huella=5e637a4be15417edf59b5c25ef8ee3c9e9495e56a5fa1ac5a396c73f5c222fe6
+x264-422-truncar-6.264	ok fotogramas=1 640x346 huella=89d74150de7301f6d143a525a7abd2156c1e141690621b841ac5b6efa9ce3b79
+x264-422-truncar-60.264	ok fotogramas=2 640x346 huella=a4ae2be6a82d3377c17fad27b4e867ff8f14d9fadefc5f3a2ae55cf676f8d8cd
+x264-422-truncar-61.264	ok fotogramas=2 640x346 huella=98de8ff4b832df5d73f0512f43e89ec2eeb01ca3101dc90f56c6b2cae13ad2f1
+x264-422-truncar-62.264	ok fotogramas=2 640x346 huella=063059b854314b9cb183c1d81cae090e9c5415cfba5d494774353980b0867f05
+x264-422-truncar-63.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+x264-422-truncar-64.264	ok fotogramas=3 640x346 huella=de22c297a72c78ef463af71feb4e73960486e9754a34f17efd865d65cfa65da2
+x264-422-truncar-65.264	ok fotogramas=2 640x346 huella=dbbf02315f2b0ec6daf81d9a99fad8767cb48c55cb5b82614a63b22e02e7b554
+x264-422-truncar-66.264	ok fotogramas=2 640x346 huella=c21c05338fff8fa0e5cdad6d96423a84fcd83e238c7d4abd11b8b710f1704e28
+x264-422-truncar-67.264	ok fotogramas=2 640x346 huella=70c307c68251496bad686e56c490ce30cc959ad4caa8a3eef3408bd5242ec1a5
+x264-422-truncar-68.264	ok fotogramas=2 640x346 huella=f0d1ce93dfbc5b4e5ee68f656dd2c2bd4be573b8f301735a4daa45b0ff1e3a75
+x264-422-truncar-69.264	ok fotogramas=2 640x346 huella=bc3154ac41373e6b6d251294c2489edf8e0b6f9dd11a5b2e15b7be9a4bd71571
+x264-422-truncar-7.264	ok fotogramas=3 640x346 huella=e46366b5c12d8566024d6bda5a2e307da6a6b32231bddb90fe8ec546fa6b0cc6
+x264-422-truncar-70.264	ok fotogramas=2 640x346 huella=a0cc2474374f24f154025933c193df34c8cee6c820593efd6e6481353483a19a
+x264-422-truncar-71.264	ok fotogramas=2 640x346 huella=4674c26a793b5a8242908679000917885ae6172fbd4f9a093e14a6b9c1247fed
+x264-422-truncar-72.264	ok fotogramas=2 640x346 huella=6512113e9e664a9297713f7df4696f10b1ea75f63636d3af2b9ee78bb77ceba9
+x264-422-truncar-73.264	ok fotogramas=2 640x346 huella=8ee159f29bf1531ab13e035cbc4890bfc33d598caffa3cc73cc4d18053496bb1
+x264-422-truncar-74.264	ok fotogramas=2 640x346 huella=bba69fc3b4b4e6ab3050d787b4fdd77bcc89eee4b5b8ca23d747b5cff1abe4cb
+x264-422-truncar-75.264	ok fotogramas=3 640x346 huella=596d92e214743b1dabc1bf99ea07875957b3002c97d36871ad492c086ce68cc5
+x264-422-truncar-76.264	ok fotogramas=3 640x346 huella=00c3116ca56a6a00062ee5e18c626a56b4abf50df63f25bf5bc4e584940b5c1f
+x264-422-truncar-77.264	ok fotogramas=2 640x346 huella=8b06f29f30024b2ab367299242d313e709ead8db01c63a524b1fb545860482b2
+x264-422-truncar-78.264	ok fotogramas=2 640x346 huella=145f5d74a30076b2c90ea87ce48e0de60fc75747c35b6e3da47080ffa685cdf2
+x264-422-truncar-79.264	ok fotogramas=2 640x346 huella=7ac570366b98bca40e998571b0705b06f2d12c9c2c7281b894c7628229d7d3bd
+x264-422-truncar-8.264	ok fotogramas=3 640x346 huella=39049c15b079997f00404a71da4a4d00b65ea033580bcaae73e88c58e71226c7
+x264-422-truncar-80.264	ok fotogramas=2 640x346 huella=97474a7d681a74e91baeefbb1d695e36cabedddbabc3fbf92140f7743d26d0dd
+x264-422-truncar-81.264	ok fotogramas=2 640x346 huella=396a143f90526a9b8a8bc4a15f1c5123c07d569327ac23e624d316a82c660495
+x264-422-truncar-82.264	ok fotogramas=2 640x346 huella=156a12c5899c15a936a55a3dc21fba0644c162011d13fa6c878b9a1cd7a02e29
+x264-422-truncar-83.264	ok fotogramas=2 640x346 huella=359ae5ba64faddbf93b22c4d91c495401cc37e9377d9c87bc20e9cbc3784c860
+x264-422-truncar-84.264	ok fotogramas=2 640x346 huella=6ee7f8dcfefd8bafe183fe8314c28671e56c21a5576f6fe928f0e55a5fb20549
+x264-422-truncar-85.264	ok fotogramas=2 640x346 huella=799928416eb48343d421888943edd68902654e938581c0f2a4f566dc12ca28ca
+x264-422-truncar-86.264	ok fotogramas=3 640x346 huella=fc1094a5bf2e71d34d03f68988784265842a223bec6b2b3d6d636f6cb88326c6
+x264-422-truncar-87.264	ok fotogramas=3 640x346 huella=b1fe354ced99ff2ca3219109feac7ea2b99619b80a5bc5fa1ff1d98c0185ed10
+x264-422-truncar-88.264	ok fotogramas=2 640x346 huella=1a6fcd2fbe9c911e70c2c47cb9addddf4b915ebb5bdbbe1902cfbfa420a5c6ef
+x264-422-truncar-89.264	ok fotogramas=2 640x346 huella=ecfe71e6c03da76a7e9e4fda07bc3fa55413f1224296b987817dd18517957ab7
+x264-422-truncar-9.264	ok fotogramas=2 640x346 huella=f81e56d60c6f0ae8223fb7e02cea2ae40ec762f90a14cf86bfd409eb8419edca
+x264-422-truncar-90.264	ok fotogramas=2 640x346 huella=0fb642501742a748f7975c325a4699a2880260b2344f4d8d34502edf1478a1ad
+x264-422-truncar-91.264	ok fotogramas=2 640x346 huella=4000d7c864cb96cc7c3ea458b46dcec2f631363a6df86bf389e4c419a28a2a93
+x264-422-truncar-92.264	ok fotogramas=2 640x346 huella=0b51cf0faf87d03b46531c16762d923250492a1761860c31c4e9585a62c55613
+x264-422-truncar-93.264	ok fotogramas=2 640x346 huella=e5b7021c1b36311dca00f85c85ccf04481ef169b99d06c5198ef8d4955a89988
+x264-422-truncar-94.264	ok fotogramas=2 640x346 huella=fdd60c422f036996d88d0fc67a78e935cbbc345f42f5ea99aa4060dfd3ed6b52
+x264-422-truncar-95.264	ok fotogramas=2 640x346 huella=23d01d01cd2e096d3921042caae6eb0768d218f8a20a3997799416f2337e7e55
+x264-422-truncar-96.264	ok fotogramas=2 640x346 huella=7ee12ef842f7db47e8eeab5f2d364e3926e95a50bda063c536423e5b9f17243d
+x264-422-truncar-97.264	ok fotogramas=0 0x0 huella=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+x264-422-truncar-98.264	ok fotogramas=3 640x346 huella=85100d47eb3750f38fac45107db8fa026068131a632e6e2050b19d2a3c91a9b3
+x264-422-truncar-99.264	ok fotogramas=2 640x346 huella=cd1f55b62f352dffa04e36c0ea09ba6f5a067a0d213c39d6cf060b90e857a0a7

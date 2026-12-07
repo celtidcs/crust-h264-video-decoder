@@ -1,137 +1,39 @@
-# Historial de Cambios y Auditoría — Crust H264 Video Decoder
+Historial de cambios de Crust H264 Video Decoder
 
-Este documento recoge de forma cronológica la evolución del decodificador, documentando las auditorías mecánicas, las correcciones de conformidad UIT-T y la reestructuración arquitectónica de la base de código.
+Este documento cuenta la evolución del proyecto de la versión más reciente a la más antigua. Para cada versión dice qué se añadió, qué se corrigió y qué cambia para quien usa la biblioteca. Las cláusulas citadas son las de la norma UIT-T H.264, edición 08/2024.
 
----
+Versión 0.2.0, del 7 de diciembre de 2026
 
-## Próxima versión (en preparación)
+Es la versión que completa la batería de conformidad de la UIT-T: sus 244 flujos salen idénticos a su referencia, frente a los 90 de la versión anterior. Rompe la compatibilidad de la biblioteca en varios puntos, que se explican al final de esta sección.
 
-- **Nombre del proyecto**: pasa a llamarse **Crust H264 Video Decoder**. El repositorio pasa a ser `crust-h264-video-decoder`, y los crates, `crust-h264-video-decoder` (biblioteca `crust_h264_video_decoder`, en `crates/crust-h264-video-decoder`) y `crust-h264-common` (biblioteca `crust_h264_common`). **Cambio incompatible**: `crusty_h264::` pasa a ser `crust_h264_video_decoder::`, y `crusty_h264_common::`, `crust_h264_common::`. La salida decodificada no cambia.
-- **Pruebas del orden de presentación (POC)**: pruebas unitarias de `poc.rs` para los tipos 0, 1 y 2 según UIT-T H.264 (06/26) §8.2.1, con valores derivados de la norma. Una de ellas reproducía una desviación de la norma en el POC de tipo 0 después de una MMCO 5 (D-2026-11-02-1 en `documentacion/defectos-conocidos.md`).
-- **POC de tipo 0 tras una MMCO 5**: se corrige el estado que usa la imagen siguiente (D-2026-11-02-1). Los cuatro flujos de conformidad de la UIT-T con MMCO 5 siguen coincidiendo fotograma a fotograma con su salida oficial.
-- **Integración de fuzzing con cargo-fuzz**: se añade el arnés formal en `fuzz/` con tres objetivos sobre la API pública (`fuzz_annex_b`, `fuzz_access_units` y `fuzz_decode_stream`), evaluados bajo libFuzzer con semilla fija (`-seed=12345`) en tandas de 100.000 ejecuciones con corpus vacío en los tres objetivos, junto con la evaluación en profundidad partiendo del corpus `fuzz/base` en `fuzz_decode_stream`.
-- **Desbordamiento aritmético en la prueba de movimiento del filtro de desbloqueo**: se sustituye la resta directa en `i16` por `wrapping_sub` en `pk_differs` (D-2026-11-02-2), evitando pánicos por comprobaciones aritméticas activas ante vectores extremos en flujos no conformes detectados por el fuzzing.
-- **Vectores de movimiento del filtro de desbloqueo**: se saturan a ±16384 cuartos de muestra en lugar de truncarse a 16 bits (D-2026-11-02-3). Con flujos no conformes, la intensidad de borde ya no depende de la CPU ni de si se usan los núcleos SIMD (`asm`), y desaparece un posible desbordamiento en el cálculo por baldosas. Los flujos conformes no cambian.
-- **Análisis estático**: un parámetro de una prueba de fuzzing se llamaba `salt` y CodeQL lo tomaba por una sal criptográfica; se renombra a `desplazamiento_patron`.
-- **POC de tipos 1 y 2 tras imágenes no de referencia y huecos de frame_num**: se actualiza secuencialmente `prev_frame_num` y `prev_frame_num_offset` con imágenes no de referencia según UIT-T H.264 §8.2.1.2 y §8.2.1.3, y se procesan los fotogramas inexistentes inferidos en huecos antes del cálculo del POC de la imagen actual (D-2026-10-21-1). Se descartan previamente los cortes redundantes (`redundant_pic_cnt != 0`, cláusula 3 definición 3.132 y §7.4.3).
-- **Fotogramas inexistentes en listas B y derivación de POC en huecos**: para secuencias con `pic_order_cnt_type != 0`, los fotogramas inexistentes inferidos en huecos derivan su POC conforme a §8.2.5.2 en lugar de fijarlo a 0; para secuencias con `pic_order_cnt_type == 0`, los fotogramas inexistentes se excluyen de las listas de referencia L0 y L1 en cortes B según §8.2.4.2.3, y la inserción de huecos no se invoca cuando `frame_num == PrevRefFrameNum` (D-2026-11-04-1).
+El nombre del proyecto pasa a ser Crust H264 Video Decoder, y sus crates, crust-h264-video-decoder y crust-h264-common. El decodificador deja de estar en la carpeta crates y pasa a ser una biblioteca con repositorio propio, de la que este proyecto lleva una copia íntegra en bibliotecas/crust-h264-video-decoder. La biblioteca es un workspace con los dos crates, sus pruebas y sus flujos de prueba, una documentación para quien la integra y un ejemplo de referencia de cómo conectarla. El banco, el arnés de fuzzing y los guiones la usan desde ese sitio. La carpeta local que recibe la compilación y las descargas pasa a llamarse datos_locales.
 
----
+Formatos nuevos. El decodificador admite ahora vídeo de 9 a 14 bits por muestra, con profundidades distintas en luma y croma (cláusula 7.4.2.1.1). Para ello toda la reconstrucción se hizo genérica en el tipo de muestra, u8 o u16, sin que la ruta de 8 bits cambie ni pierda sus núcleos SIMD; un decodificador creado con Decoder::con_muestras_de_16_bits usa la ruta de 16 bits también con 8, y la batería y la red dan con él exactamente las mismas muestras. Admite el vídeo monocromo (4:0:0), el 4:2:2, con la croma de ocho por dieciséis muestras de cada macrobloque, y el 4:4:4, tanto con los planos de color separados como con Cb y Cr codificados como la luma. Admite los macrobloques sin pérdidas, con la predicción del residuo en vertical u horizontal (cláusula 8.5.15), en cualquier formato de croma; como la batería solo los trae en 4:4:4, la prueba sin_perdidas decodifica flujos sin pérdidas en los demás formatos, codificados con el codificador de referencia JM, y exige recuperar exactamente la entrada.
 
-## 2026-11-02 — Versión v0.1.2: Pruebas Verificables desde un Clon Limpio y Crates Propios
+Vídeo entrelazado. El decodificador admite el vídeo por imágenes de campo o de cuadro (PAFF), con el orden de presentación de cada campo, los almacenes de dos campos, las listas de referencias de campos, el marcado por campos, el modo directo entre cuadros y campos y el desplazamiento del vector de croma entre campos de paridad opuesta. Admite también los cuadros MBAFF, con pares de macrobloques de campo y de cuadro mezclados, con la resolución de vecinos de la tabla 6-4 y la predicción, los contextos CABAC y el filtro de cada estructura. Los dos campos de un par salen entrelazados en un cuadro, y un campo sin pareja sale con las líneas del otro en gris, como en JM.
 
-- **Pruebas en un clon limpio**: las pruebas de integración de `rusty_h264-decoder` (`filtro_por_corte`, `mslice_reorden`, `mslice_idc2`, `ipcm_cabac`) incrustan siete salidas de referencia `tests/{cabac,cortes}_data/*_ref.yuv` que la regla `*.yuv` de `.gitignore` excluía; en un clon de v0.1.0 o v0.1.1 esas pruebas no compilaban. Ahora se versionan, y `*.yuv` y `*.264` se declaran binarios en `.gitattributes` para que git no altere sus bytes.
-- **Documentación**: comentarios y documentos sin referencias al proceso interno de desarrollo; se precisa que la ausencia de `unsafe` cubre el código propio de las bibliotecas y se declaran las dependencias que usan `unsafe` (`wide`, `safe_arch`, `bytemuck` y, con la feature `asm`, `rusty_h264-accel`).
-- **Crates propios para crates.io (sin publicar)**: `vendor/rusty_h264-decoder-0.16.0` pasa a `crates/crusty_h264` (biblioteca `crusty_h264`) y `vendor/rusty_h264-common-0.16.0` a `crates/crusty_h264-common`, ambos en la versión 0.1.2 y con crédito a Mata Network como autor original. Las features `asm` (núcleos SIMD de `rusty_h264-accel`) y `global-alloc` (asignador global `rusty_alloc-api`) dejan de estar activadas por defecto. **Cambio incompatible para quien dependía de las rutas o nombres anteriores**: `rusty_h264_decoder::` pasa a ser `crusty_h264::`.
-- **Red de equivalencia REF-1**: la línea base `red/linea-base.tsv` no incluía tres flujos reales añadidos a `vel/` (`cavlc720`, `safari1080`, `safari1080p`), por lo que `scripts/red.py comprobar` no podía pasar desde un clon limpio. Se completan; la red da ahora 2.132/2.132 desde `git archive`, y la salida decodificada es idéntica antes y después del renombrado de los crates.
-- **Verificación**: `cargo test --all-features`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo fmt --check` y `cargo audit` en verde en Linux y Windows desde un `git archive` limpio (common: 99 pruebas; decoder: 70).
+Herramientas del perfil Extended y de robustez. Se añaden los grupos de cortes con sus siete tipos de mapa y los cortes que llegan en cualquier orden: una imagen se cierra cuando tiene todos sus macrobloques. Se añaden los cortes SP y SI (cláusula 8.6), con el SP primario, el de conmutación y los macrobloques SI, y la partición de datos en CAVLC (cláusula 7.3.2.9), que reúne las tres particiones de cada corte antes de decodificarlo. Se añade la predicción ponderada explícita en los cortes B.
 
----
+Correcciones. Cr se descuantiza y se filtra con su propio desplazamiento de cuantización y no con el de Cb; dos flujos de la batería que salían distintos en Cr pasan a coincidir. Un corte I o P que sigue a uno B en la misma imagen ya no se decodifica como B, y la intensidad de los bordes de cada macrobloque se calcula con la lista 1 solo si su corte es B. El orden de presentación de tipo 0 tras una MMCO 5 usa el valor reajustado que dice la norma, y el de tipos 1 y 2 avanza también con las imágenes que no son de referencia y con las inexistentes de un hueco, que además derivan su orden y no entran en las listas B cuando el tipo es 0. En el filtro de desbloqueo, la comparación de vectores ya no puede desbordar y los vectores se saturan en lugar de truncarse, de modo que con flujos no conformes el resultado no depende de la CPU ni de la feature asm; y con asm, los segmentos de intensidad 4 de un borde mixto vuelven a filtrarse. Un índice de referencia leído con CABAC que no apunta a ninguna imagen se rechaza al leerlo, y el modo directo temporal usa la lista 1 del bloque coubicado cuando es la única que tiene.
 
-## 2026-10-30 — Versión v0.1.1: Saneamiento Integral de Codificación UTF-8 / BOM y Exportación de Reordenación
+Dependencias y API. La biblioteca deja de tener dependencias externas por defecto: se retiran bytemuck, once_cell, portable-atomic, rusty_alloc-api, wide y libm, la feature global-alloc y los módulos públicos que dependían de ellas. Se retira también el código de codificación que no usaba el decodificador. Las semillas de la prueba de robustez, que antes se generaban con el codificador original, se guardan ya generadas.
 
-- **Motivo y Detección**: Hallazgos comunicados mediante auditoría cruzada externa:
-  1. Presencia de marca BOM (`\xef\xbb\xbf`) y caracteres con doble codificación mojibake (UTF-8 interpretado como CP1252/Latin-1 y re-codificado: `â€”`, `Ã—`, `Ã­`) en 14 archivos del proyecto (incluyendo descripción de `Cargo.toml`, comentarios y docstrings).
-  2. Módulo huérfano `reordenacion.rs` en el árbol de `rusty_h264-decoder`, el cual no estaba expuesto en `src/lib.rs` y requería `#[path]` externo para ser consumido por el banco de pruebas.
-- **Acciones Realizadas**:
-  - Eliminación determinista de marcas BOM y reversión exacta del mojibake en los 14 archivos afectados mediante transcodificación byte a byte sin pérdida. Cero archivos con BOM y cero caracteres residuales en todo el repositorio.
-  - Exportación formal de `pub mod reordenacion;` y tipos principales (`OrdenPresentacionH264`, `ReordenacionH264`, `capacidad_dpb`, `MAX_IMAGENES_DPB`) en `rusty_h264-decoder/src/lib.rs`.
-  - Compatibilidad `#![no_std]` garantizada en `reordenacion.rs` incorporando importaciones explícitas de `alloc::vec::Vec`.
-  - Refactorización de `src/main.rs` para consumir `rusty_h264_decoder::reordenacion` directamente como dependencia de biblioteca, eliminando la directiva `#[path]`.
-  - Actualización del versionado SemVer a `0.1.1` (`v0.1.1`).
-- **Verificación Mecánica**:
-  - `cargo test --all-targets`: superado (incluyendo las 7 pruebas unitarias de reordenación integradas en el test runner de la biblioteca).
-  - `cargo clippy --all-targets -- -D warnings`: 0 avisos.
-  - `cargo fmt --check`: 0 diferencias.
-  - `cargo audit`: 0 vulnerabilidades (35 dependencias escaneadas).
-  - `contar_panicos.py`: 0 puntos de pánico en producción (`common: 0`, `decoder: 0`).
+Cambios incompatibles. Decoder::decode y Decoder::decode_stream devuelven DecodedFrame en lugar de un fotograma de 8 bits; DecodedFrame dice su formato de croma y su profundidad, y guarda las muestras en u8 o en u16. Una unidad de acceso puede dejar dos imágenes: decode devuelve la primera y la nueva otra_salida las siguientes, y la nueva vaciar saca además el campo que espera pareja; hay que llamarla antes de cada unidad IDR y al acabar. La nueva terminar_flujo, que recibe el decodificador como referencia mutable, cierra el flujo y avisa de una imagen a medias; decode_stream la llama sola. En crust-h264-common, la predicción, la compensación de movimiento y el filtro son genéricos y reciben la profundidad, y el filtro recibe los desplazamientos de Cb y Cr y la altura de la croma de un macrobloque. La salida de los flujos de 8 bits que ya se decodificaban no cambia.
 
----
+Herramientas del proyecto. El guion conformidad.py mide la batería completa de la UIT-T, descarga los flujos que no vienen con el repositorio y comprueba su huella, usa JM 19.0 como referencia cuando no hay YUV oficial, lee del SPS el perfil y el formato de cada flujo, y reparte un presupuesto de memoria entre las decodificaciones simultáneas. La red de regresión pasa a 2533 entradas. El banco fija en su perfil de compilación la optimización de todo el programa en una sola unidad, para que las medidas de velocidad sean comparables entre versiones. Se añade el arnés de cargo-fuzz con tres objetivos sobre la API pública, y nuevas pruebas fijan, con salidas calculadas a mano desde la norma, la disponibilidad de los vecinos intra, los cortes SP y SI, la partición de datos y los casos de MBAFF que la batería no cubre.
 
-## 2026-10-22 — Ejecución de Pruebas Pendientes, Incorporación Full HD 1080p y Verificación Multirresolución
+Versión 0.1.2, del 2 de noviembre de 2026
 
-- **Alcance**: Incorporación de secuencias Full HD (1080p) al banco de velocidad (`vel/`) y ejecución de pruebas de rendimiento comparativas (720p, 1080p, 4K) frente a oráculos externos.
-- **Acciones Realizadas**:
-  - Creación de secuencias Full HD normalizadas (`vel/safari1080.264` a 1920x1036 y `vel/safari1080p.264` a 1920x1080) con perfil High, B-frames piramidales, CABAC y ponderación.
-  - Actualización del arnés de evaluación de rendimiento `velocidad.py` incorporando las secuencias Full HD y 4K.
-  - Medición comparativa frente al decodificador C/C++ y ensamblador de Cisco OpenH264:
-    - **720p**: Crusty_H264 1.162 ms (~103 fps) vs OpenH264 1.217 ms (Crusty 4.5% más rápido).
-    - **1080p**: Crusty_H264 3.285 ms (~36.5 fps) vs OpenH264 3.648 ms (Crusty 10.0% más rápido).
-    - **4K UHD**: Crusty_H264 15.728 ms (~7.6 fps) vs OpenH264 18.124 ms (Crusty 13.2% más rápido).
-  - Verificación estricta de las cuatro puertas mecánicas (§1.1):
-    - `cargo test`: 99 pruebas en `common`, 55 en `decoder`, 7 de integración por corte y 7 en `banco_h264` (100% VERDE).
-    - `cargo clippy --all-targets -- -D warnings`: 0 avisos.
-    - `cargo fmt --check`: 0 diferencias.
-    - `cargo audit`: 0 vulnerabilidades (35 dependencias escaneadas).
-    - `contar_panicos.py`: 0 puntos de pánico en código de producción (`common: 0`, `decoder: 0`).
-  - Documentación de la tabla de rendimiento multirresolución en `documentacion/funcionalidades.md`.
+Los crates derivados de rusty_h264 0.16.0 pasan a tener nombre propio y a vivir en la carpeta crates, con crédito a Mata Network como autor original, y las features asm y global-alloc dejan de estar activadas por defecto. Es un cambio incompatible para quien usaba los nombres anteriores. Las salidas de referencia que incrustan las pruebas de integración pasan a versionarse, porque una regla de exclusión las dejaba fuera y en una copia limpia esas pruebas no compilaban; los flujos y los YUV se declaran binarios para que git no altere sus bytes. La línea base de la red de regresión se completa con tres vídeos reales que le faltaban, de modo que la red pasa desde una copia limpia. La documentación precisa que la ausencia de unsafe se refiere al código propio y nombra las dependencias que sí lo usan.
 
----
+Versión 0.1.1, del 30 de octubre de 2026
 
-## 2026-10-22 — Creación e Independización del Proyecto Crusty_H264
+Se corrige la codificación de caracteres de catorce archivos, que tenían marca de orden de bytes o caracteres codificados dos veces, sin perder ningún carácter. El módulo de reordenación pasa a exportarse desde la biblioteca, con OrdenPresentacionH264, ReordenacionH264, capacidad_dpb y MAX_IMAGENES_DPB, y el banco lo usa como dependencia en lugar de incluir su archivo por ruta.
 
-- **Alcance**: Escisión del decodificador H.264 seguro para constituir un proyecto autónomo e independiente en `crusty_h264`.
-- **Estructura Creada**:
-  - Crates consolidados: `rusty_h264-common-0.16.0` y `rusty_h264-decoder-0.16.0`.
-  - Banco de pruebas CLI (`banco_h264`), suite de mutaciones y scripts de verificación (`red.py`, `velocidad.py`, `contar_panicos.py`).
-  - Integración del módulo `reordenacion.rs` dentro de la librería del decodificador.
-  - Implementación del sistema modular de control y verificación formal de calidad.
-  - Suite de documentación canónica en español con prosa humana y diagramas explicativos.
-- **Evidencia Mecánica**:
-  - `cargo check`: salida 0.
-  - `cargo test`: 99 pruebas de common, 55 unitarias de decoder, 7 pruebas de reordenación y 7 pruebas de integración por corte, todas en VERDE.
-  - `cargo clippy --all-targets -- -D warnings`: 0 avisos.
-  - `cargo fmt --check`: 0 diferencias.
-  - `cargo audit`: 0 vulnerabilidades (35 dependencias analizadas).
+Versión 0.1.0, del 22 de octubre de 2026
 
----
+Primera versión del proyecto como programa independiente, con los dos crates del decodificador, el banco de evaluación, la red de regresión, los guiones de verificación y la documentación. Se incorporan vídeos de 1080p al banco de velocidad.
 
-## 2026-10-13 a 2026-10-21 — Serie `NUC-H264` (Modularización Nuclear y SOLID)
+Antes de esa versión se corrigieron ocho defectos del código original, cada uno medido con los flujos de la UIT-T: las reconstrucciones diferidas que quedaban sin completar con el filtro de desbloqueo desactivado; el parámetro de cuantización de los macrobloques I_PCM en el filtro, que debe ser cero (cláusula 8.7.2.2); el marcado de referencias, que se repetía en cada corte de una imagen; el orden de presentación de tipo 1, que se aproximaba; el recorte izquierdo y superior, que no se aplicaba, junto con una suma que podía desbordar; el intercambio de las dos primeras entradas de la lista 1 (cláusula 8.2.4.2.3); la esquina de la predicción intra 8x8; y la identidad de las referencias tras una MMCO 5 y en el filtro de bordes. Con ellos, los 95 flujos progresivos 4:2:0 de la batería salían idénticos o se rechazaban con un error, y ninguno daba una imagen errónea.
 
-Proceso de refactorización estructural profunda sobre los archivos monolíticos originales:
-
-1. **`NUC-1-base` (`0c8bf82`)**:
-   - Extracción de constantes compartidas a `constantes.rs`.
-   - Eliminación de números mágicos en tablas de desescaneo de coeficientes y tamaños de bloque.
-
-2. **`NUC-4a` (`224e81c`)**:
-   - Descomposición de `lib.rs` (que contaba con 1.673 líneas) en submódulos atómicos: `poc.rs` (orden de imagen), `dpb.rs` (búfer de imágenes decodificadas), `listas_ref.rs` (ordenación de referencias) y `cabecera_corte.rs`.
-   - Reducción del pedantic clippy de 598 a 550 avisos.
-
-3. **`NUC-5` (`a755373`, `3d6037b`)**:
-   - Modularización de `deblock.rs` (de 3.594 a 2.058 líneas) e `inter.rs` (de 2.311 a 1.816 líneas).
-   - Creación de `deblock/filtrado.rs`, `deblock/tests*` e `inter/tests.rs` (99/99 tests idénticos).
-   - Clippy normal de `common` llevado de 20 a 0 avisos.
-
-4. **`NUC-2` (`ca0daa0`)**:
-   - Descomposición de `mb_cabac_slice.rs` (2.116 líneas) en `mb_cabac_slice/{mod,estado,p,b,intra}.rs`.
-   - Cero pérdida de comentarios de ingeniería y rendimiento dentro de ±1.5% en 5 secuencias de referencia.
-
-5. **`NUC-3` (`3827972`)**:
-   - Descomposición de `mb_inter.rs` (4.008 líneas) en 8 módulos especializados (`vecinos.rs`, `residuo.rs`, `p_cavlc.rs`, `p_recon.rs`, `b_mc.rs`, `b_directo.rs`, `b_skip.rs`, `b_cavlc.rs`).
-   - Retirada de los 12 atributos `#[allow(too_many_arguments)]`. Unificación de algoritmos de movimiento EDC y compensación de movimiento.
-
-6. **`NUC-4b` (`054e15e`, `fdb0265`, `20fcb06`)**:
-   - Documentación rigurosa de estructuras públicas (`ParametrosCuadro`, `CabeceraIntraCavlc`).
-   - Deduplicación del análisis de cabecera intra en CAVLC y corrección ortográfica de tildes técnicas.
-
-7. **`NUC-2b` (`7835ae8`, `26c3a78`)**:
-   - Unificación de `modo_intra_desde_rem` en `mb_intra/mod.rs` (4 copias de la ecuación 8-42 reducidas a una sola función pura).
-   - Modularización de `intra_nxn` en funciones atómicas: `leer_modos_nxn`, `reconstruir_luma_i8` y `reconstruir_luma_i4`.
-
----
-
-## 2026-10-08 a 2026-10-13 — Serie `COR-1` a `COR-4` (Correcciones de Conformidad UIT-T)
-
-Corrección de defectos semánticos y desviaciones de la norma oficial UIT-T H.264:
-
-- **`COR-1` (Vaciado de macrobloques diferidos)**:
-  - Cuando `disable_deblocking_filter_idc = 1`, la reconstrucción diferida de macrobloques saltados no se completaba, dejando los últimos macrobloques de la imagen en negro o corruptos. Arreglado con vaciado forzado al cierre del cuadro.
-- **`COR-2` (Filtrado de bloques I_PCM)**:
-  - La norma (§8.7.2.2) exige que los bloques `I_PCM` se filtren con un parámetro de cuantización $QP_Y = 0$. El decodificador original heredaba erróneamente el QP del corte.
-- **`COR-3` (Parámetros por corte y eliminación de valores inventados)**:
-  - Retirada sistemática de respaldos silenciosos con `unwrap_or(0)` que enmascaraban flujos truncados. Sustitución por propagación de errores `DecodeError::FueraDeRango`.
-- **`COR-4` (Filtrado de desbloqueo independiente en límites de corte)**:
-  - Corrección de la asignación de offsets de desbloqueo (`offset_a`, `offset_b`) y parámetros de activación de filtro cuando una fila de macrobloques abarca múltiples cortes con configuraciones dispares. Validado píxel a píxel contra FFmpeg.
-- **Arreglos en cálculo de POC y MMCO 5**:
-  - Corrección de desbordamientos en cálculo de POC tipo 1 y preservación de referencias a largo plazo en operaciones MMCO 5.
+Después se reorganizó el código sin cambiar un solo byte de lo que decodifica, comprobado con la red de regresión en cada paso, en Windows y en Linux y con y sin asm. Se retiró el código que nunca se ejecutaba al decodificar: el modo multihilo, la reconstrucción diferida en otro hilo, el modo sin biblioteca estándar y todo el diagnóstico del autor original. Los archivos más grandes, de miles de líneas, se partieron en módulos de una sola responsabilidad, y las constantes con significado pasaron a tener nombre. Se quitaron los datos inventados: donde el original leía un valor por defecto al salirse de una tabla, el flujo se rechaza con un error. Al investigar uno de esos casos apareció un defecto que afecta a flujos válidos: con listas de referencias distintas en cada corte, el último macrobloque de un corte se reconstruía con las listas del siguiente; se corrigió y la prueba mslice_reorden lo vigila. El filtro de desbloqueo pasó a usar los parámetros del corte de cada macrobloque, y no los del último corte, lo que vigila la prueba filtro_por_corte. Las dos pruebas comparan la salida con FFmpeg y OpenH264.

@@ -1,7 +1,7 @@
 """Cambia `slice_alpha_c0_offset_div2` y `slice_beta_offset_div2` de los cortes impares de
-cada imagen (sospecha de COR-3: el filtro de las filas retrasadas usaría los desplazamientos del
+cada imagen (sospecha: el filtro de las filas retrasadas usaría los desplazamientos del
 corte siguiente). Uso: python desplazar.py <entrada.264> <salida.264> <alfa> <beta>
-Solo CAVLC (sin alineación que recalcular). Los valores deben estar en [-6, 6] (§7.4.3)."""
+Solo CAVLC (sin alineación que recalcular). Los valores deben estar en [-6, 6] (cláusula 7.4.3)."""
 import sys
 from pathlib import Path
 

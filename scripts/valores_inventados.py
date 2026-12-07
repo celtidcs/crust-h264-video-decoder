@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 PROYECTO = Path(__file__).resolve().parent.parent
-RAIZ = PROYECTO / 'crates'
+RAIZ = PROYECTO / 'bibliotecas' / 'crust-h264-video-decoder'
 PATRON = re.compile(r'unwrap_or(_default|_else)?\(|\.unwrap\(\)|\.expect\(')
 
 
@@ -34,7 +34,7 @@ def lineas_de_prueba(lineas):
 
 
 def main():
-    for f in sorted(glob.glob(str(RAIZ / 'rusty_h264-*/src/**/*.rs'), recursive=True)):
+    for f in sorted(glob.glob(str(RAIZ / '**/src/**/*.rs'), recursive=True)):
         lineas = Path(f).read_text(encoding='utf-8').split('\n')
         prueba = lineas_de_prueba(lineas)
         for n, l in enumerate(lineas):

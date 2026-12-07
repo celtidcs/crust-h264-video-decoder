@@ -1,6 +1,6 @@
 # Rust
 /target/
-material_secundario/
+datos_locales/
 **/*.rs.bk
 *.pdb
 
@@ -24,6 +24,7 @@ red/mutantes/
 # include_bytes!; sin ellas las pruebas no compilan en un clon limpio.
 !tests/cabac_data/*_ref.yuv
 !tests/cortes_data/*_ref.yuv
+!bibliotecas/crust-h264-video-decoder/tests/datos/*/*_ref.yuv
 
 # OS artifacts
 Thumbs.db
@@ -36,13 +37,5 @@ Thumbs.db
 *.swp
 *.swo
 
-# Worktrees y pruebas temporales del gestor
-.gestor/pruebas-temporales/
-.gestor/worktrees/
-
-# Coordinación interna de desarrollo
+# Carpeta local de trabajo, que no forma parte del proyecto
 .gestor/
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-.claude/

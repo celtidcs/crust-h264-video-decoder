@@ -1,22 +1,9 @@
-# Visión General de Infraestructura — Crust H264 Video Decoder
+Visión general del repositorio de Crust H264 Video Decoder
 
-## 1. Topología del Proyecto
+El repositorio contiene todo lo necesario para compilar, probar y medir el decodificador, salvo las dependencias de crates.io, que cargo descarga en la primera compilación, y los flujos de la batería de conformidad que no caben en él, que se descargan con un guion.
 
-Las dependencias de terceros se descargan de crates.io en la primera compilación; los datos de prueba están todos en el repositorio:
+En la raíz están el manifiesto Cargo.toml del banco banco_h264, que no es un workspace, su Cargo.lock y su código en la carpeta src. La carpeta bibliotecas/crust-h264-video-decoder contiene la copia íntegra de la biblioteca: su propio manifiesto, que forma un workspace con el crate de primitivas crust-h264-common, el código de los dos crates, sus pruebas, los flujos de prueba de tests/datos, el ejemplo de referencia y su documentación. La copia no se edita en este repositorio: los cambios se hacen en el repositorio de la biblioteca y se vuelven a copiar.
 
-```text
-crust-h264-video-decoder/
-├── Cargo.toml                    # Paquete del banco (`banco_h264`); no es un workspace
-├── crates/                       # Bibliotecas del decodificador
-│   ├── crust-h264-common/       # Primitivas matemáticas
-│   └── crust-h264-video-decoder/              # Lógica de decodificación y reordenación
-├── src/                          # CLI y herramientas de diagnóstico
-├── tests/                        # Casos de prueba de integración
-├── conf/, fuzz/, calib/, cod/    # Insumos de calibración y secuencias de prueba oficiales
-└── red.py, velocidad.py          # Scripts de orquestación de red y rendimiento
-```
+La carpeta scripts guarda los guiones en Python de la batería de conformidad, la red de regresión, la velocidad y la auditoría del código. La carpeta conf guarda el inventario de la batería, sus referencias y los flujos que vienen con el repositorio; red, la línea base de la red de regresión; vel, los vídeos de velocidad; cod, vídeos de codificadores reales; calib, dos flujos de calibración; tests, los flujos de prueba de la raíz junto con las herramientas que los generaron; y fuzz, el arnés de cargo-fuzz con su corpus base. La carpeta datos_locales, que git ignora, recibe la compilación, los flujos descargados y los temporales.
 
-## 2. Garantías de Reproducibilidad
-
-1. **Determinismo**: Toda la batería de pruebas de mutantes (`fuzz`) utiliza semillas deterministas; dos ejecuciones sobre la misma plataforma generan la misma secuencia exacta de mutaciones.
-2. **Aislamiento**: El decodificador no realiza operaciones de disco durante la descompresión ni abre sockets de red.
+La reproducibilidad descansa en tres garantías. La primera es el determinismo: las mutaciones de la red de regresión y de la prueba de robustez salen de semillas fijas, así que dos ejecuciones en cualquier plataforma generan exactamente las mismas entradas, y la red compara la huella de cada salida con la línea base. La segunda es el aislamiento: el decodificador no lee ni escribe archivos ni abre conexiones; solo trabaja con los bytes que recibe. La tercera es la integridad de los datos: los flujos y los YUV de referencia se declaran binarios en .gitattributes para que git no altere sus bytes, y los flujos descargados se comprueban contra su huella antes de usarse.

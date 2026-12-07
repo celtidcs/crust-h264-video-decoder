@@ -1,6 +1,6 @@
-"""Cuenta puntos de pánico de producción en los crates de un directorio (por defecto `crates/`).
+"""Cuenta puntos de pánico de producción en los dos crates de la biblioteca (por defecto `bibliotecas/crust-h264-video-decoder`).
 
-Uso: python contar_panicos.py [<directorio de crates>]
+Uso: python contar_panicos.py [<carpeta de la biblioteca>]
 
 Se recorre `src/` entero (incluidas subcarpetas). En cada archivo cuenta lo que hay antes del primer
 módulo de pruebas (`#[cfg(test)]` seguido de `mod`); un `#[cfg(test)]` suelto (p. ej. sobre un
@@ -16,8 +16,8 @@ PATRON = re.compile(r"\.unwrap\(\)|\.expect\(|unreachable!|panic!\(")
 MODULO_PRUEBAS = re.compile(r"#\[cfg\(test\)\]\s*(pub(\(crate\))?\s+)?mod\s")
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-crates = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "crates")
-for crate in sorted(glob.glob(os.path.join(crates, "*"))):
+biblioteca = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "bibliotecas", "crust-h264-video-decoder")
+for crate in (os.path.join(biblioteca, "crust-h264-common"), biblioteca):
     produccion, pruebas = {}, {}
     for f in glob.glob(os.path.join(crate, "src", "**", "*.rs"), recursive=True):
         t = open(f, encoding="utf-8").read()

@@ -1,19 +1,7 @@
-# Requisitos del Sistema — Crust H264 Video Decoder
+Requisitos de Crust H264 Video Decoder
 
-## 1. Entorno de Compilación y Ejecución
+Para compilar y probar el proyecto hace falta Rust estable con cargo. El proyecto se ha probado con Rust 1.99.0 en Linux y en Windows, los dos sobre x86-64; la biblioteca declara como versión mínima la 1.80. Para pasar todas las comprobaciones hacen falta además los componentes rustfmt y clippy y la herramienta cargo-audit, y para el fuzzing, la versión nightly de Rust con rust-src y la herramienta cargo-fuzz. El banco compila OpenH264 desde sus fuentes, así que necesita un compilador de C que cargo pueda usar: el de Visual Studio en Windows o GCC o Clang en Linux.
 
-- **Sistema Operativo**:
-  - Windows 10 / 11 (x86_64).
-  - Linux (distribuciones modernas basadas en glibc 2.31+ o musl, arquitectura x86_64 / aarch64).
-  - macOS (Apple Silicon / Intel x86_64).
-- **Rust Toolchain**:
-  - Rust estable 1.80.0 o posterior (soporte completo de edición 2021 y MSRV 1.80).
-  - Gestor de paquetes `cargo`.
-  - Componentes recomendados: `rustfmt`, `clippy`, `cargo-audit`.
-- **Python**:
-  - Python 3.9 o superior (exclusivamente para la orquestación de la red de equivalencia `red.py` y cálculo de métricas de velocidad).
+Los guiones de la batería de conformidad, de la red de regresión y de velocidad necesitan Python 3.9 o posterior y solo usan su biblioteca estándar. Rehacer las referencias de la batería exige además compilar el decodificador de referencia JM 19.0, como explica el manual de uso.
 
-## 2. Requisitos de Hardware
-
-- **Memoria RAM**: 512 MB mínimo para compilación; consumo en ejecución inferior a 32 MB para secuencias 1080p gracias al búfer acotado de reordenación.
-- **Espacio en Disco**: ~150 MB para el código fuente y las secuencias de calibración.
+En cuanto al equipo, la compilación optimizada del banco usa la optimización de todo el programa y tarda alrededor de un minuto en una máquina actual. El decodificador usa poca memoria por sí mismo, la de las imágenes que retiene el búfer del nivel del flujo, pero el banco guarda todos los fotogramas de un vídeo antes de escribirlos, y la batería de conformidad completa necesita unos 3 GB de memoria libre con la configuración por defecto. Los archivos del repositorio ocupan unos 2,1 GB, sobre todo por los flujos de la batería de conformidad que vienen con él, y los que se descargan aparte, 2,2 GB más.

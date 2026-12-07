@@ -22,7 +22,7 @@ H = os.environ.get("RED_H", os.path.dirname(os.path.dirname(os.path.abspath(__fi
 # búfer de reordenación de Crust H264 Video Decoder).
 MODO = os.environ.get("RED_MODO", "rusty")
 BANCO_CANDIDATOS = [
-    os.path.join(H, "material_secundario", "target", "release", "banco_h264.exe" if os.name == "nt" else "banco_h264"),
+    os.path.join(H, "datos_locales", "target", "release", "banco_h264.exe" if os.name == "nt" else "banco_h264"),
     os.path.join(H, "target", "release", "banco_h264.exe" if os.name == "nt" else "banco_h264"),
     os.path.join(H, "h264", "target", "release", "banco_h264.exe" if os.name == "nt" else "banco_h264"),
 ]
@@ -45,8 +45,9 @@ def preparar():
     clases = {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in open(H + "/conf/clases.tsv", encoding="utf-8")}
     for z in sorted(glob.glob(H + "/conf/zip/*.zip")):
         nombre = os.path.basename(z)[:-4]
+        # conf/clases.tsv: flujo, perfil, formato, estructura (lo escribe `conformidad.py clases`).
         c = clases.get(nombre)
-        if not c or c[4] != "progresivo" or c[2] != "yuv420p":
+        if not c or c[3] != "progresivo" or c[2] != "yuv420p":
             continue
         zf = zipfile.ZipFile(z)
         miembros = [m for m in zf.namelist() if m.lower().endswith(EXT_FLUJO)]

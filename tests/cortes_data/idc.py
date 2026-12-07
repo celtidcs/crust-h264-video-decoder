@@ -1,7 +1,7 @@
 """Reescribe `disable_deblocking_filter_idc` de cada corte según un patrón cíclico por índice de
-corte dentro de la imagen (COR-4, sospecha de D-2026-10-12-2 sobre el idc). Uso:
+corte dentro de la imagen (ajustes del filtro por corte; comprueba el idc). Uso:
 python idc.py <entrada.264> <salida.264> <patrón>, p. ej. «0,1,2,1». Solo CAVLC. Con idc 1 se
-quitan alfa y beta (§7.3.3); con idc 0 o 2 se conservan los del corte o se ponen a 0."""
+quitan alfa y beta (cláusula 7.3.3); con idc 0 o 2 se conservan los del corte o se ponen a 0."""
 import sys
 from pathlib import Path
 

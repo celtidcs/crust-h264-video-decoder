@@ -1,10 +1,10 @@
-"""Reordena la lista 0 de los cortes P impares de cada imagen (COR-3, `map_ref`).
+"""Reordena la lista 0 de los cortes P impares de cada imagen (robustez, `map_ref`).
 
 Uso: python reordenar.py <entrada.264> <salida.264>
 En cada corte P con índice impar dentro de su imagen y al menos 2 referencias activas, cambia
 `ref_pic_list_modification_flag_l0 = 0` por la orden «poner primero la imagen CurrPicNum − 2»
 (modification_of_pic_nums_idc 0, abs_diff_pic_num_minus1 1, fin 3): la lista pasa de
-[n−1, n−2, …] a [n−2, n−1, …]. El flujo sigue siendo válido (§7.3.3.1, §8.2.4.3.1); solo cambia
+[n−1, n−2, …] a [n−2, n−1, …]. El flujo sigue siendo válido (cláusulas 7.3.3.1, 8.2.4.3.1); solo cambia
 qué imagen nombra cada `ref_idx` en esos cortes, de modo que cortes vecinos de la misma imagen
 tienen listas distintas. En CABAC recalcula los `cabac_alignment_one_bit` tras la cabecera.
 """

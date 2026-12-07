@@ -1,198 +1,55 @@
-# Manual de Uso de Crust H264 Video Decoder
+Manual de uso de Crust H264 Video Decoder
 
-Tienes toda la razon en tu planteamiento: Crust H264 Video Decoder es, fundamentalmente, una libreria de software (un conjunto de paquetes o crates de Rust), pensada para que otros programas la utilicen cuando necesitan decodificar video de forma rapida y completamente segura. 
+Crust H264 Video Decoder es, ante todo, una biblioteca: un conjunto de crates de Rust pensado para que otros programas lo usen cuando necesitan decodificar vídeo H.264 de forma segura. No es una aplicación con ventanas ni un reproductor como VLC. Para probarla, medir su velocidad y comprobar que decodifica exactamente igual que otros decodificadores, el proyecto incluye un programa de consola, el banco banco_h264. Este manual explica las dos formas de usarlo y cómo se pasan las comprobaciones del proyecto.
 
-No es una aplicacion con ventanas ni un reproductor con interfaz grafica como VLC. Sin embargo, para poder probarla, medir su velocidad y verificar que decodifica exactamente igual que otros reproductores, el proyecto incluye un programa de consola (CLI) llamado banco_h264.
+Compilar el banco
 
-En esta guia te explicamos con claridad las dos formas de utilizarlo:
-1. Como herramienta de linea de comandos para probar y convertir videos.
-2. Como libreria para integrarla dentro de tus propios programas en Rust.
+Desde la carpeta del proyecto, la orden cargo build --release compila el banco optimizado. El ejecutable queda en datos_locales/target/release, con el nombre banco_h264 en Linux y banco_h264.exe en Windows; esa carpeta la fija el archivo .cargo/config.toml y no se versiona. La primera compilación descarga de crates.io las dependencias del banco, entre ellas OpenH264, que se compila desde sus fuentes para servir de comparación.
 
----
+Decodificar un vídeo
 
-## 1. Uso como herramienta de consola (banco_h264)
+La orden banco_h264 decodificar rusty mi_video.264 decodifica el vídeo con la biblioteca y escribe una sola línea con el resultado: si salió bien o con un error y cuál, cuántos fotogramas tiene, su resolución, los milisegundos que tardó la decodificación sin contar la lectura del disco, la memoria máxima que usó y una huella SHA-256 de todas las muestras decodificadas. El archivo tiene que ser un flujo H.264 en bruto, en el formato Annex B; un MP4 o un MKV hay que convertirlo antes, por ejemplo con FFmpeg y la opción de copiar el vídeo al formato h264.
 
-Si compilas el proyecto, obtienes un ejecutable llamado banco_h264 (en Windows sera banco_h264.exe). Este programa te permite abrir cualquier archivo de video H.264 en bruto (Annex B) y hacer varias cosas utiles.
+En lugar de rusty se puede pedir otro modo. El modo rusty-au decodifica unidad a unidad, como haría un reproductor, y ordena las imágenes con el búfer de presentación de la biblioteca; la huella tiene que salir igual que con rusty. Los modos rusty-16 y rusty-au-16 usan la ruta de muestras de dieciséis bits aunque el vídeo sea de ocho, y sirven para comprobar que las dos rutas dan las mismas muestras. Los modos openh264 y openh264-au decodifican con OpenH264, para comparar.
 
-### Paso 1: Compilar la herramienta
-Abre una terminal en la carpeta del proyecto y ejecuta:
-```bash
-cargo build --release
-```
-El ejecutable optimizado quedara listo en la carpeta de compilacion (por ejemplo en target/release/banco_h264.exe).
+Guardar los fotogramas
 
-### Paso 2: Probar un video y comprobar si es valido
-Para decodificar un video y comprobar en pantalla cuantos fotogramas tiene, su resolucion exacta y el tiempo que tarda en procesarlo, escribe:
-```bash
-banco_h264 decodificar rusty mi_video.264
-```
-El programa te respondera en una linea con datos claros:
-- Si el video es correcto (ok) o si contiene fallos (error).
-- Cuantos fotogramas ha leido.
-- La resolucion (por ejemplo 1920x1080).
-- Los milisegundos exactos que ha tardado.
-- La memoria maxima que ha consumido.
-- Una huella digital (SHA-256) de toda la imagen decodificada.
+Si se añade un nombre de archivo al final, como en banco_h264 decodificar rusty mi_video.264 salida.yuv, los fotogramas se guardan en crudo, en el formato que escribe el decodificador de referencia JM: la luma y luego la croma de cada fotograma, seguidas y sin relleno, con un byte por muestra en 8 bits y dos bytes en orden little-endian por encima de 8 bits. En un vídeo monocromo se escriben además dos planos de croma de tamaño 4:2:0 con el valor neutro, como hace JM. El archivo se puede abrir con visores de YUV como YUView o Vooya, o con FFmpeg, indicando el tamaño y el formato.
 
-### Paso 3: Guardar el video decodificado a un archivo
-Si quieres extraer los fotogramas descomprimidos para verlos o compararlos, solo tienes que anadir el nombre del archivo de salida al final del comando:
-```bash
-banco_h264 decodificar rusty mi_video.264 fotogramas_salida.yuv
-```
-El archivo resultante contendra los fotogramas en formato crudo YUV 4:2:0. Puedes abrir este archivo con programas como YUV Viewer, Vooya o FFmpeg para ver el video fotograma a fotograma con tus propios ojos.
+Comparar dos decodificadores
 
-### Paso 4: Comparar dos resultados fotograma a fotograma
-Si quieres comprobar si Crust H264 Video Decoder decodifica exactamente lo mismo que otro decodificador (por ejemplo OpenH264 o FFmpeg):
-1. Decodificas con Crust:
-   banco_h264 decodificar rusty video.264 salida_crust.yuv
-2. Decodificas con OpenH264:
-   banco_h264 decodificar openh264 video.264 salida_cisco.yuv
-3. Comparas ambos archivos indicando su ancho y alto:
-   banco_h264 comparar salida_crust.yuv salida_cisco.yuv 1920 1080
+Para comprobar si la biblioteca decodifica lo mismo que otro decodificador, se guardan las dos salidas y se comparan. Por ejemplo, banco_h264 decodificar rusty video.264 a.yuv guarda la de la biblioteca, banco_h264 decodificar openh264 video.264 b.yuv la de OpenH264, y banco_h264 comparar a.yuv b.yuv 1920 1080 las compara muestra a muestra con ese ancho y ese alto. El banco dice si son idénticas o en qué fotograma aparece la primera diferencia.
 
-El programa comparara pixel a pixel ambos archivos y te dira si son totalmente identicos o en que fotograma aparece la primera discrepancia.
+Usar la biblioteca desde un programa en Rust
 
----
+La biblioteca está en la carpeta bibliotecas/crust-h264-video-decoder. Un programa la declara en su Cargo.toml con la línea crust-h264-video-decoder = { path = "ruta/a/crust-h264-video-decoder" } dentro de la sección de dependencias, donde la ruta apunta a esa carpeta o a una copia de una versión etiquetada de la biblioteca. Para los núcleos SIMD se añade features = ["asm"]. La propia biblioteca trae su README, una documentación para quien la integra y un ejemplo de referencia, integracion_de_referencia, que muestra la forma recomendada de conectarla.
 
-## 2. Uso como libreria dentro de tu propio programa en Rust
+El caso más sencillo es tener el vídeo entero en memoria. Se crea un decodificador con Decoder::new() y se le pasa el contenido del archivo a decode_stream, que devuelve un vector con todas las imágenes en orden de presentación o el primer error que encuentre. Cada imagen es un DecodedFrame. Sus métodos width y height dan el tamaño, chroma_format dice si es monocromo, 4:2:0, 4:2:2 o 4:4:4, y bit_depths da las profundidades de luma y de croma. Si las dos son de 8 bits es la variante DecodedFrame::Bits8, y si no, DecodedFrame::Bits16. Dentro de cada variante hay un Frame con los planos y, u y v en vectores, fila a fila y sin relleno; en monocromo u y v van vacíos. El tamaño de los planos de croma lo dan chroma_width y chroma_height, que tienen en cuenta el formato.
 
-Si estas programando una aplicacion (por ejemplo, un navegador web, un reproductor multimedia, una herramienta de camaras de seguridad o un servidor de streaming), puedes anadir Crust H264 Video Decoder a tu archivo Cargo.toml para decodificar video directamente en tu codigo.
+Un reproductor o una transmisión en directo no tienen el vídeo entero, así que lo decodifican paquete a paquete. La función split_access_units separa los bytes en unidades de acceso. Para cada unidad, primero se mira con au_is_idr si empieza una secuencia nueva; si es así, se llama a vaciar hasta que devuelva None, para sacar el campo que esperaba pareja y la imagen partida que pudiera quedar, y se llama a empezar_unidad del búfer de presentación, que devuelve las imágenes pendientes de la secuencia anterior. Después se pasa la unidad a decode, que devuelve la primera imagen que deja lista, y se llama a otra_salida hasta que devuelva None, porque una unidad puede dejar dos imágenes. Cada imagen entra en un OrdenPresentacionH264, creado con el nivel del flujo, mediante entrar, junto con su tamaño, el orden de presentación que da last_poc y la marca de last_has_mmco5; entrar devuelve las imágenes que ya pueden mostrarse, en orden. Al terminar el flujo se llama a terminar_flujo, que decodifica lo que quedaba retenido y avisa si la última imagen se quedó a medias; después se vacía otra vez el decodificador con vaciar y, por último, el búfer de presentación con su propio vaciar. Ningún error debe descartarse: un DecodeError dice por qué no se pudo decodificar una parte del flujo, y las imágenes entregadas antes son válidas. El ejemplo de referencia de la biblioteca hace exactamente este recorrido y se puede copiar tal cual.
 
-### Paso 1: Configurar dependencias
-En el archivo Cargo.toml de tu aplicacion, anades la ruta donde tienes Crust H264 Video Decoder:
+La red de regresión
 
-```toml
-[dependencies]
-crust-h264-video-decoder = { path = "ruta/a/crust-h264-video-decoder/crates/crust-h264-video-decoder" }
-```
+El guion scripts/red.py somete al decodificador a una red de 2533 entradas: los flujos progresivos de la batería de la UIT-T, vídeos de codificadores reales y dos mil mutaciones deterministas de algunos de ellos, cortadas, duplicadas o con bytes y cabeceras cambiados. Para cada entrada la línea base red/linea-base.tsv guarda la huella SHA-256 de la salida y el número de fotogramas, o el motivo exacto del rechazo. Se usa así: primero se compila el banco con cargo build --release, luego python scripts/red.py preparar extrae los flujos y genera los mutantes, una sola vez, y después python scripts/red.py comprobar decodifica todas las entradas en paralelo y las compara con la línea base. Si todo coincide termina con el mensaje RED EN VERDE y la cuenta de entradas idénticas; si algo cambia, dice qué entrada y termina con código 1. El orden importa: si se prepara antes de compilar, el guion no puede generar los mutantes. La variable RED_BANCO permite comprobar otro ejecutable del banco y RED_MODO elegir el modo de decodificación.
 
-### Paso 2: Caso sencillo - Decodificar un archivo completo
-Si tienes en memoria todos los bytes del video y solo quieres obtener la lista de imagenes para mostrarlas o procesarlas:
+La batería de conformidad de la UIT-T
 
-```rust
-use crust_h264_video_decoder::Decoder;
-use std::fs;
+El guion scripts/conformidad.py decodifica los 244 flujos de la batería oficial de conformidad de la UIT-T (Recomendación H.264.1) y compara cada salida, fotograma a fotograma, con su referencia. Necesita el banco compilado y solo usa la biblioteca estándar de Python.
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // 1. Cargas los bytes del archivo de video
-    let bytes_video = fs::read("video.264")?;
+Los flujos salen de dos sitios. Los 168 de la carpeta conf/zip vienen con el repositorio. Los otros 74 archivos, 63 zip y 11 flujos sueltos de los que salen 76 flujos, ocupan 2,2 GB y no se versionan: la orden python scripts/conformidad.py descargar los baja de la carpeta oficial de la UIT a datos_locales/conformidad-uit y comprueba cada uno contra su huella de conf/huellas-uit.tsv. Si falta un archivo, sobra uno o una huella no cuadra, el guion se niega a medir. La variable CONF_UIT permite usar otra carpeta.
 
-    // 2. Creas una instancia del decodificador
-    let mut decodificador = Decoder::new();
+Cuando el zip trae el YUV oficial, la referencia es ese YUV. Cuando no lo trae, en 53 flujos casi todos de los perfiles 4:2:2, 4:4:4 y 10 bits, la referencia son las huellas MD5 por fotograma que da JM 19.0, el decodificador de referencia que publica la UIT con la Recomendación H.264.2, guardadas en conf/referencias-jm.tsv. JM no vale como referencia para los cortes SP y SI, así que el guion se niega a medir un flujo del perfil Extended sin YUV oficial. En los flujos 4:4:4 codificados en GBR, JM escribe los planos en orden rojo, verde y azul, mientras que el decodificador los entrega en el orden de la norma; para comparar con JM, el guion reordena cada fotograma antes de calcular su huella, sin tocar la salida del decodificador, y una columna del resultado dice en qué orden coincidió.
 
-    // 3. Decodificas todo el video de una vez
-    // Devuelve los fotogramas en el orden en que deben reproducirse
-    let fotogramas = decodificador.decode_stream(&bytes_video)
-        .map_err(|error| format!("No se pudo decodificar el video: {:?}", error))?;
+La orden python scripts/conformidad.py medir nuevo.tsv mide la batería y python scripts/conformidad.py comparar conf/conformidad.tsv nuevo.tsv compara el resultado con el inventario de partida. Cada flujo queda en una clase: EXACTO si es igual a la referencia, DISTINTO, RECHAZA si el decodificador declara una herramienta no soportada, CAE si el proceso cae o SIN_REFERENCIA. La comparación termina con código 1 si algún flujo pasa a una clase peor. Hoy los 244 son EXACTO. El banco guarda todos los fotogramas de un flujo antes de escribirlos, y un 1080p 4:4:4 de 14 bits con 120 fotogramas ocupa 1,5 GB; por eso el guion decodifica varios flujos a la vez (CONF_HILOS, 8 por defecto) sin pasar de un presupuesto de memoria (CONF_MEMORIA_MB, 3072 megabytes por defecto), que conviene bajar en una máquina con poca memoria.
 
-    println!("Se han decodificado {} fotogramas con exito.", fotogramas.len());
+Para rehacer las referencias de JM hay que compilar su decodificador desde el paquete de software de la Recomendación H.264.2 de la UIT; con GCC 10 o posterior necesita la opción -fcommon. Después, python scripts/conformidad.py referencias-jm seguido de la ruta del decodificador de JM, la de su archivo de configuración y conf/referencias-jm.tsv regenera las huellas, y python scripts/conformidad.py calibrar comprueba que JM da las mismas huellas que el YUV oficial en todos los flujos que lo traen. Hay dos excepciones conocidas, anotadas en conf/desacuerdos-jm.tsv: en SP1_BT_A y sp2_bt_b, de cortes SP y SI, JM solo coincide en los diez primeros fotogramas. El archivo conf/clases.tsv, con el perfil, el formato y la estructura de cada flujo, no se escribe a mano: lo genera python scripts/conformidad.py clases conf/clases.tsv leyendo el SPS de cada flujo.
 
-    // 4. Recorres las imagenes obtenidas
-    for (numero, imagen) in fotogramas.iter().enumerate() {
-        println!(
-            "Fotograma {}: tamano {}x{} pixeles.",
-            numero, imagen.width, imagen.height
-        );
-        // imagen.y contiene los datos de luminosidad (luma)
-        // imagen.u e imagen.v contienen los datos de color (croma)
-    }
+La velocidad
 
-    Ok(())
-}
-```
+El guion scripts/velocidad.py compara la velocidad de dos ejecutables del banco, por ejemplo el de una versión anterior y el de la actual. Se llama con la ruta de los dos y, opcionalmente, con --veces y el número de repeticiones. Decodifica cada vídeo de la carpeta vel alternando los dos ejecutables, para repartir entre ellos el ruido de temperatura y de caché, e imprime por vídeo la mediana de los milisegundos de decodificación y la razón entre los dos. Comprueba además que los dos dan la misma huella. Las medidas solo son comparables en la misma máquina, sin otros programas pesados en marcha.
 
-### Paso 3: Caso avanzado - Streaming y reproductores en tiempo real
-En aplicaciones reales como reproductores de video o transmisiones en directo, no tienes el video entero de golpe: recibes paquetes de red o muestras desde un archivo MP4 poco a poco.
+El fuzzing
 
-En este caso, se decodifica paquete a paquete y se utiliza el modulo de reordenacion acotada para que las imagenes salgan en el orden exacto de reproduccion sin gastar memoria de mas:
+La carpeta fuzz contiene un arnés de cargo-fuzz con tres objetivos sobre la API pública: fuzz_annex_b, que prueba la separación en unidades NAL y la prevención de emulación; fuzz_access_units, que prueba la separación en unidades de acceso; y fuzz_decode_stream, que decodifica flujos enteros y unidad a unidad. Necesita la versión nightly de Rust con el componente rust-src, que se instalan con rustup toolchain install nightly --profile minimal y rustup component add rust-src --toolchain nightly, y la herramienta, que se instala con cargo install cargo-fuzz.
 
-```rust
-use crust_h264_video_decoder::{split_access_units, au_is_idr, Decoder};
-use crust_h264_video_decoder::reordenacion::OrdenPresentacionH264;
-
-fn procesar_flujo_en_directo(datos_video: &[u8], nivel_h264: u8) {
-    let mut decodificador = Decoder::new();
-    let mut organizador = OrdenPresentacionH264::new(nivel_h264);
-
-    // Separamos el flujo en paquetes individuales (unidades de acceso)
-    for paquete in split_access_units(datos_video) {
-        // Si el paquete es un fotograma clave (IDR), liberamos lo que habia pendiente
-        let fotogramas_listos = organizador.empezar_unidad(au_is_idr(paquete));
-        mostrar_en_pantalla(fotogramas_listos);
-
-        // Decodificamos el paquete actual
-        if let Ok(Some(imagen)) = decodificador.decode(paquete) {
-            let dimensiones = (imagen.width, imagen.height);
-            let orden_temporal = decodificador.last_poc();
-            let reinicio_memoria = decodificador.last_has_mmco5();
-
-            // Guardamos en el bufer acotado y recogemos los que ya toca mostrar
-            let listos = organizador.entrar(
-                imagen, 
-                dimensiones, 
-                orden_temporal, 
-                reinicio_memoria
-            );
-            mostrar_en_pantalla(listos);
-        }
-    }
-
-    // Al terminar la transmision, vaciamos los ultimos fotogramas que queden
-    mostrar_en_pantalla(organizador.vaciar());
-}
-
-fn mostrar_en_pantalla<T>(_imagenes: Vec<T>) {
-    // Aqui tu aplicacion dibujaria la imagen en la ventana o la enviaria a la pantalla
-}
-```
-
----
-
-## 3. Como comprobar que el decodificador no comete ni un solo fallo
-
-El proyecto incluye un script en Python en la carpeta de utilidades (`scripts/red.py`) que somete al decodificador a una prueba masiva con 2.132 videos oficiales y mutaciones complejas creadas para intentar romperlo.
-
-Para ejecutar esta comprobacion:
-```bash
-python scripts/red.py comprobar
-```
-El script procesara los miles de videos en paralelo y comparara cada resultado con la linea base oficial. Si todo el codigo funciona a la perfeccion, veras el mensaje:
-`RED EN VERDE: 2132/2132 idénticas`.
-Cualquier fallo, por minimo que sea, se detectara en el acto con indicacion exacta del archivo que ha discrepado.
-
-
----
-
-## 4. Pruebas de Fuzzing con `cargo-fuzz`
-
-El subpaquete `fuzz/` contiene tres objetivos de prueba basados en libFuzzer diseñados para explorar las fronteras del decodificador:
-- `fuzz_annex_b`: análisis de capa NAL y des-prevención de emulación.
-- `fuzz_access_units`: división y ensamblado de unidades de acceso.
-- `fuzz_decode_stream`: decodificación de flujos completos y alimentados por unidades de acceso a través de la API pública de `Decoder`.
-
-### Requisitos previos
-El fuzzing con `cargo-fuzz` requiere la cadena de herramientas `nightly` de Rust y el componente `rust-src`:
-```bash
-rustup toolchain install nightly --profile minimal
-rustup component add rust-src --toolchain nightly
-cargo install cargo-fuzz
-```
-
-### Modalidades de ejecución y corpus de partida
-
-Se recomienda el uso de dos modalidades según el objetivo de la prueba:
-- **Corpus vacío (exploración superficial de cabeceras y rechazos)**: útil para someter a prueba el parser superficial de capas NAL y rechazos tempranos a muy alta cadencia (~20.000 ejecuciones/s).
-  ```bash
-  cargo +nightly fuzz run fuzz_decode_stream -- -seed=12345 -runs=100000 -max_len=65536
-  ```
-- **Corpus base (`fuzz/base`, exploración profunda del decodificador)**: permite alcanzar la lógica interna del decodificador (transformadas, compensación de movimiento, deblocking), ejecutándose a ~4 ejecuciones/s. Conviene prever que 100.000 ejecuciones con este corpus tardan aproximadamente 6 horas (medido en Linux: 22 331 s).
-  Dado que libFuzzer escribe nuevos hallazgos en el primer directorio de corpus suministrado, se debe copiar previamente `fuzz/base` a un directorio de trabajo independiente para preservar el corpus versionado intacto:
-
-  ```bash
-  # 1. Crear directorio de trabajo temporal y copiar el corpus base
-  mkdir -p /tmp/corpus_fuzz_decode
-  cp -r fuzz/base/* /tmp/corpus_fuzz_decode/
-
-  # 2. Ejecutar el objetivo con semilla y número de ejecuciones fijos
-  cargo +nightly fuzz run fuzz_decode_stream /tmp/corpus_fuzz_decode/ -- -seed=12345 -runs=100000 -max_len=65536
-  ```
+Hay dos formas de usarlo. Con el corpus vacío, la orden cargo +nightly fuzz run fuzz_decode_stream -- -seed=12345 -runs=100000 -max_len=65536 explora sobre todo las cabeceras y los rechazos tempranos, a unas veinte mil ejecuciones por segundo. Con el corpus base de la carpeta fuzz/base llega a la reconstrucción, las transformadas, la compensación de movimiento y el filtro, pero a unas cuatro ejecuciones por segundo, así que cien mil ejecuciones tardan unas seis horas. Como libFuzzer escribe sus hallazgos en la primera carpeta de corpus que recibe, antes hay que copiar fuzz/base a una carpeta de trabajo y pasarle esa copia como primer argumento, después del nombre del objetivo, para no alterar el corpus versionado.

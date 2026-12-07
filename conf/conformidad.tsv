@@ -1,0 +1,245 @@
+flujo	perfil	formato	estructura	clase	iguales	fotogramas_salida	fotogramas_referencia	primera_diferencia	ancho	alto	motivo	orden
+AUD_MW_E	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+BA1_FT_C	Constrained Baseline	yuv420p	progresivo	EXACTO	299/299	299	299	-	352	288	-	-
+BA1_Sony_D	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+BA2_Sony_F	Constrained Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+BA3_SVA_C	Extended	yuv420p	progresivo	EXACTO	33/33	33	33	-	176	144	-	-
+BAMQ1_JVC_C	Constrained Baseline	yuv420p	progresivo	EXACTO	30/30	30	30	-	176	144	-	-
+BAMQ2_JVC_C	Constrained Baseline	yuv420p	progresivo	EXACTO	30/30	30	30	-	176	144	-	-
+BANM_MW_D	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+BASQP1_Sony_C	Constrained Baseline	yuv420p	progresivo	EXACTO	4/4	4	4	-	176	144	-	-
+BA_MW_D	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+CABA1_SVA_B	Main	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+CABA1_Sony_D	Main	yuv420p	progresivo	EXACTO	50/50	50	50	-	176	144	-	-
+CABA2_SVA_B	Main	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+CABA2_Sony_E	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CABA3_SVA_B	Main	yuv420p	progresivo	EXACTO	33/33	33	33	-	176	144	-	-
+CABA3_Sony_C	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CABA3_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CABACI3_Sony_B	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CABAST3_Sony_E	Main	yuv420p	progresivo	EXACTO	25/25	25	25	-	352	288	-	-
+CABASTBR3_Sony_B	Main	yuv420p	progresivo	EXACTO	25/25	25	25	-	352	288	-	-
+CABREF3_Sand_D	Main	yuv420p	entrelazado	EXACTO	50/50	50	50	-	352	288	-	-
+CACQP3_Sony_D	Main	yuv420p	progresivo	EXACTO	50/50	50	50	-	176	144	-	-
+CAFI1_SVA_C	Main	yuv420p	entrelazado	EXACTO	33/33	33	33	-	720	480	-	-
+CAMA1_Sony_C	Main	yuv420p	entrelazado	EXACTO	5/5	5	5	-	720	480	-	-
+CAMA1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CAMA3_Sand_E	Main	yuv420p	entrelazado	EXACTO	50/50	50	50	-	352	288	-	-
+CAMACI3_Sony_C	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	192	128	-	-
+CAMANL1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CAMANL2_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CAMANL3_Sand_E	Main	yuv420p	entrelazado	EXACTO	50/50	50	50	-	352	288	-	-
+CAMASL3_Sony_B	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	192	128	-	-
+CAMP_MOT_MBAFF_L30	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+CAMP_MOT_MBAFF_L31	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+CANL1_SVA_B	Main	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+CANL1_Sony_E	Main	yuv420p	progresivo	EXACTO	50/50	50	50	-	176	144	-	-
+CANL1_TOSHIBA_G	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CANL2_SVA_B	Main	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+CANL2_Sony_E	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CANL3_SVA_B	Main	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+CANL3_Sony_C	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CANL4_SVA_B	Main	yuv420p	progresivo	EXACTO	33/33	33	33	-	176	144	-	-
+CANLMA2_Sony_C	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CANLMA3_Sony_C	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CAPA1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CAPAMA3_Sand_F	Main	yuv420p	entrelazado	EXACTO	50/50	50	50	-	352	288	-	-
+CAPCM1_Sand_E	Main	yuv420p	progresivo	EXACTO	30/30	30	30	-	352	288	-	-
+CAPCMNL1_Sand_E	Main	yuv420p	progresivo	EXACTO	30/30	30	30	-	352	288	-	-
+CAPM3_Sony_D	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CAQP1_Sony_B	Main	yuv420p	progresivo	EXACTO	50/50	50	50	-	176	144	-	-
+CAWP1_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+CAWP5_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+CI1_FT_B	Constrained Baseline	yuv420p	progresivo	EXACTO	291/291	291	291	-	352	288	-	-
+CI_MW_D	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+CVBS3_Sony_C	Main	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+CVCANLMA2_Sony_C	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CVFC1_Sony_C	Constrained Baseline	yuv420p	progresivo	EXACTO	50/50	50	50	-	300	168	-	-
+CVFI1_SVA_C	Main	yuv420p	entrelazado	EXACTO	7/7	7	7	-	720	480	-	-
+CVFI1_Sony_D	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CVFI2_SVA_C	Main	yuv420p	entrelazado	EXACTO	13/13	13	13	-	720	480	-	-
+CVFI2_Sony_H	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CVMA1_Sony_D	Main	yuv420p	entrelazado	EXACTO	5/5	5	5	-	720	480	-	-
+CVMA1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CVMANL1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CVMANL2_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CVMAPAQP3_Sony_E	Main	yuv420p	entrelazado	EXACTO	8/8	8	8	-	720	480	-	-
+CVMAQP2_Sony_G	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	192	128	-	-
+CVMAQP3_Sony_D	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	192	128	-	-
+CVMP_MOT_FLD_L30_B	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+CVMP_MOT_FRM_L31_B	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+CVNLFI1_Sony_C	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CVNLFI2_Sony_H	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	720	480	-	-
+CVPA1_TOSHIBA_B	Main	yuv420p	entrelazado	EXACTO	90/90	90	90	-	352	288	-	-
+CVPCMNL1_SVA_C	Main	yuv420p	progresivo	EXACTO	30/30	30	30	-	352	288	-	-
+CVPCMNL2_SVA_C	Main	yuv420p	progresivo	EXACTO	2/2	2	2	-	1280	720	-	-
+CVSE2_Sony_B	Constrained Baseline	yuv420p	progresivo	EXACTO	278/278	278	278	-	176	144	-	-
+CVSE3_Sony_H	Main	yuv420p	progresivo	EXACTO	278/278	278	278	-	176	144	-	-
+CVSEFDFT3_Sony_E	Main	yuv420p	progresivo	EXACTO	200/200	200	200	-	176	144	-	-
+CVWP1_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+CVWP2_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+CVWP3_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+CVWP5_TOSHIBA_E	Main	yuv420p	progresivo	EXACTO	90/90	90	90	-	352	288	-	-
+FI1_Sony_E	Main	yuv420p	entrelazado	EXACTO	17/17	17	17	-	192	128	-	-
+FM1_BT_B	Baseline	yuv420p	progresivo	EXACTO	400/400	400	400	-	176	144	-	-
+FM1_FT_E	Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+FM2_SVA_C	Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+FREH10-1	High 10	yuv420p10	progresivo	EXACTO	360/360	360	360	-	1920	1088	-	-
+FREH10-2	High 10	yuv420p10	progresivo	EXACTO	358/358	358	358	-	1920	1088	-	-
+FREXT01_JVC_D	High	yuv420p	entrelazado	EXACTO	16/16	16	16	-	352	288	-	-
+FREXT02_JVC_C	High	yuv420p	entrelazado	EXACTO	16/16	16	16	-	352	288	-	-
+FREXT1_TANDBERG_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+FREXT2_TANDBERG_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+FREXT3_TANDBERG_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+FRExt1_Panasonic_D	High	yuv420p	progresivo	EXACTO	8/8	8	8	-	352	288	-	-
+FRExt2_Panasonic_C	High	yuv420p	entrelazado	EXACTO	15/15	15	15	-	352	288	-	-
+FRExt3_Panasonic_E	High	yuv420p	progresivo	EXACTO	11/11	11	11	-	352	288	-	-
+FRExt4_Panasonic_B	High	yuv420p	entrelazado	EXACTO	10/10	10	10	-	352	288	-	-
+FRExt_MMCO4_Sony_B	High	yuv420p	progresivo	EXACTO	60/60	60	60	-	352	288	-	-
+HCAFF1_HHI_B	High	yuv420p	entrelazado	EXACTO	10/10	10	10	-	352	288	-	-
+HCAFR1_HHI_C	High	yuv420p	progresivo	EXACTO	10/10	10	10	-	352	288	-	-
+HCAFR2_HHI_A	High	yuv420p	progresivo	EXACTO	10/10	10	10	-	352	288	-	-
+HCAFR3_HHI_A	High	yuv420p	progresivo	EXACTO	10/10	10	10	-	352	288	-	-
+HCAFR4_HHI_A	High	yuv420p	progresivo	EXACTO	10/10	10	10	-	352	288	-	-
+HCAMFF1_HHI_B	High	yuv420p	entrelazado	EXACTO	10/10	10	10	-	352	288	-	-
+HCBP1_HHI_A	Constrained Baseline	yuv420p	progresivo	EXACTO	250/250	250	250	-	352	288	-	-
+HCBP2_HHI_A	Constrained Baseline	yuv420p	progresivo	EXACTO	250/250	250	250	-	352	288	-	-
+HCHP1_HHI_B	High	yuv420p	progresivo	EXACTO	250/250	250	250	-	352	288	-	-
+HCHP2_HHI_A	High	yuv420p	progresivo	EXACTO	250/250	250	250	-	352	288	-	-
+HCHP3_HHI_A	High	yuv420p	entrelazado	EXACTO	250/250	250	250	-	720	576	-	-
+HCMP1_HHI_A	Main	yuv420p	progresivo	EXACTO	250/250	250	250	-	352	288	-	-
+HPCADQ_BRCM_B	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HPCAFLNL_BRCM_C	High	yuv420p	entrelazado	EXACTO	300/300	300	300	-	352	288	-	-
+HPCAFL_BRCM_C	High	yuv420p	entrelazado	EXACTO	300/300	300	300	-	352	288	-	-
+HPCALQ_BRCM_B	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HPCAMAPALQ_BRCM_B	High	yuv420p	entrelazado	EXACTO	300/300	300	300	-	352	288	-	-
+HPCAMOLQ_BRCM_B	High	gray	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+HPCANL_BRCM_C	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HPCAQ2LQ_BRCM_B	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+HPCA_BRCM_C	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HPCVFLNL_BRCM_A	High	yuv420p	entrelazado	EXACTO	300/300	300	300	-	352	288	-	-
+HPCVFL_BRCM_A	High	yuv420p	entrelazado	EXACTO	300/300	300	300	-	352	288	-	-
+HPCVMOLQ_BRCM_B	High	gray	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+HPCVNL_BRCM_A	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HPCV_BRCM_A	High	yuv420p	progresivo	EXACTO	300/300	300	300	-	352	288	-	-
+HVLCFI0_Sony_B	High	yuv420p	entrelazado	EXACTO	19/19	19	19	-	720	480	-	-
+HVLCMFF0_Sony_B	High	yuv420p	entrelazado	EXACTO	19/19	19	19	-	720	480	-	-
+HVLCPFF0_Sony_B	High	yuv420p	entrelazado	EXACTO	19/19	19	19	-	720	480	-	-
+Hi422FR10_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR11_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR12_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR13_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR14_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR15_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR1_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR2_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR3_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR4_SONY_A	High 4:2:2	yuv422p	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR6_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR7_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR8_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FR9_SONY_A	High 4:2:2	yuv422p10	progresivo	EXACTO	5/5	5	5	-	352	288	-	-
+Hi422FREXT16_SONY_A	High 4:2:2	yuv422p10	entrelazado	EXACTO	5/5	5	5	-	1920	1088	-	-
+Hi422FREXT17_SONY_A	High 4:2:2	yuv422p10	entrelazado	EXACTO	5/5	5	5	-	1920	1088	-	-
+Hi422FREXT18_SONY_A	High 4:2:2	yuv422p10	entrelazado	EXACTO	103/103	103	103	-	720	480	-	-
+Hi422FREXT19_SONY_A	High 4:2:2	yuv422p10	entrelazado	EXACTO	103/103	103	103	-	720	480	-	-
+LS_SVA_D	Constrained Baseline	yuv420p	progresivo	EXACTO	1700/1700	1700	1700	-	176	144	-	-
+MIDR_MW_D	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+MPS_MW_A	Constrained Baseline	yuv420p	progresivo	EXACTO	150/150	150	150	-	176	144	-	-
+MR1_BT_A	Constrained Baseline	yuv420p	progresivo	EXACTO	62/62	62	62	-	176	144	-	-
+MR1_MW_A	Constrained Baseline	yuv420p	progresivo	EXACTO	150/150	150	150	-	176	144	-	-
+MR2_MW_A	Constrained Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+MR2_TANDBERG_E	Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+MR3_TANDBERG_B	Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+MR4_TANDBERG_C	Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+MR5_TANDBERG_C	Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+MR6_BT_B	Extended	yuv420p	entrelazado	EXACTO	60/60	60	60	-	192	128	-	-
+MR7_BT_B	Extended	yuv420p	entrelazado	EXACTO	60/60	60	60	-	192	128	-	-
+MR8_BT_B	Extended	yuv420p	entrelazado	EXACTO	58/58	58	58	-	192	128	-	-
+MR9_BT_B	Main	yuv420p	entrelazado	EXACTO	58/58	58	58	-	192	128	-	-
+MV1_BRCM_D	Main	yuv420p	progresivo	EXACTO	257/257	257	257	-	720	480	-	-
+NL1_Sony_D	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+NL2_Sony_H	Constrained Baseline	yuv420p	progresivo	EXACTO	300/300	300	300	-	176	144	-	-
+NL3_SVA_E	Main	yuv420p	progresivo	EXACTO	33/33	33	33	-	176	144	-	-
+NLMQ1_JVC_C	Constrained Baseline	yuv420p	progresivo	EXACTO	30/30	30	30	-	176	144	-	-
+NLMQ2_JVC_C	Constrained Baseline	yuv420p	progresivo	EXACTO	30/30	30	30	-	176	144	-	-
+NRF_MW_E	Constrained Baseline	yuv420p	progresivo	EXACTO	100/100	100	100	-	176	144	-	-
+PPCV444I1_2008	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPCV444I2_2008	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPCV444I3_2008	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPCV444I4_Mitsubishi_A	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPCV444I5_Mitsubishi_A	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPCV444I6_Mitsubishi_A	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPCV444I7_SejongUniv_A	CAVLC 4:4:4 Intra	yuv444p14	progresivo	EXACTO	100/100	100	100	-	176	144	-	CrYCb
+PPH10I1_Panasonic_A	High 10 Intra	yuv420p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH10I2_Panasonic_A	High 10 Intra	yuv420p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH10I3_Panasonic_A	High 10 Intra	yuv420p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH10I4_Panasonic_A	High 10 Intra	yuv420p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH10I5_Panasonic_A	High 10 Intra	yuv420p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH10I6_Panasonic_A	High 10 Intra	yuv420p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH10I7_Panasonic_A	High 10 Intra	yuv420p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH422I1_Panasonic_A	High 4:2:2 Intra	yuv422p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH422I2_Panasonic_A	High 4:2:2 Intra	yuv422p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH422I3_Panasonic_A	High 4:2:2 Intra	yuv422p10	progresivo	EXACTO	10/10	10	10	-	1280	720	-	-
+PPH422I4_Panasonic_A	High 4:2:2 Intra	yuv422p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH422I5_Panasonic_A	High 4:2:2 Intra	yuv422p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH422I6_Panasonic_A	High 4:2:2 Intra	yuv422p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH422I7_Panasonic_A	High 4:2:2 Intra	yuv422p10	entrelazado	EXACTO	10/10	10	10	-	1920	1080	-	-
+PPH444I1_2008	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPH444I2_2008	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPH444I3_2008	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPH444I4_Mitsubishi_A	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPH444I5_Mitsubishi_A	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPH444I6_Mitsubishi_A	High 4:4:4 Intra	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPH444I7_SejongUniv_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	100/100	100	100	-	176	144	-	CrYCb
+PPH444P10_SejongUniv_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	100/100	100	100	-	176	144	-	CrYCb
+PPH444P1_2008	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPH444P2_2008	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	120/120	120	120	-	1920	1080	-	CrYCb
+PPH444P3_2008	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	118/118	118	118	-	1920	1080	-	CrYCb
+PPH444P4_2008	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	118/118	118	118	-	1920	1080	-	CrYCb
+PPH444P5_2008	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	118/118	118	118	-	1920	1080	-	CrYCb
+PPH444P6_Mitsubishi_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPH444P7_Mitsubishi_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	30/30	30	30	-	1920	1080	-	-
+PPH444P8_Mitsubishi_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	28/28	28	28	-	1920	1080	-	-
+PPH444P9_Mitsubishi_A	High 4:4:4 Predictive	yuv444p14	progresivo	EXACTO	28/28	28	28	-	1280	720	-	-
+SL1_SVA_B	Main	yuv420p	progresivo	EXACTO	33/33	33	33	-	176	144	-	-
+SP1_BT_A	Extended	yuv420p	progresivo	EXACTO	400/400	400	400	-	176	144	-	-
+SVA_BA1_B	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+SVA_BA2_D	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+SVA_Base_B	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+SVA_CL1_E	Constrained Baseline	yuv420p	progresivo	EXACTO	50/50	50	50	-	176	144	-	-
+SVA_FM1_E	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+SVA_NL1_B	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+SVA_NL2_E	Constrained Baseline	yuv420p	progresivo	EXACTO	17/17	17	17	-	176	144	-	-
+Sharp_MP_Field_1_B	Main	yuv420p	entrelazado	EXACTO	15/15	15	15	-	720	480	-	-
+Sharp_MP_Field_2_B	Main	yuv420p	entrelazado	EXACTO	15/15	15	15	-	720	480	-	-
+Sharp_MP_Field_3_B	Main	yuv420p	entrelazado	EXACTO	15/15	15	15	-	720	480	-	-
+Sharp_MP_PAFF_1r2	Main	yuv420p	entrelazado	EXACTO	15/15	15	15	-	720	480	-	-
+Sharp_MP_PAFF_2r	Main	yuv420p	entrelazado	EXACTO	15/15	15	15	-	720	480	-	-
+alphaconformanceG	Main	yuv420p	progresivo	EXACTO	40/40	40	40	-	960	544	-	-
+alphaconformanceG/test7a43	High	gray	progresivo	EXACTO	43/43	43	43	-	960	544	-	-
+alphaconformanceG/test8b43	Main	yuv420p	progresivo	EXACTO	43/43	43	43	-	960	544	-	-
+brcm_freh10	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh11	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh3	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh4	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh5	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh6	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh8	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+brcm_freh9	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+cabac_mot_fld0_full	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+cabac_mot_frm0_full	Main	yuv420p	progresivo	EXACTO	30/30	30	30	-	720	480	-	-
+cabac_mot_mbaff0_full	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+cabac_mot_picaff0_full	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+cama1_vtc_c	Main	yuv420p	entrelazado	EXACTO	4/4	4	4	-	720	480	-	-
+cama2_vtc_b	Main	yuv420p	entrelazado	EXACTO	4/4	4	4	-	720	576	-	-
+cama3_vtc_b	Main	yuv420p	entrelazado	EXACTO	4/4	4	4	-	720	576	-	-
+cavlc_mot_fld0_full_B	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+cavlc_mot_frm0_full_B	Main	yuv420p	progresivo	EXACTO	30/30	30	30	-	720	480	-	-
+cavlc_mot_mbaff0_full_B	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+cavlc_mot_picaff0_full_B	Main	yuv420p	entrelazado	EXACTO	30/30	30	30	-	720	480	-	-
+freh12_b	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+freh1_b	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+freh2_b	High	yuv420p	progresivo	EXACTO	100/100	100	100	-	352	288	-	-
+freh7_b	High	yuv420p	entrelazado	EXACTO	100/100	100	100	-	352	288	-	-
+sp2_bt_b	Extended	yuv420p	progresivo	EXACTO	400/400	400	400	-	176	144	-	-

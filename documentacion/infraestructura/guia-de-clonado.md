@@ -1,49 +1,30 @@
-# Guía de Clonado y Puesta en Marcha — Crust H264 Video Decoder
+Guía de clonado y puesta en marcha de Crust H264 Video Decoder
 
-Esta guía permite clonar y validar el proyecto `crust-h264-video-decoder` desde cero en cualquier máquina con soporte de Rust.
+Esta guía explica cómo clonar el proyecto y comprobar desde cero, en cualquier máquina con Rust, que compila, que pasa sus pruebas y que decodifica exactamente lo mismo que la línea base.
 
----
+Clonado
 
-## 1. Clonado del Repositorio
+Se clona el repositorio con git clone seguido de su dirección y se entra en la carpeta creada. En Windows conviene clonar con core.autocrlf desactivado, para que los archivos de texto conserven los mismos bytes que en el repositorio; los flujos y los YUV de referencia están declarados como binarios y no cambian en ningún caso.
 
-```bash
-git clone https://github.com/celtidcs/crust-h264-video-decoder.git
-cd crust-h264-video-decoder
-```
+Compilación y comprobaciones
 
----
+En la raíz, cargo build --release compila el banco optimizado en datos_locales/target/release. Las pruebas, el linter y el formato se pasan en la raíz y en la biblioteca, con estas órdenes:
 
-## 2. Compilación y Puertas de Aceptación Inmediatas
-
-Para confirmar que el entorno de trabajo y el compilador están perfectamente sincronizados:
-
-```bash
-# 1. Compilación del workspace
-cargo check
-
-# 2. Ejecución de la batería de pruebas
-cargo test
-
-# 3. Linter Clippy sin avisos
+cargo test --no-fail-fast
 cargo clippy --all-targets -- -D warnings
-
-# 4. Formato estricto
 cargo fmt --check
-```
+cargo test --manifest-path bibliotecas/crust-h264-video-decoder/Cargo.toml --workspace --all-features --no-fail-fast
+cargo clippy --manifest-path bibliotecas/crust-h264-video-decoder/Cargo.toml --workspace --all-targets --all-features -- -D warnings
+cargo fmt --manifest-path bibliotecas/crust-h264-video-decoder/Cargo.toml --all --check
+cargo doc --manifest-path bibliotecas/crust-h264-video-decoder/Cargo.toml --workspace --no-deps
+cargo audit
 
----
+Todas tienen que terminar sin errores, sin avisos y sin diferencias de formato, y la auditoría sin vulnerabilidades. Ninguna prueba necesita red ni archivos descargados.
 
-## 3. Validación de la Red de Equivalencia (2.129 flujos)
+La red de regresión
 
-Si dispone de Python instalado en el sistema, puede verificar la fidelidad frente a la línea base:
+Con el banco ya compilado, python scripts/red.py preparar extrae los flujos y genera los mutantes, y python scripts/red.py comprobar decodifica las 2533 entradas en paralelo y las compara con la línea base. Si todo coincide, termina con el mensaje RED EN VERDE: 2533/2533 idénticas. En Linux la orden de Python suele ser python3. Es importante compilar antes de preparar: sin el banco, el guion no puede generar los mutantes.
 
-```bash
-# En Windows (PowerShell)
-python red.py comprobar
+La batería de conformidad
 
-# En Linux / macOS
-python3 red.py comprobar
-```
-
-El proceso procesará en paralelo los 2.129 flujos Annex B y confirmará la paridad absoluta con el mensaje:
-`RED EN VERDE: 2129/2129 idénticas`.
+Para pasar la batería completa de la UIT-T, python scripts/conformidad.py descargar baja los flujos que no vienen con el repositorio, python scripts/conformidad.py medir nuevo.tsv la mide y python scripts/conformidad.py comparar conf/conformidad.tsv nuevo.tsv comprueba que ningún flujo empeora. Hoy los 244 flujos salen idénticos a su referencia. El manual de uso explica el proceso con detalle.

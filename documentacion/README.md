@@ -1,25 +1,27 @@
-# Índice de Documentación — Crust H264 Video Decoder
+Índice de la documentación de Crust H264 Video Decoder
 
-Este directorio contiene la documentación formal, exhaustiva y en español del proyecto **Crust H264 Video Decoder**, redactada con rigor técnico y prosa humana conforme a los estándares exigidos en el manual de gobernanza (§5).
+Esta carpeta reúne la documentación del proyecto, escrita en español y pensada para leerse de principio a fin. Cada documento trata un tema y remite a los demás cuando hace falta.
 
----
+Arquitectura
 
-## Estructura General
+El documento arquitectura.md explica cómo está organizado el código: la separación entre las primitivas de bajo nivel y el decodificador, los módulos de cada uno y su responsabilidad, el recorrido de un flujo desde los bytes hasta la imagen, cómo se garantiza la ausencia de código unsafe y de pánicos, y cómo se acota la memoria.
 
-1. [**Arquitectura de Software (`arquitectura.md`)**](arquitectura.md)  
-   Describe en detalle la descomposición modular, la aplicación estricta de los principios SOLID, la gestión de memoria sin código inseguro (`forbid(unsafe_code)`), la separación de capas entre primitivas matemáticas y el motor de flujo, y el algoritmo del búfer de reordenación acotada de imágenes (DPB).
+Funcionalidades
 
-2. [**Catálogo de Funcionalidades (`funcionalidades.md`)**](funcionalidades.md)  
-   Detalla el soporte exhaustivo de los perfiles H.264 (Constrained Baseline, Main y High Profile), la decodificación entrópica dual (CAVLC y CABAC), la compensación de movimiento a cuarto de píxel, la predicción ponderada explícita e implícita, y la gestión de listas de referencia con operaciones MMCO.
+El documento funcionalidades.md describe con detalle qué decodifica: los perfiles y formatos de la norma que admite, las herramientas de codificación de entropía, de predicción y de filtrado, el vídeo entrelazado, la gestión de las imágenes de referencia y del orden de presentación, y lo que se rechaza a propósito.
 
-3. [**Manual de Uso e Integración (`manual-de-uso.md`)**](manual-de-uso.md)  
-   Guía didáctica para programadores que deseen integrar `crust-h264-video-decoder` en sus aplicaciones Rust, o para investigadores y analistas de seguridad que operen la herramienta de línea de comandos `banco_h264` y ejecuten la red de equivalencia REF-1.
+Manual de uso
 
-4. [**Historial de Cambios y Auditoría (`historial-de-cambios.md`)**](historial-de-cambios.md)  
-   Crónica cronológica de la evolución del decodificador: desde los fallos normativos detectados en la versión original de crates.io hasta las correcciones de precisión (serie COR-1 a COR-4) y la nuclearización modular de componentes monolíticos (serie NUC-1 a NUC-5).
+El documento manual-de-uso.md es una guía práctica. Enseña a usar el banco banco_h264 desde la consola para decodificar, guardar y comparar vídeos; a usar la biblioteca desde un programa en Rust, tanto con un vídeo completo como paquete a paquete; y a pasar la batería de conformidad de la UIT-T, la red de regresión y el fuzzing.
 
-5. [**Defectos Conocidos y Límites de Diseño (`defectos-conocidos.md`)**](defectos-conocidos.md)  
-   Registro honesto y comprobable de los límites funcionales asumidos (perfiles entrelazados, FMO/ASO deliberadamente excluidos para reducir la superficie de ataque), así como de las pruebas de oráculo contra FFmpeg y Cisco OpenH264.
+Historial de cambios
 
-6. [**Infraestructura y Reproducibilidad (`infraestructura/`)**](infraestructura/)  
-   Especificaciones del entorno de compilación, requisitos mínimos, plataformas soportadas (Windows y Linux) y guías de reproducción determinista.
+El documento historial-de-cambios.md cuenta la evolución del proyecto versión a versión, desde los primeros arreglos sobre el código original hasta la versión actual, con lo que cambia en la salida y en la forma de usar la biblioteca.
+
+Defectos conocidos
+
+El documento defectos-conocidos.md recoge, con honestidad y de forma comprobable, los límites que el decodificador tiene a propósito, los defectos que se encontraron con su causa, su corrección y la prueba que los vigila, y las interpretaciones de la norma que se tomaron donde esta deja lugar a duda.
+
+Infraestructura
+
+La subcarpeta infraestructura reúne tres documentos breves: requisitos.md, con lo que hace falta para compilar y probar el proyecto; guia-de-clonado.md, con los pasos para clonarlo y validarlo desde cero; y vision-general.md, con la organización del repositorio y las garantías de reproducibilidad.

@@ -1,103 +1,41 @@
-# Arquitectura del Sistema — Crust H264 Video Decoder
+Arquitectura de Crust H264 Video Decoder
 
-## 1. Filosofía de Diseño y Principios Rectores
+Este documento explica cómo está organizado el código del decodificador, qué hace cada parte y qué principios guían su diseño. El código vive en la biblioteca crust-h264-video-decoder, en la carpeta bibliotecas/crust-h264-video-decoder, que es la copia de su repositorio propio; el banco banco_h264 de la raíz solo la usa.
 
-El diseño de **Crust H264 Video Decoder** responde a una necesidad primordial: construir un decodificador de vídeo de altas prestaciones cuya seguridad esté garantizada a nivel del compilador, sin comprometer la fidelidad estricta al estándar UIT-T H.264.
+Principios de diseño
 
-Los cuatro pilares arquitectónicos que gobiernan el código son:
+El primer principio es la seguridad de memoria por construcción. Los dos crates de la biblioteca prohíben el código unsafe con forbid(unsafe_code), una prohibición que el compilador hace cumplir y que ningún módulo puede levantar. No hay punteros crudos ni llamadas a bibliotecas en C. Por defecto la biblioteca no tiene dependencias externas; solo la feature opcional asm, que no está activada por defecto, añade rusty_h264-accel, cuyos núcleos SIMD usan intrínsecos unsafe.
 
-1. **Inmunidad de Memoria por Construcción**:
-   Todo el código de producción en los dos crates (`common` y `decoder`) aplica `#![forbid(unsafe_code)]`. No existen bloques `unsafe`, ni punteros crudos sin encapsular, ni llamadas FFI hacia librerías externas en C. La garantía cubre el código propio de los dos crates, no sus dependencias: `wide`, `safe_arch` y `bytemuck` usan `unsafe` internamente, y la feature opcional `asm` (desactivada por defecto) incorpora `rusty_h264-accel`, cuyos intrínsecos SIMD son `unsafe`. La feature opcional `global-alloc` (también desactivada por defecto) instala `rusty_alloc-api` como asignador global del proceso.
+El segundo es que ningún flujo puede provocar un pánico ni una imagen inventada. Todo campo que se lee del flujo se comprueba contra los límites de la norma antes de usarse, y lo que se sale de ellos se convierte en un error tipado, DecodeError, que llega a quien llama. El código original, para no entrar en pánico, leía un valor por defecto cuando un índice se salía de una tabla; ese comportamiento se retiró, y hoy esos casos dan el error Inconsistent. Los únicos valores por defecto que quedan son los que fija la propia norma para un vecino que no está disponible, y cada uno cita su cláusula.
 
-2. **Modularidad SOLID y Separación de Responsabilidades**:
-   El código original concentraba la decodificación de macrobloques en archivos gigantescos de más de 8.500 líneas (como `mb16.rs`). La serie de refactorización nuclear (`NUC`) descompuso este monolito en submódulos especializados donde cada uno tiene una única responsabilidad matemática o de flujo.
+El tercero es la modularidad. El código original concentraba la decodificación de macrobloques en archivos de miles de líneas. Se fue partiendo en módulos pequeños de una sola responsabilidad, con la lógica que decide separada de la que lee o escribe, y cada paso de esa reorganización se comprobó con la red de regresión para que la salida no cambiara en ningún flujo.
 
-3. **Cota Estricta de Retención de Recursos (Bounded DPB)**:
-   A diferencia de los decodificadores convencionales que retienen flujos completos en memoria para reordenar fotogramas por POC (*Picture Order Count*), Crust H264 Video Decoder implementa un búfer acotado que calcula matemáticamente la capacidad del DPB según el nivel del estándar (Tabla A-1, acotado entre 1 y 16 fotogramas).
+El cuarto es la cota de memoria. El búfer que devuelve las imágenes en orden de presentación retiene como mucho las que caben en el búfer de imágenes decodificadas del nivel del flujo, según la tabla A-1 de la norma, entre una y dieciséis. Un vídeo largo o hostil no puede hacer que el decodificador acumule imágenes sin límite.
 
-4. **Tratamiento Centralizado y Tipado de Errores**:
-   No se emplean pánicos (`panic!`), ni llamadas descontroladas a `unwrap()` o `expect()` en rutas de decodificación. Ante flujos malformados, truncados o deliberadamente hostiles, el sistema propaga un error tipado y enriquecido (`DecodeError`).
+Recorrido de un flujo
 
----
+Un flujo Annex B es una sucesión de unidades NAL separadas por códigos de inicio. La función split_access_units lo divide en unidades de acceso, cada una con las NAL de una imagen. Dentro de cada unidad, las NAL se separan, se les quitan los bytes de prevención de emulación y se leen con un lector de bits que detecta el final de los datos sin salirse nunca del búfer. Los conjuntos de parámetros de secuencia y de imagen (SPS y PPS) se guardan por su identificador, y cada corte lee su cabecera y elige los suyos.
 
-## 2. Diagrama de Capas y Flujo de Decodificación
+Con la cabecera del corte, el decodificador calcula el orden de presentación de la imagen (POC), construye las listas de referencias y aplica sus modificaciones, y decodifica los macrobloques uno a uno. Cada macrobloque se lee con CAVLC o con CABAC, según el PPS; se reconstruye con su predicción intra o con su compensación de movimiento, más el residuo descuantizado y transformado; y se guarda en la imagen en curso. El filtro de desbloqueo se aplica por filas a medida que se completan, o entero al final cuando los cortes de la imagen llegan desordenados. Cuando la imagen está completa, se marca como referencia según el marcado del corte, entra en el búfer de imágenes decodificadas y sale recortada como un DecodedFrame.
 
-```mermaid
-flowchart TD
-    subgraph Entrada ["Flujo de Entrada (Annex B / NAL)"]
-        NAL[Flujo de Bytes / Paquetes NAL]
-    end
+Quien decodifica el flujo entero con decode_stream recibe las imágenes ya en orden de presentación. Quien decodifica unidad a unidad con decode las recibe en orden de decodificación y las pasa por OrdenPresentacionH264, que las devuelve en el orden en que se ven.
 
-    subgraph Capa1 ["Capa de Transporte y Sintaxis (common)"]
-        BR[Lector de Bits con Relleno Seguro - bit_reader]
-        EG[Decodificador Exp-Golomb - ue / se]
-        PS[Analizador de Parámetros - SPS / PPS]
-    end
+El crate de primitivas
 
-    subgraph Capa2 ["Capa de Descompresión Entrópica (decoder)"]
-        CAVLC[Motor CAVLC]
-        CABAC[Motor CABAC y Tablas de Estados]
-    end
+El crate crust-h264-common, en la subcarpeta del mismo nombre, reúne lo que no depende del estado del decodificador. El módulo bit_reader es el lector de bits, con lectura anticipada y detección del final de datos, y bit_writer el escritor que usan las pruebas para construir flujos. El módulo nal separa las unidades NAL y quita la prevención de emulación, y cavlc guarda las tablas de códigos de longitud variable. El módulo muestra define el rasgo Muestra, que abstrae el tipo de muestra (u8 para 8 bits y u16 para 9 a 14) junto con su profundidad: el recorte, el valor neutro y la escala de los umbrales. La predicción intra (predict), la compensación de movimiento con interpolación de seis tomas y de cuarto de muestra (inter), las transformadas inversas y la descuantización (transform), la reconstrucción de los cortes SP y SI (sp) y el filtro de desbloqueo (deblock) son genéricos en ese rasgo. Con u8 la profundidad es un tipo vacío y el código se compila igual que antes de admitir más de 8 bits, con los núcleos SIMD si se activa asm.
 
-    subgraph Capa3 ["Capa de Reconstrucción Espacio-Temporal (decoder / common)"]
-        INTRA[Predicción Intra - 16x16, 8x8, 4x4, I_PCM]
-        INTER[Compensación de Movimiento Inter - P / B / Bi-predictivo]
-        TRANS[Transformada Inversa DCT 4x4 / 8x8 / Hadamard]
-        DBLOCK[Filtro de Desbloqueo Adaptativo en Bucle]
-    end
+El crate del decodificador
 
-    subgraph Capa4 ["Capa de Almacenamiento y Reordenación (reordenacion)"]
-        DPB[Búfer de Imágenes Decodificadas - Capacidad Acotada]
-        POC_ORDER[Ordenación por PicOrderCnt y Vaciado IDR / MMCO 5]
-    end
+El crate crust-h264-video-decoder, en la raíz de la biblioteca, es la máquina de estados que interpreta el flujo. El tipo Decoder, en lib.rs, guarda los conjuntos de parámetros, el búfer de imágenes decodificadas, el estado del orden de presentación y la imagen en curso.
 
-    subgraph Salida ["Salida Reconstruida"]
-        YUV[Fotograma YUV 4:2:0 en Orden de Presentación]
-    end
+La cabecera del corte y la separación en unidades de acceso están en cabecera_corte. El orden de presentación de los tres tipos está en poc, el búfer de imágenes decodificadas y el marcado de referencias en dpb y almacen, y la construcción y modificación de las listas en listas_ref. El vídeo por campos tiene sus propios módulos: campos, dpb_campos e imagen_campo para los almacenes de dos campos y el cuadro de salida, y barrido_campo para el barrido en zigzag de campo. Los cuadros MBAFF se reparten entre los módulos que empiezan por mbaff y pares_mbaff, uno por aspecto: la lectura, los contextos, la predicción intra, las listas y el filtro.
 
-    NAL --> BR
-    BR --> EG
-    BR --> PS
-    PS --> CAVLC
-    PS --> CABAC
-    CAVLC --> TRANS
-    CABAC --> TRANS
-    TRANS --> INTRA
-    TRANS --> INTER
-    INTRA --> DBLOCK
-    INTER --> DBLOCK
-    DBLOCK --> DPB
-    DPB --> POC_ORDER
-    POC_ORDER --> YUV
-```
+La codificación de entropía se divide en cabac, el motor aritmético, y cabac_residuo, mb_cabac, mb_cabac_slice y mb_cavlc, que leen los macrobloques de cada tipo de corte. La reconstrucción está en mb_intra y en mb_inter, este último partido en módulos para los vecinos, el residuo, los macrobloques P y los B, el modo directo y el salto. La descuantización está en mb_dequant y la ponderación en ponderacion. El vídeo 4:4:4 tiene planos, que reparte cada corte entre los tres planos de color, y modo444, el estado de una pasada cuando Cb y Cr se codifican como la luma. Los macrobloques sin pérdidas están en bypass, los cortes SP y SI en sp_mb, los grupos de cortes en grupos_corte y la partición de datos en particiones. El tipo de muestra que decide cada imagen está en muestra_dec: cada imagen se decodifica con un decodificador de imagen de 8 bits o de 16 según sus profundidades. El recorte final está en recorte, y el búfer de presentación en reordenacion.
 
----
+Memoria y rendimiento
 
-## 3. Descomposición Modular
+Los búferes de cada imagen se reciclan a través de una reserva interna (pool y GridPool) en lugar de pedirse y liberarse en cada imagen. Los planos de las referencias que salen del búfer de imágenes decodificadas también se reutilizan. Los bucles calientes trabajan sobre datos planos que el compilador vectoriza, y la feature asm añade núcleos SIMD para x86-64 (SSE2 y AVX2) y para aarch64 (NEON) sin cambiar la salida. La propiedad de cada imagen pasa del decodificador a quien la recibe, sin referencias compartidas ni ciclos.
 
-### 3.1. Crate `crust-h264-common`
-Concentra las definiciones matemáticas, estructuras de datos compartidas y primitivas agnósticas al perfil:
-- **`bit_reader.rs`**: Lector de bits con lectura anticipada segura (`peek_bits`), consumo controlado y detección estricta de fin de datos (`OutOfData`).
-- **`bit_writer.rs`**: Constructor de flujos RBSP con prevención de emulación y serialización de sintaxis.
-- **`cavlc.rs`**: Tablas de códigos de longitud variable y decodificación de coeficientes residuales.
-- **`predict.rs`**: Algoritmos de predicción espacial intra para luminancia y crominancia.
-- **`transform.rs`**: Transformadas inversas discretas del coseno enteras (4x4 y 8x8), transformadas de Hadamard para bloques DC y desescalado cuántico.
-- **`inter/`**: Compensación de movimiento a resolución de cuarto de píxel con filtrado Wiener de 6 tomas para semipíxel e interpolación bilineal para cuarto de píxel.
-- **`deblock/`**: Filtro de desbloqueo adaptativo de bordes conforme a la sección 8.7 de la norma UIT-T.
+El banco de evaluación
 
-### 3.2. Crate `crust-h264-video-decoder`
-Implementa la máquina de estados que orquesta la interpretación del flujo:
-- **`cabac/` y `cabac_residuo.rs`**: Decodificación aritmética binaria adaptativa contextual.
-- **`mb_cabac_slice/`**: Procesamiento de macrobloques en cortes codificados con CABAC (`intra.rs`, `p.rs`, `b.rs`, `estado.rs`).
-- **`mb_inter/`**: Modularización de macrobloques interpredictivos (`vecinos.rs`, `residuo.rs`, `p_cavlc.rs`, `b_mc.rs`, `b_directo.rs`, `b_skip.rs`).
-- **`mb_intra/`**: Reconstrucción intraparticionada unificando modos de predicción y cálculo de remanentes (`prediccion.rs`, `recon.rs`, `cavlc.rs`).
-- **`poc.rs` y `dpb.rs`**: Aritmética de cálculo del orden de imagen (tipos 0, 1 y 2) y gestión del búfer de imágenes decodificadas con operaciones MMCO 1..6.
-- **`reordenacion.rs`**: Módulo autónomo que asegura que la entrega de fotogramas al consumidor se realiza en orden de presentación estricto respetando la cota de memoria del perfil.
-
----
-
-## 4. Garantías de Rendimiento y Memoria
-
-1. **Asignación Acotada**: Se preasignan búferes de trabajo reutilizables a través de un pool interno (`pool.rs`), evitando constantes llamadas a `malloc` en el bucle principal de fotogramas.
-2. **SIMD Seguro y Portátil**: Empleo de las librerías `safe_arch` y `wide` que generan instrucciones vectoriales (AVX2, SSE4.1, NEON) garantizando la ausencia total de código inseguro.
-3. **Control de Fugas**: No existen ciclos de referencias ni punteros compartidos complejos; la propiedad de los fotogramas decodificados fluye linealmente desde el decodificador hacia el consumidor.
+El banco banco_h264, en src/main.rs de la raíz, decodifica un flujo con la biblioteca o con OpenH264, que compila desde sus fuentes solo como oráculo de comparación, escribe la salida en YUV y compara dos salidas. Sus modos y su uso están en el manual. Su perfil de compilación fija la optimización de todo el programa en una sola unidad, para que el reparto del código no cambie de una versión a otra y las medidas de velocidad sean comparables.

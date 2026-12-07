@@ -1,90 +1,47 @@
-# Catálogo de Funcionalidades — Crust H264 Video Decoder
+Funcionalidades de Crust H264 Video Decoder
 
-El decodificador **Crust H264 Video Decoder** ofrece una cobertura exhaustiva del estándar H.264 / AVC para flujos de vídeo progresivos en formato de color YUV 4:2:0.
+Este documento describe qué partes de la norma UIT-T H.264 (edición 08/2024) decodifica Crust H264 Video Decoder. La medida de todo ello es la batería oficial de conformidad de la UIT-T (Recomendación H.264.1): sus 244 flujos salen idénticos, muestra a muestra, a su referencia, que es el YUV oficial cuando el flujo lo trae o, si no, la salida del decodificador de referencia JM 19.0.
 
----
+Perfiles y formatos
 
-## 1. Perfiles y Niveles Soportados
+Decodifica los perfiles Baseline y Constrained Baseline, Extended, Main y High, y las variantes High 10, High 4:2:2 y High 4:4:4 Predictive, junto con los perfiles solo intra (High 10 Intra, High 4:2:2 Intra, High 4:4:4 Intra y CAVLC 4:4:4 Intra). No hay un subconjunto de cada perfil: todas las herramientas que la batería pone a prueba se decodifican.
 
-| Perfil H.264 | Nivel de Soporte | Herramientas Clave Operativas |
-|---|---|---|
-| **Constrained Baseline Profile (CBP)** | **Completo (100%)** | Cortes I y P, CAVLC, desentrelazado intra 4x4 y 16x16, desescalado, filtro de bucle. |
-| **Main Profile (MP)** | **Extenso** | Incorporación de cortes B (bidireccionales), codificación aritmética CABAC y ponderación. |
-| **High Profile (HP)** | **Avanzado** | Transformada entera adaptativa 8x8, modos intra 8x8, matrices de escalado personalizadas y matrices de cuantización perceptual. |
+Las muestras pueden tener de 8 a 14 bits, con profundidades distintas en luma y en croma si el flujo lo pide. Las imágenes de 8 bits salen con muestras de un byte y las demás con muestras de dieciséis bits. Por dentro, la predicción, la compensación de movimiento, la ponderación y el filtro trabajan con el mismo código para los dos tipos, y la profundidad decide el recorte de cada valor, el valor neutro y la escala de los umbrales del filtro. Con más de 8 bits el parámetro de cuantización puede ser negativo, los coeficientes llegan hasta el límite de la norma, más o menos dos elevado a veintiuno, y los desplazamientos de la predicción ponderada se escalan a la profundidad.
 
-*Nota sobre límites conscientes*: Conforme al modelo de amenazas de seguridad y simplicidad arquitectónica, se excluyen de forma deliberada el formato entrelazado (campos pares/impares), la codificación de ordenación flexible de macrobloques (FMO) y los cortes arbitrarios (ASO). Estos modos representan menos del 0.01% del tráfico de vídeo moderno en la web y aumentan exponencialmente la superficie de vulnerabilidad.
+El color puede ser monocromo (4:0:0), 4:2:0, 4:2:2 o 4:4:4. En monocromo no hay sintaxis de croma y la imagen sale sin planos de croma. En 4:2:2 la croma de cada macrobloque mide ocho por dieciséis muestras: el DC de croma son ocho coeficientes, con su propia tabla en CAVLC, sus contextos en CABAC y una transformada de Hadamard de dos por cuatro, y el filtro de desbloqueo filtra bordes horizontales de croma adicionales. En 4:4:4 hay dos modos. Con los planos de color separados, cada plano llega en sus propios cortes y se decodifica como un vídeo monocromo. Sin separar, Cb y Cr se codifican como la luma, con su predicción intra, su interpolación de seis tomas, sus contextos CABAC propios, su parámetro de cuantización, sus pesos y sus matrices de escalado. Los flujos 4:4:4 codificados en GBR salen en el orden que da la norma: el verde en el plano de luma, el azul en el de Cb y el rojo en el de Cr.
 
----
+Codificación de entropía
 
-## 2. Herramientas de Compresión y Reconstrucción
+Con CAVLC se leen los códigos Exp-Golomb y las tablas de longitud variable de los coeficientes, incluidos los escapes de los niveles más grandes. Con CABAC, el motor aritmético binario adapta sus contextos a cada elemento de sintaxis: el tipo de macrobloque, los modos de predicción, los vectores de movimiento, los índices de referencia, el patrón de bloques codificados y los coeficientes de los bloques 4x4 y 8x8, con los contextos de campo en el vídeo entrelazado.
 
-### 2.1. Descompresión Entrópica
-- **CAVLC (*Context-Adaptive Variable-Length Coding*)**:
-  - Decodificación rápida de sintaxis y tablas de coeficientes.
-  - Gestión rigurosa de niveles extremos mediante códigos de escape extendidos.
-- **CABAC (*Context-Adaptive Binary Arithmetic Coding*)**:
-  - Motor binario con tablas de probabilidad empaquetadas sin ramas condicionales costosas.
-  - Contextos adaptativos para tipos de macrobloque, vectores de movimiento y coeficientes transformados 4x4 y 8x8.
-  - Modo directo y modo de terminación de corte (`cond_term_flag`).
+Predicción intra
 
-### 2.2. Predicción Espacial (Intra)
-- **Luminancia 16x16**: Modos Vertical, Horizontal, DC y Plano.
-- **Luminancia 4x4 y 8x8**: 9 modos de predicción direccional (Vertical, Horizontal, DC, Diagonal Abajo-Izquierda, Diagonal Abajo-Derecha, Vertical-Derecha, Horizontal-Abajo, Vertical-Izquierda, Horizontal-Arriba).
-- **Crominancia 8x8**: Modos DC, Horizontal, Vertical y Plano.
-- **Modo `I_PCM`**: Paso directo de muestras crudas sin cuantizar con desactivación controlada del filtro de bucle según norma.
+En luma se decodifican los modos de 16x16 (vertical, horizontal, DC y plano) y los nueve modos direccionales de los bloques 4x4 y 8x8, este último con el filtrado previo de las muestras de referencia. En croma, los modos DC, horizontal, vertical y plano, adaptados al tamaño de la croma de cada formato. Los macrobloques I_PCM llevan sus muestras sin comprimir, con la profundidad de cada componente, y se filtran con un parámetro de cuantización de cero. Con la predicción intra restringida, un vecino inter, o un vecino SI para un macrobloque que no lo es, no aporta sus muestras.
 
-### 2.3. Compensación de Movimiento (Inter)
-- **Particiones de Macrobloque**: 16x16, 16x8, 8x16 y 8x8.
-- **Subparticiones en 8x8**: 8x8, 8x4, 4x8 y 4x4.
-- **Precisión Subpíxel**:
-  - Interpolación semipíxel con filtro FIR simétrico de 6 tomas (coeficientes `1, -5, 20, 20, -5, 1`).
-  - Interpolación a cuarto de píxel mediante promediado bilineal.
-- **Cortes B y Modos Directos**:
-  - Modo Directo Temporal (basado en distancia POC).
-  - Modo Directo Espacial (basado en vecinos colindantes).
-  - Predicción Bipredictiva con combinación ponderada implícita y explícita.
+Predicción inter
 
-### 2.4. Filtro de Desbloqueo en Bucle (*In-Loop Deblocking*)
-- Evaluación de fuerza de contorno (*Boundary Strength*, $bS$) de 0 a 4 para cada borde de 4x4 píxeles.
-- Ajuste dinámico de umbrales $\alpha$ y $\beta$ basado en el parámetro de cuantización medio ($QP$) y los desplazamientos por corte (`SliceAlphaC0Offset`, `SliceBetaOffset`).
-- Filtrado condicional independiente para bordes de macrobloques internos y fronteras de corte.
+Los macrobloques se dividen en particiones de 16x16, 16x8, 8x16 y 8x8, y estas en subparticiones de 8x8, 8x4, 4x8 y 4x4. La luma se interpola a media muestra con el filtro de seis tomas de la norma y a cuarto de muestra promediando; la croma, a octavo de muestra. Los cortes B admiten el modo directo temporal y el espacial, la bipredicción, y la predicción ponderada implícita y explícita, también en la unipredicción y en los macrobloques saltados. Se admiten hasta dieciséis imágenes de referencia, a corto y a largo plazo.
 
----
+Filtro de desbloqueo
 
-## 3. Gestión del DPB y Orden de Presentación
+La intensidad de cada borde se calcula entre cero y cuatro según los macrobloques a cada lado, sus coeficientes, sus referencias y sus vectores. Los umbrales dependen del parámetro de cuantización de los dos lados y de los desplazamientos de cada corte, y cada macrobloque se filtra con los parámetros de su propio corte, aunque la fila mezcle varios. Cb y Cr usan cada uno su propio desplazamiento de cuantización.
 
-- **Cálculo de `PicOrderCnt` (POC)**: Soporte completo y matemáticamente exacto para los tres tipos de cálculo de orden de imagen definidos en el estándar:
-  - **Tipo 0**: Basado en `pic_order_cnt_lsb` con seguimiento de saltos de ciclo (*wrap-around*).
-  - **Tipo 1**: Basado en ciclo de imagen y deltas periódicos de fotogramas de referencia.
-  - **Tipo 2**: Derivado linealmente a partir de la cuenta acumulada de fotogramas.
-- **Operaciones de Gestión de Memoria (MMCO)**:
-  - `MMCO 1`: Marcado de una referencia corta como no usada.
-  - `MMCO 2`: Marcado de una referencia larga como no usada.
-  - `MMCO 3`: Asignación de un índice de referencia larga a la imagen actual.
-  - `MMCO 4`: Fijación del número máximo de referencias largas.
-  - `MMCO 5`: Vaciado completo del DPB y reinicio del orden POC.
-  - `MMCO 6`: Asignación de la imagen actual como referencia larga.
-- **Entrega Acotada**: Integración del módulo `reordenacion.rs` que garantiza que los fotogramas se suministran en orden cronológico estricto de reproducción, limitando la ocupación en RAM a la cota física de la norma.
+Imágenes de referencia y orden de presentación
 
----
+El orden de presentación se calcula con los tres tipos de la norma: el tipo 0, a partir de los bits menos significativos que trae cada corte y de sus vueltas; el tipo 1, a partir del ciclo de desplazamientos del SPS; y el tipo 2, derivado del número de cuadro. Las imágenes de referencia se marcan con la ventana deslizante o con las operaciones de gestión de memoria (MMCO) 1 a 6, incluida la 5, que vacía el búfer y reinicia el orden. Los huecos en el número de cuadro se rellenan con imágenes inexistentes, con su orden de presentación derivado como dice la norma. Las listas de referencias se construyen y se modifican corte a corte.
 
-## 4. Rendimiento y Comparativa Multirresolución (720p, Full HD 1080p, 4K)
+Vídeo entrelazado
 
-Las pruebas sistemáticas ejecutadas sobre secuencias del banco de velocidad (`vel/`) demuestran que la implementación en Rust sin `unsafe` propio (`#![forbid(unsafe_code)]`, compilada sin la feature `asm`) de **Crust H264 Video Decoder** ofrece un rendimiento parejo o superior frente al decodificador en C/C++ y ensamblador de Cisco OpenH264:
+Con PAFF, cada imagen puede ser un cuadro o un campo. Cada campo se decodifica como una imagen de la mitad de alto, con su orden de presentación, sus listas de referencias de campos que alternan paridades, su marcado de referencias por campos, el bloque coubicado del modo directo entre cuadros y campos, el desplazamiento vertical del vector de croma entre campos de paridad opuesta, el barrido de campo y los contextos CABAC de campo. Con MBAFF, cada par de macrobloques de un cuadro elige si es de campo o de cuadro; los vecinos se resuelven por la tabla 6-4 de la norma, y la predicción, los contextos y el filtro siguen la estructura de cada macrobloque. Los dos campos de un par salen juntos, entrelazados en un cuadro. Un campo sin pareja sale como un cuadro con las líneas del otro campo en gris, como hace JM.
 
-| Secuencia | Resolución | Perfil / Herramientas | Fotogramas | Crust H264 Video Decoder (Safe Rust) | Cisco OpenH264 (C/ASM) | Razón Crust / Cisco | Rendimiento Crust |
-|---|---|---|---|---|---|---|---|
-| `safari720.264` | 1280x690 (720p) | High, CABAC, B-frames, 8x8 | 120 | **1.162 ms** | 1.217 ms | **0.955** (4.5% más rápido) | **103.3 fps** |
-| `safari1080.264` | 1920x1036 (1080p scope) | High, CABAC, B-frames, 8x8 | 120 | **3.285 ms** | 3.648 ms | **0.900** (10.0% más rápido) | **36.5 fps** |
-| `safari1080p.264` | 1920x1080 (1080p estándar) | High, CABAC, B-frames, 8x8 | 120 | **3.461 ms** | - | - | **34.7 fps** |
-| `safari4k.264` | 3840x2070 (4K UHD) | High, CABAC, B-frames, 8x8 | 120 | **15.728 ms** | 18.124 ms | **0.868** (13.2% más rápido) | **7.6 fps** |
-| `bf3main.264` | 1280x690 (720p) | Main, CABAC, B-frames | 120 | **1.149 ms** | - | - | **104.4 fps** |
-| `bf0.264` | 1280x690 (720p) | Baseline, CAVLC, sin B | 120 | **1.212 ms** | - | - | **99.0 fps** |
-| `s720nw.264` | 1280x690 (720p) | High, CABAC, sin ponderación | 120 | **1.123 ms** | - | - | **106.9 fps** |
-| `cavlc720.264` | 1280x690 (720p) | High, CAVLC con B | 120 | **981 ms** | - | - | **122.3 fps** |
+Herramientas de robustez y del perfil Extended
 
-### Observaciones de Ingeniería
-1. **Escalabilidad Lineal**: El tiempo de decodificación escala de forma casi perfectamente proporcional al número de macrobloques procesados (de 3.520 macrobloques en 720p a 31.200 en 4K).
-2. **Eficiencia en Full HD**: En resolución Full HD 1080p, Crust H264 Video Decoder supera holgadamente el umbral de reproducción en tiempo real (36.5 fps frente a los 25 fps estándar de la fuente).
-3. **Consumo de Memoria Acotado**: La ocupación máxima de memoria se mantiene dentro de los límites estrictos del perfil (225 MB en 720p, 506 MB en 1080p y 2.044 MB en 4K UHD para todo el espacio de trabajo y DPB).
+Los grupos de cortes (FMO) admiten los siete tipos de mapa, y los cortes de una imagen pueden llegar en cualquier orden (ASO): una imagen se cierra cuando tiene todos sus macrobloques. Los cortes redundantes se descartan. Los cortes SP y SI se reconstruyen como dice la norma, tanto los SP primarios como los de conmutación y los SI. La partición de datos divide cada corte en tres NAL: la cabecera y los vectores, el residuo intra y el residuo inter; el decodificador las reúne por su identificador de corte y decodifica la imagen cuando la tiene entera. Los macrobloques sin pérdidas llevan su residuo sin transformar, con la predicción del residuo en vertical u horizontal en los modos intra que la piden.
 
+Lo que se rechaza a propósito
+
+Algunas combinaciones se rechazan con un error en lugar de decodificarse, porque la norma no las permite en ningún perfil o no dice cómo tratarlas: la partición de datos con CABAC o con planos separados, los cortes SP y SI fuera de 4:2:0 de 8 bits sin escalado ni transformada 8x8, y un SPS entrelazado sin la inferencia de vectores 8x8 que la norma exige. Una imagen a la que le falta una partición, o a la que le faltan cortes al acabar el flujo, también da un error. El documento de defectos conocidos explica cada caso.
+
+Velocidad
+
+Las cifras de velocidad se midieron en una sola máquina, un Intel Core i5-7400 a 3,0 GHz virtualizado con cuatro núcleos, con el decodificador en un solo hilo; no dicen nada de otros procesadores. En 720p decodifica entre 55 y 67 imágenes por segundo sin la feature asm y entre 74 y 99 con ella, así que reproduce en tiempo real un vídeo de 30 imágenes por segundo, y uno de 60 con asm. En 1080p, unas 21 sin asm y entre 27,5 y 28,5 con asm: no llega a 30 en esa máquina, como tampoco OpenH264 compilado con su ensamblador, que da entre 26,6 y 28. En 4K, con un flujo de unos 197 Mbit/s, 4,6 sin asm y 6,0 con asm. La decodificación en varios hilos todavía no existe y es la vía para el tiempo real en 1080p y en 4K. Versiones anteriores de este documento daban cifras más altas y una comparación favorable con OpenH264 que no se reproducen en esa máquina, y que se han retirado. La sección Velocidad y tiempo real del README de la raíz da el detalle, y el guion scripts/velocidad.py mide la velocidad alternando dos compilaciones sobre los vídeos de la carpeta vel, como explica el manual de uso.

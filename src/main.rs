@@ -16,6 +16,7 @@
 use sha2::{Digest, Sha256};
 
 // El búfer de reordenación de Crust H264 Video Decoder (exportado formalmente por la biblioteca).
+use crust_h264_video_decoder::Decoder;
 use crust_h264_video_decoder::reordenacion as reordenacion_h264;
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::io::Write;
@@ -24,6 +25,9 @@ use std::time::Instant;
 
 /// Asignador que cuenta el pico de memoria Rust del proceso (las reservas de C de OpenH264 no
 /// pasan por aquí: el pico solo es comparable para el candidato en Rust).
+/// Profundidad hasta la que el volcado usa un octeto por muestra (`BitDepth` 8).
+const OCHO_BITS: u8 = 8;
+
 struct Contador;
 static ACTUAL: AtomicUsize = AtomicUsize::new(0);
 static PICO: AtomicUsize = AtomicUsize::new(0);
@@ -64,49 +68,103 @@ fn nivel_del_primer_sps(flujo: &[u8]) -> u8 {
 
 /// Decodificación unidad de acceso a unidad de acceso, con su mismo orden de presentación
 /// (vaciado en cada IDR y búfer acotado al DPB del nivel).
-fn decodificar_rusty_au(flujo: &[u8]) -> Result<Vec<Fotograma>, String> {
-    let mut dec = crust_h264_video_decoder::Decoder::new();
+///
+/// `dec` es [`crust_h264_video_decoder::Decoder::new`] o, en los modos `-16`,
+/// [`crust_h264_video_decoder::Decoder::con_muestras_de_16_bits`].
+fn decodificar_rusty_au(
+    flujo: &[u8],
+    mut dec: crust_h264_video_decoder::Decoder,
+) -> Result<Vec<Fotograma>, String> {
     let mut orden = reordenacion_h264::OrdenPresentacionH264::new(nivel_del_primer_sps(flujo));
     let mut fotos = Vec::new();
     for au in crust_h264_video_decoder::split_access_units(flujo) {
-        fotos.extend(orden.empezar_unidad(crust_h264_video_decoder::au_is_idr(au)));
-        if let Some(f) = dec.decode(au).map_err(|e| format!("{e:?}"))? {
-            let dims = (f.width, f.height);
+        let idr = crust_h264_video_decoder::au_is_idr(au);
+        if idr {
+            // Un campo sin pareja antes del IDR sale antes de vaciar su GOP.
+            while let Some(f) = dec.vaciar() {
+                let dims = (f.width(), f.height());
+                fotos.extend(orden.entrar(f, dims, dec.last_poc(), dec.last_has_mmco5()));
+            }
+        }
+        fotos.extend(orden.empezar_unidad(idr));
+        // Una unidad puede dejar dos imágenes (un campo sin pareja y la siguiente).
+        let mut siguiente = dec.decode(au).map_err(|e| format!("{e:?}"))?;
+        while let Some(f) = siguiente {
+            let dims = (f.width(), f.height());
             fotos.extend(orden.entrar(f, dims, dec.last_poc(), dec.last_has_mmco5()));
+            siguiente = dec.otra_salida();
         }
     }
+    dec.terminar_flujo().map_err(|e| format!("{e:?}"))?;
+    while let Some(f) = dec.vaciar() {
+        let dims = (f.width(), f.height());
+        fotos.extend(orden.entrar(f, dims, dec.last_poc(), dec.last_has_mmco5()));
+    }
     fotos.extend(orden.vaciar());
-    Ok(fotos
-        .into_iter()
-        .map(|f| {
-            let mut datos = f.y;
-            datos.extend_from_slice(&f.u);
-            datos.extend_from_slice(&f.v);
-            Fotograma {
-                ancho: f.width,
-                alto: f.height,
-                datos,
-            }
-        })
-        .collect())
+    Ok(fotos.into_iter().map(volcado_como_jm).collect())
 }
 
-fn decodificar_rusty(flujo: &[u8]) -> Result<Vec<Fotograma>, String> {
-    let mut dec = crust_h264_video_decoder::Decoder::new();
-    let fotos = dec.decode_stream(flujo).map_err(|e| format!("{e:?}"))?;
-    Ok(fotos
-        .into_iter()
-        .map(|f| {
+/// Planos de croma que escribe JM para un flujo monocromo (`WriteUV`): dos planos de tamaño 4:2:0
+/// con el valor neutro 1 << (BitDepthY − 1) (JM 19.0, `ldecod/src/output.c` 662), igual que los YUV
+/// de referencia de la UIT. En 4:0:0 el decodificador informa `BitDepthC` = `BitDepthY` (UIT-T
+/// H.264 cláusula 7.4.2.1.1, nota 5), así que `bits_croma` es esa profundidad.
+fn croma_neutra_jm(ancho: usize, alto: usize, bits_croma: u8) -> Vec<u16> {
+    vec![1u16 << (bits_croma - 1); 2 * (ancho / 2) * (alto / 2)]
+}
+
+/// Fotograma compacto en el formato de volcado de JM: Y, U y V seguidos; un octeto por muestra
+/// si las dos profundidades son de 8 bits y dos (little-endian) si alguna pasa de 8, sea cual sea
+/// el tipo de muestra del fotograma; en monocromo, la croma neutra de [`croma_neutra_jm`].
+fn volcado_como_jm(f: crust_h264_video_decoder::DecodedFrame) -> Fotograma {
+    use crust_h264_video_decoder::{ChromaFormat, DecodedFrame};
+    let (ancho, alto) = (f.width(), f.height());
+    let monocromo = f.chroma_format() == ChromaFormat::Monochrome;
+    let (bits_luma, bits_croma) = f.bit_depths();
+    let dos_octetos = bits_luma.max(bits_croma) > OCHO_BITS;
+    let datos = match f {
+        DecodedFrame::Bits8(f) => {
             let mut datos = f.y;
-            datos.extend_from_slice(&f.u);
-            datos.extend_from_slice(&f.v);
-            Fotograma {
-                ancho: f.width,
-                alto: f.height,
-                datos,
+            if monocromo {
+                datos.extend(
+                    croma_neutra_jm(ancho, alto, bits_croma)
+                        .iter()
+                        .map(|&m| m as u8),
+                );
+            } else {
+                datos.extend_from_slice(&f.u);
+                datos.extend_from_slice(&f.v);
             }
-        })
-        .collect())
+            datos
+        }
+        DecodedFrame::Bits16(f) => {
+            let croma = if monocromo {
+                croma_neutra_jm(ancho, alto, bits_croma)
+            } else {
+                let mut c = f.u;
+                c.extend_from_slice(&f.v);
+                c
+            };
+            let muestras = f.y.iter().chain(croma.iter());
+            if dos_octetos {
+                muestras.flat_map(|m| m.to_le_bytes()).collect()
+            } else {
+                // Ruta de 16 bits sobre un flujo de 8 (`con_muestras_de_16_bits`): toda muestra
+                // cabe en un octeto.
+                muestras
+                    .map(|&m| u8::try_from(m).expect("muestra de 8 bits"))
+                    .collect()
+            }
+        }
+    };
+    Fotograma { ancho, alto, datos }
+}
+
+fn decodificar_rusty(
+    flujo: &[u8],
+    mut dec: crust_h264_video_decoder::Decoder,
+) -> Result<Vec<Fotograma>, String> {
+    let fotos = dec.decode_stream(flujo).map_err(|e| format!("{e:?}"))?;
+    Ok(fotos.into_iter().map(volcado_como_jm).collect())
 }
 
 fn compactar(img: &openh264::decoder::DecodedYUV<'_>) -> Fotograma {
@@ -157,8 +215,10 @@ fn decodificar(args: &[String]) {
     let flujo = std::fs::read(&args[3]).expect("leer flujo");
     let inicio = Instant::now();
     let resultado = match args[2].as_str() {
-        "rusty" => decodificar_rusty(&flujo),
-        "rusty-au" => decodificar_rusty_au(&flujo),
+        "rusty" => decodificar_rusty(&flujo, Decoder::new()),
+        "rusty-au" => decodificar_rusty_au(&flujo, Decoder::new()),
+        "rusty-16" => decodificar_rusty(&flujo, Decoder::con_muestras_de_16_bits()),
+        "rusty-au-16" => decodificar_rusty_au(&flujo, Decoder::con_muestras_de_16_bits()),
         "openh264" => decodificar_openh264(&flujo, false),
         "openh264-au" => decodificar_openh264(&flujo, true),
         otro => panic!("decodificador desconocido {otro}"),

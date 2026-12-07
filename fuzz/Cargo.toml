@@ -9,8 +9,8 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-crust-h264-common = { path = "../crates/crust-h264-common" }
-crust-h264-video-decoder = { path = "../crates/crust-h264-video-decoder" }
+crust-h264-common = { path = "../bibliotecas/crust-h264-video-decoder/crust-h264-common" }
+crust-h264-video-decoder = { path = "../bibliotecas/crust-h264-video-decoder" }
 
 # Evita interferir con los paquetes raíz y crates secundarios
 [workspace]

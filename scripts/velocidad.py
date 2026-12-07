@@ -21,7 +21,7 @@ FLUJOS = [
     "bf0.264",
     "s720nw.264",
     "cavlc720.264",
-]  # cavlc720: x264 CAVLC High con B (NUC-3); safari: escala 720p / 1080p / 4K
+]  # cavlc720: x264 CAVLC High con B; safari: escala 720p / 1080p / 4K
 
 
 def una(banco, flujo):

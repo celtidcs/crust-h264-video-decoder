@@ -1,0 +1,48 @@
+[package]
+name = "crust-h264-video-decoder"
+version.workspace = true
+edition = "2021"
+rust-version = "1.80"
+authors.workspace = true
+description = "Decodificador H.264 en Rust sin unsafe propio que decodifica los 244 flujos de la batería de conformidad de la UIT-T: perfiles Baseline, Extended, Main y High, de 8 a 14 bits, en 4:2:0, 4:2:2 y 4:4:4, con vídeo entrelazado PAFF y MBAFF. Derivado de rusty_h264-decoder 0.16.0."
+repository = "https://github.com/celtidcs/crust-h264-video-decoder"
+readme = "README.md"
+keywords = ["h264", "avc", "video", "codec", "decoder"]
+categories = ["multimedia::video", "multimedia::encoding"]
+# La misma licencia que el código del que deriva, con el aviso de copyright de su autor original.
+# El texto íntegro está en LICENSE.
+license = "BSD-2-Clause"
+# Se usa por ruta desde los programas que la necesitan; no se sube a crates.io.
+publish = false
+
+[lib]
+name = "crust_h264_video_decoder"
+path = "src/lib.rs"
+
+[features]
+# Conjunto por defecto vacío: asm (núcleos SIMD de rusty_h264-accel, con intrínsecos unsafe) queda
+# fuera y quien lo quiera debe pedirlo expresamente.
+default = []
+asm = ["crust-h264-common/asm"]
+
+[dependencies]
+# Las primitivas del decodificador, el otro crate de este repositorio.
+crust-h264-common = { path = "crust-h264-common", default-features = false, features = ["std"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# La integración de referencia, la que copian los programas que usan la biblioteca. Con
+# test = true, cargo test ejecuta también sus pruebas, así que la plantilla no puede quedarse
+# atrás.
+[[example]]
+name = "integracion_de_referencia"
+test = true
+
+# Los dos crates del repositorio forman un workspace con un solo Cargo.lock y una sola versión.
+[workspace]
+members = ["crust-h264-common"]
+
+[workspace.package]
+version = "0.2.0"
+authors = ["celtidcs <261796974+celtidcs@users.noreply.github.com>"]

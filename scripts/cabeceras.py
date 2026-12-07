@@ -6,9 +6,9 @@ Uso: python cabeceras.py <flujo.264> [...]          resumen por flujo
 Para cada corte: primer macrobloque, tipo, `frame_num`, tamaño activo de las listas y si lleva
 `ref_pic_list_modification`. El resumen cuenta las imágenes con varios cortes y, de ellas, las
 que tienen cortes con listas DISTINTAS (otro tamaño activo u otra modificación): son las que
-ejercitan el mapa de referencias por corte del filtro de desbloqueo (COR-3, `map_ref`).
-Norma: UIT-T H.264 (08/2024) §7.3.2.1.1 (SPS), §7.3.2.2 (PPS), §7.3.3 (cabecera de corte),
-§7.3.3.1 (modificación de listas). Solo un grupo de cortes (sin FMO).
+ejercitan el mapa de referencias por corte del filtro de desbloqueo (robustez, `map_ref`).
+Norma: UIT-T H.264 (08/2024) cláusula 7.3.2.1.1 (SPS), cláusula 7.3.2.2 (PPS), cláusula 7.3.3 (cabecera de corte),
+cláusula 7.3.3.1 (modificación de listas). Solo un grupo de cortes (sin FMO).
 """
 import sys
 
