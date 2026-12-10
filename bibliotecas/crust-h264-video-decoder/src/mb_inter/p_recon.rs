@@ -4,7 +4,7 @@ use crate::edc::{coalesce_p_inter_mc, PInterJob, PInterNoResJob};
 use crate::error::MbError;
 use crate::mb16::FrameDecoder;
 use crate::mb_inter::ResiduoInter;
-use crust_h264_common::inter::{mc_chroma_padded, mc_luma_padded};
+use crust_h264_common::inter::{mc_chroma_padded_pair, mc_luma_padded};
 
 impl<M: crate::muestra_dec::MuestraDec, const MBAFF: bool> FrameDecoder<M, MBAFF> {
     /// Reconstructs one CABAC P inter macroblock from its parse job — the
@@ -576,36 +576,28 @@ impl<M: crate::muestra_dec::MuestraDec, const MBAFF: bool> FrameDecoder<M, MBAFF
         // Odd full-pel (or chroma window out of pad): luma is already copied,
         // chroma still interpolates — identical to the mc path's chroma half.
         let cch = geom.cch;
-        for c in 0..2 {
-            let mut pc = [M::default(); crate::constantes::MB_CROMA_MUESTRAS_MAX];
-            let rc = if c == 0 {
-                rf0.plano_croma(0)
-            } else {
-                rf0.plano_croma(1)
-            };
-            mc_chroma_padded(
-                rc,
-                cst,
-                crate::CPAD,
-                self.ccw,
-                cch,
-                mbx * 8,
-                geom.y(y0),
-                8,
-                mbhc,
-                mv.0,
-                cmvy,
-                &mut pc,
-            )?;
-            let plane = if c == 0 {
-                &mut self.rec_u
-            } else {
-                &mut self.rec_v
-            };
-            for r in 0..mbhc {
-                let d = dbc + r * ccw;
-                plane[d..d + 8].copy_from_slice(&pc[r * 8..r * 8 + 8]);
-            }
+        let mut pu = [M::default(); crate::constantes::MB_CROMA_MUESTRAS_MAX];
+        let mut pv = [M::default(); crate::constantes::MB_CROMA_MUESTRAS_MAX];
+        mc_chroma_padded_pair(
+            rf0.plano_croma(0),
+            rf0.plano_croma(1),
+            cst,
+            crate::CPAD,
+            self.ccw,
+            cch,
+            mbx * 8,
+            geom.y(y0),
+            8,
+            mbhc,
+            mv.0,
+            cmvy,
+            &mut pu,
+            &mut pv,
+        )?;
+        for r in 0..mbhc {
+            let d = dbc + r * ccw;
+            self.rec_u[d..d + 8].copy_from_slice(&pu[r * 8..r * 8 + 8]);
+            self.rec_v[d..d + 8].copy_from_slice(&pv[r * 8..r * 8 + 8]);
         }
         Ok(true)
     }

@@ -159,11 +159,13 @@ struct LectorDp {
     bit: usize,
 }
 
-/// Particiones de la A que se decodifica: su `slice_id`, las B y C sin reclamar y, una vez
-/// encontradas, sus lectores.
+/// Particiones de la A que se decodifica: su `slice_id`, su `colour_plane_id` si el SPS lleva
+/// planos de color separados, las B y C sin reclamar y, una vez encontradas, sus lectores.
 pub(crate) struct ParticionesDp {
     /// `slice_id` de la A.
     slice_id: u32,
+    /// `colour_plane_id` (0..=2) cuando `separate_colour_plane_flag` es 1; `None` en caso contrario.
+    plano_color: Option<u8>,
     /// `redundant_pic_cnt_present_flag` del PPS: las cabeceras de B y C lo llevan.
     con_redundant_pic_cnt: bool,
     /// B y C sin reclamar. Al acabar el corte vuelven a la cola sin las reclamadas.
@@ -178,11 +180,13 @@ impl ParticionesDp {
     /// Las particiones de la A con `slice_id`, con las B y C que aún no reclamó nadie.
     pub(crate) fn nuevas(
         slice_id: u32,
+        plano_color: Option<u8>,
         con_redundant_pic_cnt: bool,
         pendientes: Vec<ParticionBc>,
     ) -> Self {
         Self {
             slice_id,
+            plano_color,
             con_redundant_pic_cnt,
             pendientes,
             b: None,
@@ -195,16 +199,18 @@ impl ParticionesDp {
         self.pendientes
     }
 
-    /// Busca la primera B o C de `categoria` con este `slice_id` y `redundant_pic_cnt` 0, la saca
-    /// de las pendientes y devuelve su lector, colocado tras su cabecera. Sin ella, un lector
-    /// vacío: cualquier lectura falla.
+    /// Busca la primera B o C de `categoria` con este `slice_id`, este `colour_plane_id` (si hay
+    /// planos separados) y `redundant_pic_cnt` 0, la saca de las pendientes y devuelve su lector,
+    /// colocado tras su cabecera. Sin ella, un lector vacío: cualquier lectura falla.
     fn buscar(&mut self, categoria: Categoria) -> Result<LectorDp, MbError> {
+        let planos_separados = self.plano_color.is_some();
         for (i, p) in self.pendientes.iter().enumerate() {
             if p.categoria != categoria {
                 continue;
             }
-            let (id, redundante, bit) = cabecera_bc(&p.rbsp, self.con_redundant_pic_cnt)?;
-            if id == self.slice_id && redundante == 0 {
+            let (id, plano, redundante, bit) =
+                cabecera_bc(&p.rbsp, planos_separados, self.con_redundant_pic_cnt)?;
+            if id == self.slice_id && plano == self.plano_color && redundante == 0 {
                 let p = self.pendientes.remove(i);
                 return Ok(LectorDp { datos: p.rbsp, bit });
             }
@@ -213,38 +219,46 @@ impl ParticionesDp {
     }
 }
 
-/// Cabecera de una partición B o C (cláusula 7.3.2.9.2 y cláusula 7.3.2.9.3): `slice_id`, `colour_plane_id` (no
-/// existe aquí: la partición con planos separados se rechaza antes) y `redundant_pic_cnt` si el PPS
-/// lo lleva. Devuelve `(slice_id, redundant_pic_cnt, bit del primer elemento de slice_data)`.
+/// Cabecera de una partición B o C (cláusula 7.3.2.9.2 y cláusula 7.3.2.9.3): `slice_id`,
+/// `colour_plane_id` (`u(2)`) si `separate_colour_plane_flag` es 1 y `redundant_pic_cnt` si el PPS
+/// lo lleva. Devuelve `(slice_id, colour_plane_id, redundant_pic_cnt, bit del primer elemento)`.
 ///
 /// # Errors
-/// `MbError::Truncated` si la cabecera no cabe.
-fn cabecera_bc(rbsp: &[u8], con_redundant_pic_cnt: bool) -> Result<(u32, u32, usize), MbError> {
+/// `MbError::Truncated` si la cabecera no cabe, o `MbError::Unsupported` si `colour_plane_id >= 3`.
+fn cabecera_bc(
+    rbsp: &[u8],
+    planos_separados: bool,
+    con_redundant_pic_cnt: bool,
+) -> Result<(u32, Option<u8>, u32, usize), MbError> {
     let mut r = BitReader::new(rbsp);
     let id = r.read_ue()?;
+    let plano = if planos_separados {
+        let p = r.read_bits(2)? as u8;
+        if p >= 3 {
+            return Err(MbError::Unsupported("colour_plane_id fuera de rango"));
+        }
+        Some(p)
+    } else {
+        None
+    };
     let redundante = if con_redundant_pic_cnt {
         r.read_ue()?
     } else {
         0
     };
-    Ok((id, redundante, r.bit_pos()))
+    Ok((id, plano, redundante, r.bit_pos()))
 }
 
-/// Comprueba que la partición de datos se puede decodificar: CAVLC y sin planos de color
-/// separados. Ningún perfil del anexo A permite otra combinación: Extended, el único con
-/// partición (cláusula A.2.3), no tiene CABAC ni 4:4:4, y los demás prohíben las NAL 2 a 4. Además,
-/// cláusula 9.3.1 no dice cómo se inicia el motor aritmético en B y C.
+/// Comprueba que la partición de datos se puede decodificar: solo CAVLC. Ningún perfil del anexo A
+/// permite CABAC con NAL 2 a 4, y la cláusula 9.3.1 no especifica cómo se inicia o reinicia el
+/// motor aritmético en B y C. Con CAVLC sí se aceptan planos de color separados (cláusulas
+/// 7.3.2.9.2 y 7.3.2.9.3).
 ///
 /// # Errors
-/// `DecodeError::Unsupported` fuera de ese marco.
-pub(crate) fn comprobar_particion(cabac: bool, planos_separados: bool) -> Result<(), DecodeError> {
+/// `DecodeError::Unsupported` con CABAC.
+pub(crate) fn comprobar_particion(cabac: bool) -> Result<(), DecodeError> {
     if cabac {
         return Err(DecodeError::Unsupported("data partitioning with CABAC"));
-    }
-    if planos_separados {
-        return Err(DecodeError::Unsupported(
-            "data partitioning with separate colour planes",
-        ));
     }
     Ok(())
 }
@@ -331,10 +345,13 @@ mod tests {
 
     #[test]
     fn la_cabecera_de_b_y_c_da_su_slice_id_y_donde_empiezan_los_datos() {
-        assert_eq!(cabecera_bc(&particion(5, None, &[]), false), Ok((5, 0, 5)));
         assert_eq!(
-            cabecera_bc(&particion(0, Some(2), &[]), true),
-            Ok((0, 2, 4))
+            cabecera_bc(&particion(5, None, &[]), false, false),
+            Ok((5, None, 0, 5))
+        );
+        assert_eq!(
+            cabecera_bc(&particion(0, Some(2), &[]), false, true),
+            Ok((0, None, 2, 4))
         );
     }
 
@@ -358,7 +375,7 @@ mod tests {
                 rbsp: particion(1, None, &[true])
             },
         ];
-        let mut dp = ParticionesDp::nuevas(1, false, pendientes);
+        let mut dp = ParticionesDp::nuevas(1, None, false, pendientes);
         let l = dp.buscar(Categoria::Intra).expect("cabecera");
         let mut r = BitReader::new(&l.datos);
         r.skip_bits(u32::try_from(l.bit).expect("bit"))
@@ -375,7 +392,7 @@ mod tests {
             rbsp: particion(3, Some(1), &[]),
         }];
         // La única B es de una imagen redundante: no sirve a la primaria.
-        let mut dp = ParticionesDp::nuevas(3, true, pendientes);
+        let mut dp = ParticionesDp::nuevas(3, None, true, pendientes);
         let l = dp.buscar(Categoria::Intra).expect("cabecera");
         assert!(l.datos.is_empty());
         assert!(BitReader::new(&l.datos).read_bit().is_err());
@@ -406,9 +423,8 @@ mod tests {
     }
 
     #[test]
-    fn la_particion_con_cabac_o_planos_separados_se_rechaza() {
-        assert!(comprobar_particion(false, false).is_ok());
-        assert!(comprobar_particion(true, false).is_err());
-        assert!(comprobar_particion(false, true).is_err());
+    fn la_particion_con_cabac_se_rechaza() {
+        assert!(comprobar_particion(false).is_ok());
+        assert!(comprobar_particion(true).is_err());
     }
 }

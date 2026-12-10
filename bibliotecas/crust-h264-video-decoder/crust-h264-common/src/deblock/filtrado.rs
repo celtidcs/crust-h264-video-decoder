@@ -290,7 +290,7 @@ fn tc0_de(tc0: [i32; 3], bs: i32) -> i32 {
 /// (cláusula 8.7.2.1).
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
-fn filtrar_borde_croma_vertical<M: Muestra>(
+fn filtrar_borde_croma_vertical<M: Muestra, const FILAS_CROMA: usize>(
     plane: &mut [M],
     ccw: usize,
     (mb_x, mb_y): (usize, usize),
@@ -298,25 +298,35 @@ fn filtrar_borde_croma_vertical<M: Muestra>(
     bs4: [i32; 4],
     (alpha, beta, tc0): (i32, i32, [i32; 3]),
     bits: M::Bits,
-    filas: usize,
 ) {
     let x = mb_x * 8 + cxe;
-    let sub_alto = ALTO_LUMA_MB / filas;
-    for row in 0..filas {
-        let bs = bs4[(row * sub_alto) / LADO_BLOQUE];
+    let base_y = mb_y * FILAS_CROMA;
+    let filas_por_seg = FILAS_CROMA / LADO_BLOQUE;
+    for (seg, &bs) in bs4.iter().enumerate() {
         if bs == 0 {
             continue;
         }
-        let yy = mb_y * filas + row;
-        // Borde vertical → ventana contigua (x >= 2: el borde izquierdo de la imagen se salta).
-        filter_chroma_line_contig(plane, yy * ccw + x, bs, alpha, beta, tc0_de(tc0, bs), bits);
+        let tc0_seg = tc0_de(tc0, bs);
+        let y_ini = base_y + seg * filas_por_seg;
+        for row in 0..filas_por_seg {
+            // Borde vertical → ventana contigua (x >= 2: el borde izquierdo de la imagen se salta).
+            filter_chroma_line_contig(
+                plane,
+                (y_ini + row) * ccw + x,
+                bs,
+                alpha,
+                beta,
+                tc0_seg,
+                bits,
+            );
+        }
     }
 }
 
 /// Filtra un borde HORIZONTAL de croma de un macrobloque en un solo plano (cláusula 8.7.2.3 y cláusula 8.7.2.4).
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
-fn filtrar_borde_croma_horizontal<M: Muestra>(
+fn filtrar_borde_croma_horizontal<M: Muestra, const FILAS_CROMA: usize>(
     plane: &mut [M],
     ccw: usize,
     (mb_x, mb_y): (usize, usize),
@@ -324,20 +334,22 @@ fn filtrar_borde_croma_horizontal<M: Muestra>(
     bs4: [i32; 4],
     (alpha, beta, tc0): (i32, i32, [i32; 3]),
     bits: M::Bits,
-    filas: usize,
 ) {
-    let yy = mb_y * filas + cye;
-    for col in 0..8 {
-        // Segmento = columna de bloques de luma co-ubicada.
-        let bs = bs4[(col * 2) / 4];
+    let yy = mb_y * FILAS_CROMA + cye;
+    let base_row = yy * ccw + mb_x * 8;
+    for (seg, &bs) in bs4.iter().enumerate() {
         if bs == 0 {
             continue;
         }
-        let line = Line {
-            base: yy * ccw + (mb_x * 8 + col),
-            step: ccw as isize,
-        };
-        filter_chroma_line(plane, &line, bs, alpha, beta, tc0_de(tc0, bs), bits);
+        let tc0_seg = tc0_de(tc0, bs);
+        let col_ini = seg * 2;
+        for col in col_ini..col_ini + 2 {
+            let line = Line {
+                base: base_row + col,
+                step: ccw as isize,
+            };
+            filter_chroma_line(plane, &line, bs, alpha, beta, tc0_seg, bits);
+        }
     }
 }
 
@@ -347,7 +359,7 @@ fn filtrar_borde_croma_horizontal<M: Muestra>(
 /// `chroma_qp_index_offset` para Cb y `second_chroma_qp_index_offset` para Cr).
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
-fn filtrar_croma_mb<M: Muestra>(
+fn filtrar_croma_mb<M: Muestra, const FILAS_CROMA: usize>(
     u: &mut [M],
     v: &mut [M],
     mb_x: usize,
@@ -368,7 +380,6 @@ fn filtrar_croma_mb<M: Muestra>(
     qp_left: &mut Option<i32>,
     qp_up: &mut Option<i32>,
     bits: M::Bits,
-    filas: usize,
 ) {
     let escala = M::escala(bits);
     // Per-edge QP: deblock strength uses the average of the two adjacent
@@ -405,7 +416,7 @@ fn filtrar_croma_mb<M: Muestra>(
     if let (Some(u), Some(v), true) = (
         M::como_u8_mut(u),
         M::como_u8_mut(v),
-        filas == ALTO_CROMA_420,
+        FILAS_CROMA == ALTO_CROMA_420,
     ) {
         // Thresholds are derived per edge, AFTER that edge is known to filter;
         // the internal set once per macroblock.
@@ -452,7 +463,7 @@ fn filtrar_croma_mb<M: Muestra>(
                 *int_c.get_or_insert_with(|| umbrales(None))
             };
             if u_c[0] != u_c[1] {
-                filtrar_borde_croma_vertical(
+                filtrar_borde_croma_vertical::<u8, ALTO_CROMA_420>(
                     u,
                     ccw,
                     (mb_x, mb_y),
@@ -460,9 +471,8 @@ fn filtrar_croma_mb<M: Muestra>(
                     bs4,
                     u_c[0],
                     Bits8,
-                    ALTO_CROMA_420,
                 );
-                filtrar_borde_croma_vertical(
+                filtrar_borde_croma_vertical::<u8, ALTO_CROMA_420>(
                     v,
                     ccw,
                     (mb_x, mb_y),
@@ -470,7 +480,6 @@ fn filtrar_croma_mb<M: Muestra>(
                     bs4,
                     u_c[1],
                     Bits8,
-                    ALTO_CROMA_420,
                 );
                 continue;
             }
@@ -503,7 +512,7 @@ fn filtrar_croma_mb<M: Muestra>(
                 // `lt4` se salta los segmentos de bS 4: ver `hay_bs4`.
                 if hay_bs4(&bs4) {
                     let fuertes = solo_bs4(bs4);
-                    filtrar_borde_croma_vertical(
+                    filtrar_borde_croma_vertical::<u8, ALTO_CROMA_420>(
                         u,
                         ccw,
                         (mb_x, mb_y),
@@ -511,9 +520,8 @@ fn filtrar_croma_mb<M: Muestra>(
                         fuertes,
                         u_c[0],
                         Bits8,
-                        ALTO_CROMA_420,
                     );
-                    filtrar_borde_croma_vertical(
+                    filtrar_borde_croma_vertical::<u8, ALTO_CROMA_420>(
                         v,
                         ccw,
                         (mb_x, mb_y),
@@ -521,7 +529,6 @@ fn filtrar_croma_mb<M: Muestra>(
                         fuertes,
                         u_c[1],
                         Bits8,
-                        ALTO_CROMA_420,
                     );
                 }
             }
@@ -555,7 +562,7 @@ fn filtrar_croma_mb<M: Muestra>(
                 *int_c.get_or_insert_with(|| umbrales(None))
             };
             if u_c[0] != u_c[1] {
-                filtrar_borde_croma_horizontal(
+                filtrar_borde_croma_horizontal::<u8, ALTO_CROMA_420>(
                     u,
                     ccw,
                     (mb_x, mb_y),
@@ -563,9 +570,8 @@ fn filtrar_croma_mb<M: Muestra>(
                     bs4,
                     u_c[0],
                     Bits8,
-                    ALTO_CROMA_420,
                 );
-                filtrar_borde_croma_horizontal(
+                filtrar_borde_croma_horizontal::<u8, ALTO_CROMA_420>(
                     v,
                     ccw,
                     (mb_x, mb_y),
@@ -573,7 +579,6 @@ fn filtrar_croma_mb<M: Muestra>(
                     bs4,
                     u_c[1],
                     Bits8,
-                    ALTO_CROMA_420,
                 );
                 continue;
             }
@@ -606,7 +611,7 @@ fn filtrar_croma_mb<M: Muestra>(
                 // `lt4` se salta los segmentos de bS 4: ver `hay_bs4`.
                 if hay_bs4(&bs4) {
                     let fuertes = solo_bs4(bs4);
-                    filtrar_borde_croma_horizontal(
+                    filtrar_borde_croma_horizontal::<u8, ALTO_CROMA_420>(
                         u,
                         ccw,
                         (mb_x, mb_y),
@@ -614,9 +619,8 @@ fn filtrar_croma_mb<M: Muestra>(
                         fuertes,
                         u_c[0],
                         Bits8,
-                        ALTO_CROMA_420,
                     );
-                    filtrar_borde_croma_horizontal(
+                    filtrar_borde_croma_horizontal::<u8, ALTO_CROMA_420>(
                         v,
                         ccw,
                         (mb_x, mb_y),
@@ -624,7 +628,6 @@ fn filtrar_croma_mb<M: Muestra>(
                         fuertes,
                         u_c[1],
                         Bits8,
-                        ALTO_CROMA_420,
                     );
                 }
             }
@@ -632,85 +635,113 @@ fn filtrar_croma_mb<M: Muestra>(
         return;
     }
     {
-        let _ = (vnz, hnz, qp_left, qp_up);
-        // Chroma edge thresholds use the average of the two MBs' QPc.
-        let u_v = if mb_x > 0 {
-            umbrales(Some(qp_row[mb_x - 1] as i32))
-        } else {
-            [(0, 0, [0; 3]); 2] // unused (cxe==0 skipped at frame edge)
-        };
-        let u_h = if mb_y > 0 {
-            umbrales(Some(qp_up_row.map_or(qp_cur, |r| r[mb_x] as i32)))
-        } else {
-            [(0, 0, [0; 3]); 2]
-        };
-        let u_i = umbrales(None);
-        // bS from the co-located luma edge — the STORED strengths when
-        // available, exactly like the accel arm and the luma loops above. On the
-        // precomputed path the caller's view may carry NO syntax grids at all
-        // (the E2 worker's `PixelCtx::filter_row` passes `inter: &[]`) and
-        // `bs_v`/`bs_h` are never populated, so reading them would skip every
-        // chroma edge (the shipped-0.11.0 scalar chroma divergence).
-        // `borde`: el borde de luma co-ubicado, el de la muestra (SubWidthC · x, SubHeightC · y).
-        let chroma_bs = |stored: &[[i32; 4]; 4], borde: usize, vertical: bool| -> [i32; 4] {
-            if let Some(m) = pre_bs {
-                return (if vertical { m.v[borde] } else { m.h[borde] }).map(|b| b as i32);
+        // Umbrales calculados de forma perezosa solo para los bordes con algún bS != 0,
+        // igual que en la rama `accel`. `FILAS_CROMA` es constante en compilación (8 en 4:2:0,
+        // 16 en 4:2:2), eliminando divisiones por macrobloque.
+        let mut u_i: Option<UmbralesCroma> = None;
+        let sub_alto = ALTO_LUMA_MB / FILAS_CROMA;
+        for (cxe, ce) in [(0usize, 0usize), (4usize, 2usize)] {
+            if cxe == 0 && mb_x == 0 {
+                continue;
             }
-            stored[borde] // co-located luma edge, already derived
-        };
-        // SubWidthC es 2 en 4:2:0 y en 4:2:2; SubHeightC, 2 o 1 (tabla 6-1).
-        let sub_ancho = 2;
-        let sub_alto = ALTO_LUMA_MB / filas;
-        for (c, plane) in [&mut *u, &mut *v].into_iter().enumerate() {
-            for cxe in [0usize, 4] {
-                if cxe == 0 && mb_x == 0 {
-                    continue;
-                }
-                if flat_inter && cxe != 0 {
-                    continue;
-                }
-                // MB-left edge uses the cross-MB chroma avg; internal uses the MB's own.
-                let umbral = if cxe == 0 { u_v[c & 1] } else { u_i[c & 1] };
-                let bs4 = chroma_bs(bs_v, cxe * sub_ancho / LADO_BLOQUE, true);
-                filtrar_borde_croma_vertical(
-                    plane,
-                    ccw,
-                    (mb_x, mb_y),
-                    cxe,
-                    bs4,
-                    umbral,
-                    bits,
-                    filas,
-                );
+            if flat_inter && cxe != 0 {
+                continue;
             }
-            // Bordes horizontales de los bloques 4×4 de croma: 0 y 4 en 4:2:0; 0, 4, 8 y 12 en
-            // 4:2:2, donde 4 y 12 caen sobre los bordes 1 y 3 de la luma (cláusula 8.7).
-            for cye in (0..filas).step_by(LADO_BLOQUE) {
-                if cye == 0 && mb_y == 0 {
+            let bs4: [i32; 4] = if let Some(m) = pre_bs {
+                if !vnz[ce & 3] {
                     continue;
                 }
-                if flat_inter && cye != 0 {
+                m.v[ce & 3].map(|b| b as i32)
+            } else {
+                let b = bs_v[ce & 3];
+                if b == [0i32; 4] {
                     continue;
                 }
-                let umbral = if cye == 0 { u_h[c & 1] } else { u_i[c & 1] };
-                let bs4 = chroma_bs(bs_h, cye * sub_alto / LADO_BLOQUE, false);
-                filtrar_borde_croma_horizontal(
-                    plane,
-                    ccw,
-                    (mb_x, mb_y),
-                    cye,
-                    bs4,
-                    umbral,
-                    bits,
-                    filas,
-                );
+                b
+            };
+            let u_c = if cxe == 0 {
+                let ql = *qp_left.get_or_insert_with(|| {
+                    if mb_x > 0 {
+                        qp_row[mb_x - 1] as i32
+                    } else {
+                        qp_cur
+                    }
+                });
+                umbrales(Some(ql))
+            } else {
+                *u_i.get_or_insert_with(|| umbrales(None))
+            };
+            filtrar_borde_croma_vertical::<M, FILAS_CROMA>(
+                u,
+                ccw,
+                (mb_x, mb_y),
+                cxe,
+                bs4,
+                u_c[0],
+                bits,
+            );
+            filtrar_borde_croma_vertical::<M, FILAS_CROMA>(
+                v,
+                ccw,
+                (mb_x, mb_y),
+                cxe,
+                bs4,
+                u_c[1],
+                bits,
+            );
+        }
+        // Bordes horizontales de los bloques 4×4 de croma: 0 y 4 en 4:2:0; 0, 4, 8 y 12 en
+        // 4:2:2, donde 4 y 12 caen sobre los bordes 1 y 3 de la luma (cláusula 8.7).
+        for cye in (0..FILAS_CROMA).step_by(LADO_BLOQUE) {
+            if cye == 0 && mb_y == 0 {
+                continue;
             }
+            if flat_inter && cye != 0 {
+                continue;
+            }
+            let ce = (cye * sub_alto / LADO_BLOQUE) & 3;
+            let bs4: [i32; 4] = if let Some(m) = pre_bs {
+                if !hnz[ce] {
+                    continue;
+                }
+                m.h[ce].map(|b| b as i32)
+            } else {
+                let b = bs_h[ce];
+                if b == [0i32; 4] {
+                    continue;
+                }
+                b
+            };
+            let u_c = if cye == 0 {
+                let qu = *qp_up.get_or_insert_with(|| qp_up_row.map_or(qp_cur, |r| r[mb_x] as i32));
+                umbrales(Some(qu))
+            } else {
+                *u_i.get_or_insert_with(|| umbrales(None))
+            };
+            filtrar_borde_croma_horizontal::<M, FILAS_CROMA>(
+                u,
+                ccw,
+                (mb_x, mb_y),
+                cye,
+                bs4,
+                u_c[0],
+                bits,
+            );
+            filtrar_borde_croma_horizontal::<M, FILAS_CROMA>(
+                v,
+                ccw,
+                (mb_x, mb_y),
+                cye,
+                bs4,
+                u_c[1],
+                bits,
+            );
         }
     }
 }
 
 #[allow(clippy::too_many_arguments)]
-pub(super) fn filter_frame_rows_impl<M: Muestra, const PRE: bool>(
+pub(super) fn filter_frame_rows_impl<M: Muestra, const PRE: bool, const FILAS_CROMA: usize>(
     y: &mut [M],
     u: &mut [M],
     v: &mut [M],
@@ -721,7 +752,6 @@ pub(super) fn filter_frame_rows_impl<M: Muestra, const PRE: bool>(
     chroma_qp_offsets: DesplazamientosQpCroma,
     info: &BlockInfo,
     profundidades: Profundidades<M>,
-    alto_croma: AltoCromaMb,
 ) -> Result<(), FueraDeRango> {
     if info.desplazamientos.len() != mb_w * mb_h {
         return Err(FueraDeRango("desplazamientos del filtro"));
@@ -924,7 +954,7 @@ pub(super) fn filter_frame_rows_impl<M: Muestra, const PRE: bool>(
                 &mut int_y,
                 profundidades.luma,
             );
-            filtrar_croma_mb(
+            filtrar_croma_mb::<M, FILAS_CROMA>(
                 u,
                 v,
                 mb_x,
@@ -945,7 +975,6 @@ pub(super) fn filter_frame_rows_impl<M: Muestra, const PRE: bool>(
                 &mut qp_left,
                 &mut qp_up,
                 profundidades.croma,
-                alto_croma.filas(),
             );
         }
     }

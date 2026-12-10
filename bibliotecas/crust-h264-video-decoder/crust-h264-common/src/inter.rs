@@ -778,18 +778,9 @@ pub struct HpelPlanes {
 /// read.
 pub const HPEL_PAD: usize = 32;
 
-/// Builds the three half-pel planes for `reference` (`cw`×`ch`, MB-aligned).
-///
-/// Bit-exact with [`mc_luma`] by CONSTRUCTION: it walks the frame in the same 16×16
-/// blocks, extracts the same clamped halo via [`luma_tile_into`], and runs the same
-/// `luma_h`/`luma_v`/`luma_centre` kernels. Each output sample depends only on the
-/// six clamped input samples around it, so the value is independent of which block
-/// computed it.
 /// Edge-replicates a `w`×`h` plane into a `(w+2·pad)`×`(h+2·pad)` padded copy —
-/// openh264's `ExpandPicture`. `mc_luma` clamps each tap independently via `at()`,
-/// and clamping IS edge replication, so filtering the padded plane is bit-identical
-/// to the clamped-read original (the argument `build_hpel_planes` rests on; the
-/// decoder's per-reference padding reuses it so per-MC-call tile extraction dies).
+/// openh264's `ExpandPicture`. [`mc_luma`] clamps each tap independently, and clamping IS edge
+/// replication, so filtering the padded plane is bit-identical to the clamped-read original.
 pub fn pad_plane<M: Copy + Default>(src: &[M], w: usize, h: usize, pad: usize) -> Vec<M> {
     pad_plane_into(Vec::new(), src, w, h, pad)
 }
@@ -1658,8 +1649,9 @@ pub fn mc_chroma_padded_pair<M: Muestra>(
         return Ok(());
     }
     if fx == 0 && fy == 0 {
+        let base = ((iy0 + p) as usize) * stride + (ix0 + p) as usize;
         for dy in 0..bh {
-            let src = ((iy0 + dy as isize + p) as usize) * stride + (ix0 + p) as usize;
+            let src = base + dy * stride;
             outu[dy * bw..dy * bw + bw].copy_from_slice(&pu[src..src + bw]);
             outv[dy * bw..dy * bw + bw].copy_from_slice(&pv[src..src + bw]);
         }
@@ -1703,20 +1695,85 @@ pub fn mc_chroma_padded_pair<M: Muestra>(
             return Ok(());
         }
     }
-    for (pl, out) in [(pu, &mut *outu), (pv, &mut *outv)] {
-        // TWO ROWS, `windows(2)`. The bilinear tap reads (c, c+1) on this row
-        // and the next — four separately checked whole-plane loads per
-        // sample. Each window is a slice of EXACTLY two, so all four fold.
-        for r in 0..bh {
-            let base = halo + r * stride;
-            let (r0, r1) = (&pl[base..][..bw + 1], &pl[base + stride..][..bw + 1]);
-            let orow = &mut out[r * bw..][..bw];
-            for ((o, a), b) in orow.iter_mut().zip(r0.windows(2)).zip(r1.windows(2)) {
-                *o = bilineal(wa, wb, wc, wd, a, b);
+    match bw {
+        8 => {
+            mc_chroma_escalar_w::<M, 8>(pu, stride, halo, bh, fx, fy, (wa, wb, wc, wd), outu);
+            mc_chroma_escalar_w::<M, 8>(pv, stride, halo, bh, fx, fy, (wa, wb, wc, wd), outv);
+        }
+        4 => {
+            mc_chroma_escalar_w::<M, 4>(pu, stride, halo, bh, fx, fy, (wa, wb, wc, wd), outu);
+            mc_chroma_escalar_w::<M, 4>(pv, stride, halo, bh, fx, fy, (wa, wb, wc, wd), outv);
+        }
+        _ => {
+            for (pl, out) in [(pu, &mut *outu), (pv, &mut *outv)] {
+                for r in 0..bh {
+                    let base = halo + r * stride;
+                    let (r0, r1) = (&pl[base..][..bw + 1], &pl[base + stride..][..bw + 1]);
+                    let orow = &mut out[r * bw..][..bw];
+                    for ((o, a), b) in orow.iter_mut().zip(r0.windows(2)).zip(r1.windows(2)) {
+                        *o = bilineal(wa, wb, wc, wd, a, b);
+                    }
+                }
             }
         }
     }
     Ok(())
+}
+
+/// Interpolación bilineal de croma especializada por ancho constante (`BW = 8` o `BW = 4`), con
+/// rutas 1D bit-exactas cuando `fx == 0` o `fy == 0`: `((8·w0·A + 8·w1·B) + 32) >> 6 == (w0·A + w1·B + 4) >> 3`.
+#[inline]
+#[allow(clippy::too_many_arguments)]
+fn mc_chroma_escalar_w<M: Muestra, const BW: usize>(
+    pl: &[M],
+    stride: usize,
+    halo: usize,
+    bh: usize,
+    fx: i32,
+    fy: i32,
+    (wa, wb, wc, wd): (i32, i32, i32, i32),
+    out: &mut [M],
+) {
+    if fy == 0 {
+        let w0 = 8 - fx;
+        let w1 = fx;
+        for r in 0..bh {
+            let base = halo + r * stride;
+            let r0 = &pl[base..base + BW + 1];
+            let orow = &mut out[r * BW..r * BW + BW];
+            for c in 0..BW {
+                let v = w0 * r0[c].a_i32() + w1 * r0[c + 1].a_i32();
+                orow[c] = M::de_i32((v + 4) >> 3);
+            }
+        }
+    } else if fx == 0 {
+        let w0 = 8 - fy;
+        let w1 = fy;
+        for r in 0..bh {
+            let base = halo + r * stride;
+            let r0 = &pl[base..base + BW];
+            let r1 = &pl[base + stride..base + stride + BW];
+            let orow = &mut out[r * BW..r * BW + BW];
+            for c in 0..BW {
+                let v = w0 * r0[c].a_i32() + w1 * r1[c].a_i32();
+                orow[c] = M::de_i32((v + 4) >> 3);
+            }
+        }
+    } else {
+        for r in 0..bh {
+            let base = halo + r * stride;
+            let r0 = &pl[base..base + BW + 1];
+            let r1 = &pl[base + stride..base + stride + BW + 1];
+            let orow = &mut out[r * BW..r * BW + BW];
+            for c in 0..BW {
+                let v = wa * r0[c].a_i32()
+                    + wb * r0[c + 1].a_i32()
+                    + wc * r1[c].a_i32()
+                    + wd * r1[c + 1].a_i32();
+                orow[c] = M::de_i32((v + 32) >> 6);
+            }
+        }
+    }
 }
 
 /// Interpolación bilineal de croma (8-270): `(wa·A + wb·B + wc·C + wd·D + 32) >> 6`, de dos

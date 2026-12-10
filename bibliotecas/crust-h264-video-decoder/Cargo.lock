@@ -4,14 +4,14 @@ version = 3
 
 [[package]]
 name = "crust-h264-common"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "rusty_h264-accel",
 ]
 
 [[package]]
 name = "crust-h264-video-decoder"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "crust-h264-common",
 ]

@@ -1,6 +1,6 @@
 //! CABAC arithmetic decoding engine (spec clause 9.3.3.2) + context initialization
 //! (clause 9.3.1.1). The literal-spec engine (codIRange/codIOffset, RenormD), which is
-//! bit-exact to openh264's optimized variant. Tables in [`crate::cabac_tables`].
+//! bit-exact to openh264's optimized variant. Tables in [`crust_h264_common::cabac_tables`].
 
 #[allow(unused_imports)]
 use alloc::borrow::ToOwned;
@@ -293,7 +293,7 @@ impl<'a> Cabac<'a> {
 
     /// [`Cabac::new`] de un corte de campo (`campo` true) o de cuadro: en un campo, los contextos
     /// de cuadro de los coeficientes toman los valores iniciales de los de campo
-    /// ([`BANCOS_DE_CAMPO`]).
+    /// (`BANCOS_DE_CAMPO`).
     pub fn con_estructura(
         data: &'a [u8],
         start_byte: usize,
@@ -416,7 +416,7 @@ impl<'a> Cabac<'a> {
         self.eng = eng;
     }
 
-    /// One context-coded bin. Single-bin convenience over [`Engine::decode_decision`];
+    /// One context-coded bin. Single-bin convenience over `Engine::decode_decision`;
     /// multi-bin parsers take a [`Cabac::view`] instead.
     #[inline(always)]
     pub fn decode_decision(&mut self, ctx_idx: usize) -> u32 {
@@ -426,7 +426,7 @@ impl<'a> Cabac<'a> {
         b
     }
 
-    /// One bypass bin (see [`Engine::decode_bypass`]).
+    /// One bypass bin (delegates to `Engine::decode_bypass`).
     #[inline(always)]
     pub fn decode_bypass(&mut self) -> u32 {
         let mut e = self.eng;
@@ -436,7 +436,7 @@ impl<'a> Cabac<'a> {
     }
 
     /// `end_of_slice_flag` tras un macrobloque (cláusula 7.3.4): el bin de terminación, salvo que el
-    /// macrobloque no lo lleve ([`Cabac::omitir_fin_de_corte`]); entonces es 0 y no se lee nada.
+    /// macrobloque no lo lleve (controlado internamente por `omitir_fin_de_corte`); entonces es 0 y no se lee nada.
     #[inline(always)]
     pub fn fin_de_corte(&mut self) -> bool {
         !self.omitir_fin && self.decode_terminate()
@@ -449,7 +449,7 @@ impl<'a> Cabac<'a> {
         self.omitir_fin = omitir;
     }
 
-    /// The terminate bin (see [`Engine::decode_terminate`]).
+    /// The terminate bin (delegates to `Engine::decode_terminate`).
     #[inline(always)]
     pub fn decode_terminate(&mut self) -> bool {
         let mut e = self.eng;

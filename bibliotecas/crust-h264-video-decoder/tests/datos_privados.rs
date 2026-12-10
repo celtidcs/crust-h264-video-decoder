@@ -6,14 +6,14 @@
 use std::path::{Path, PathBuf};
 
 /// Archivos y carpetas de la biblioteca que se versionan y viajan con ella: los que revisa la
-/// prueba. Lo demás (lo compilado, el git, lo que nunca se versiona) no cuenta.
-const LO_QUE_SE_VERSIONA: [&str; 11] = [
+/// prueba. Lo demás (lo compilado, el git, `.gitignore` —que nunca se copia a los programas— y lo
+/// que nunca se versiona) no cuenta.
+const LO_QUE_SE_VERSIONA: [&str; 10] = [
     "Cargo.toml",
     "Cargo.lock",
     "README.md",
     "mejoras.md",
     "LICENSE",
-    ".gitignore",
     "src",
     "examples",
     "tests",

@@ -76,7 +76,7 @@ pub struct TablaPonderacion {
 pub type WeightTable = TablaPonderacion;
 
 impl TablaPonderacion {
-    /// La tabla de la pasada 4:4:4 del plano `plano` (ver [`crate::modo444`]): en Cb (1) y Cr (2) la
+    /// La tabla de la pasada 4:4:4 del plano `plano` (módulo interno `modo444`): en Cb (1) y Cr (2) la
     /// «luma» de la pasada usa los pesos, desplazamientos y denominador de ese componente de croma
     /// (cláusula 8.4.2.3 con `iCbCr`). En Y la tabla no cambia.
     #[must_use]

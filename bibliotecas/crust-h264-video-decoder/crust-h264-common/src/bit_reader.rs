@@ -155,7 +155,7 @@ impl<'a> BitReader<'a> {
         (acc >> (32 - off - n)) & ((1u32 << n) - 1)
     }
 
-    /// Consumes `n` bits (advances the position), after a [`peek_bits`]. Rejects
+    /// Consumes `n` bits (advances the position), after a [`BitReader::peek_bits`]. Rejects
     /// if the bits run past the end of the buffer — the truncated-stream guard
     /// that `read_bit`'s per-bit bounds check provided.
     #[inline]

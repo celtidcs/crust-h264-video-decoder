@@ -131,7 +131,7 @@ const fn bit_cbp_derecho(y_w: usize) -> usize {
 }
 
 impl<M: crate::muestra_dec::MuestraDec, const MBAFF: bool> FrameDecoder<M, MBAFF> {
-    /// `coded_block_pattern` del vecino A tal como lo lee [`parse_cbp_cabac_formato`]: los bits 1
+    /// `coded_block_pattern` del vecino A tal como lo lee `parse_cbp_cabac_formato`: los bits 1
     /// y 3 son los de los bloques 8×8 de A de los bloques 0 y 2 del macrobloque en curso, y los de
     /// croma, los del macrobloque A (cláusula 9.3.3.1.1.4). En trama son los del macrobloque `left`. En
     /// MBAFF cada bloque 8×8 de A sale de su muestra `(-1, 0)` o `(-1, 8)` por la tabla 6-4, que

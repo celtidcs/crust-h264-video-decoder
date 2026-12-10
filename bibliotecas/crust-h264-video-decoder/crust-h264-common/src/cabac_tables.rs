@@ -1,5 +1,5 @@
 //! CABAC tables ported verbatim from openh264 `common_tables.cpp` (spec
-//! Tables 9-44/9-45 and 9-12..9-33). 460 contexts, 4 init models [I,idc0,idc1,idc2].
+//! Tables 9-44/9-45 and 9-12..9-33). 460 contexts, 4 init models (`I, idc0, idc1, idc2`).
 //! `CTX_NA` sentinels (I-slice-unused contexts) are 0 as in openh264.
 
 /// `rangeTabLPS[pStateIdx][(range>>6)&3]` (Table 9-44).

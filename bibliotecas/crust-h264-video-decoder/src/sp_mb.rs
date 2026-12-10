@@ -191,6 +191,9 @@ impl<M: MuestraDec, const MBAFF: bool> FrameDecoder<M, MBAFF> {
                 }
             }
         }
+        if !self.hay_croma() {
+            return;
+        }
         let (qpc, qsc) = (self.chroma_qps_for(self.cur_qp), self.chroma_qps_for(qs));
         let (paso_c, bits_c) = (self.paso_c(mb_x, mb_y), self.bits.croma);
         for c in 0..2 {
@@ -327,7 +330,10 @@ impl<M: MuestraDec, const MBAFF: bool> FrameDecoder<M, MBAFF> {
                 c.fill(true);
             }
         }
-        // Croma: predicción intra de cada componente y cláusula 8.6.2.2.
+        // Croma: predicción intra de cada componente y cláusula 8.6.2.2 (ausente en monocromo 4:0:0).
+        if !self.hay_croma() {
+            return Ok(());
+        }
         let (cx, cy) = (mb_x * ANCHO_CROMA_MB, mb_y * self.mbhc);
         let filas_mixtas = self.filas_izquierda_croma()?;
         let (qpc, qsc) = (self.chroma_qps_for(self.cur_qp), self.chroma_qps_for(qs));

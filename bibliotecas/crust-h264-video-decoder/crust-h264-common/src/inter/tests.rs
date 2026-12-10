@@ -496,3 +496,62 @@ fn mc_chroma_bilinear_midpoint() {
     mc_chroma(&reference, 2, 2, 0, 0, 1, 1, 4, 0, &mut out).expect("plano completo");
     assert_eq!(out[0], 4);
 }
+
+#[test]
+fn mc_chroma_padded_pair_rutas_1d_redondean_en_el_punto_medio() {
+    // Vigila las rutas escalares 1D (`fx == 0` y `fy == 0`) de `mc_chroma_padded_pair` para
+    // `bw = 8` y `bw = 4` tanto en `u8` como en `u16`. Con muestras adyacentes 10 y 11 y
+    // fracción 4, `4*10 + 4*11 = 84` (`84 % 8 == 4`): el redondeo normativo `(84 + 4) >> 3`
+    // debe dar 11 (un sesgo de +3 daría 10 y falla la aserción).
+    let (pw, ph, pad) = (16usize, 16usize, 8usize);
+    let stride = pw + 2 * pad;
+    let total = stride * (ph + 2 * pad);
+    let mut pu8 = vec![10u8; total];
+    let mut pv8 = vec![20u8; total];
+    let mut pu16 = vec![10u16; total];
+    let mut pv16 = vec![20u16; total];
+    for y in 0..ph + 2 * pad {
+        for x in 0..stride {
+            if (x + y) % 2 == 1 {
+                pu8[y * stride + x] = 11;
+                pv8[y * stride + x] = 21;
+                pu16[y * stride + x] = 11;
+                pv16[y * stride + x] = 21;
+            }
+        }
+    }
+    for bw in [8usize, 4usize] {
+        let bh = 4usize;
+        for (mvx, mvy) in [(4, 0), (0, 4)] {
+            let mut ou8 = vec![0u8; bw * bh];
+            let mut ov8 = vec![0u8; bw * bh];
+            mc_chroma_padded_pair(
+                &pu8, &pv8, stride, pad, pw, ph, 0, 0, bw, bh, mvx, mvy, &mut ou8, &mut ov8,
+            )
+            .expect("u8 1D");
+            assert!(
+                ou8.iter().all(|&v| v == 11),
+                "u8 U bw={bw} mv=({mvx},{mvy})"
+            );
+            assert!(
+                ov8.iter().all(|&v| v == 21),
+                "u8 V bw={bw} mv=({mvx},{mvy})"
+            );
+
+            let mut ou16 = vec![0u16; bw * bh];
+            let mut ov16 = vec![0u16; bw * bh];
+            mc_chroma_padded_pair(
+                &pu16, &pv16, stride, pad, pw, ph, 0, 0, bw, bh, mvx, mvy, &mut ou16, &mut ov16,
+            )
+            .expect("u16 1D");
+            assert!(
+                ou16.iter().all(|&v| v == 11),
+                "u16 U bw={bw} mv=({mvx},{mvy})"
+            );
+            assert!(
+                ov16.iter().all(|&v| v == 21),
+                "u16 V bw={bw} mv=({mvx},{mvy})"
+            );
+        }
+    }
+}

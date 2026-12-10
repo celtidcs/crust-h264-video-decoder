@@ -1572,9 +1572,8 @@ const PERFIL_HIGH_444: u32 = 244;
 const CROMA_444: u32 = 3;
 /// `colour_plane_id` de Y, Cb y Cr (cláusula 7.4.3).
 const PLANOS_DE_COLOR: [u32; 3] = [0, 1, 2];
-/// Error de una partición con planos de color separados.
-const ERROR_PLANOS: DecodeError =
-    DecodeError::Unsupported("data partitioning with separate colour planes");
+/// Muestras distintas por plano para comprobar el emparejamiento por `colour_plane_id`.
+const MUESTRAS_PLANOS: [u8; 3] = [MUESTRA_PCM, MUESTRA_PCM + 10, MUESTRA_PCM + 20];
 
 #[test]
 fn con_cip_los_inter_partidos_cuentan_sus_vecinos_inter_para_nc() {
@@ -1638,10 +1637,11 @@ fn sps_planos_separados() -> Vec<u8> {
 }
 
 #[test]
-fn la_particion_con_planos_de_color_separados_se_rechaza() {
-    // Ningún perfil admite a la vez partición (solo Extended, cláusula A.2.3) y planos separados (solo
-    // High 4:4:4, cláusula A.2.11): se rechaza como no soportada, no como un flujo truncado. Imagen I no
-    // IDR (frame_num 0) partida en A y B por plano.
+fn la_particion_con_planos_de_color_separados_se_decodifica() {
+    // Partición de datos CAVLC con planos de color separados (cláusulas 7.3.2.9.2 y 7.3.2.9.3):
+    // cada plano lleva su `colour_plane_id` en las particiones A y B. Las B se emiten en orden
+    // inverso (Cr, Cb, Y) y con muestras distintas por plano para que ignorar `colour_plane_id`
+    // mezcle los planos y falle la aserción.
     let mut f = Vec::new();
     anadir_nal(&mut f, NAL_SPS, &sps_planos_separados());
     anadir_nal(&mut f, NAL_PPS, &pps(false, false));
@@ -1661,17 +1661,65 @@ fn la_particion_con_planos_de_color_separados_se_rechaza() {
             a.write_ue(MB_I_PCM);
         }
         anadir_nal(&mut f, NAL_A, &cerrar(a));
+    }
+    for &plano in PLANOS_DE_COLOR.iter().rev() {
         let mut b = BitWriter::new();
         b.write_ue(0); // slice_id
         b.write_bits(plano, 2); // colour_plane_id (cláusula 7.3.2.9.2)
         b.write_ue(0); // redundant_pic_cnt
+        let muestra = MUESTRAS_PLANOS[plano as usize];
         for _ in 0..MBS {
             b.align_zero();
-            b.write_aligned_bytes(&[MUESTRA_PCM; MUESTRAS_LUMA]);
+            b.write_aligned_bytes(&[muestra; MUESTRAS_LUMA]);
         }
         anadir_nal(&mut f, NAL_B, &cerrar(b));
     }
-    assert_eq!(imagenes(&f), Err(ERROR_PLANOS));
+    let mut esperado = Vec::with_capacity(3 * MBS_INDICE * MUESTRAS_LUMA);
+    for muestra in MUESTRAS_PLANOS {
+        esperado.extend(core::iter::repeat_n(muestra, MBS_INDICE * MUESTRAS_LUMA));
+    }
+    let esperado = vec![esperado];
+    assert_eq!(imagenes(&f), Ok(esperado.clone()));
+    assert_eq!(imagenes_por_unidades(&f), Ok(esperado));
+}
+
+#[test]
+fn la_particion_con_planos_separados_sin_b_de_un_plano_da_truncado() {
+    // Si falta la partición B del plano 1, la A de Cb no puede reclamar la B del plano 0 ni la del
+    // plano 2: debe fallar con `Truncated`.
+    let mut f = Vec::new();
+    anadir_nal(&mut f, NAL_SPS, &sps_planos_separados());
+    anadir_nal(&mut f, NAL_PPS, &pps(false, false));
+    for plano in PLANOS_DE_COLOR {
+        let mut a = BitWriter::new();
+        a.write_ue(0);
+        a.write_ue(CORTE_I);
+        a.write_ue(PPS_CAVLC);
+        a.write_bits(plano, 2);
+        a.write_bits(0, 4);
+        a.write_ue(0);
+        a.write_bit(false);
+        a.write_se(0);
+        a.write_ue(SIN_FILTRO);
+        a.write_ue(0);
+        for _ in 0..MBS {
+            a.write_ue(MB_I_PCM);
+        }
+        anadir_nal(&mut f, NAL_A, &cerrar(a));
+        if plano != 1 {
+            let mut b = BitWriter::new();
+            b.write_ue(0);
+            b.write_bits(plano, 2);
+            b.write_ue(0);
+            let muestra = MUESTRAS_PLANOS[plano as usize];
+            for _ in 0..MBS {
+                b.align_zero();
+                b.write_aligned_bytes(&[muestra; MUESTRAS_LUMA]);
+            }
+            anadir_nal(&mut f, NAL_B, &cerrar(b));
+        }
+    }
+    assert_eq!(imagenes(&f), Err(DecodeError::Truncated));
 }
 
 // ---- Un corte sin partir tras un corte partido con CIP ----

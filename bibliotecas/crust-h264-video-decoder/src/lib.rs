@@ -73,6 +73,7 @@ mod mbaff_lectura;
 mod mbaff_listas;
 mod modo444;
 mod muestra_dec;
+mod paralelo;
 mod params;
 #[cfg_attr(
     not(test),
@@ -157,20 +158,18 @@ const TIPO_I: u32 = 2;
 const TIPO_SP: u32 = 3;
 /// `slice_type % 5` de un corte SI (tabla 7-6).
 const TIPO_SI: u32 = 4;
-/// Profundidad de las muestras para la que cláusula 8.6 está definida (perfil Extended, cláusula A.2.3).
-const BITS_SP: u8 = 8;
-
-/// cláusula 8.6 solo define la reconstrucción de los cortes SP y SI para luma 4×4 y croma 4:2:0 (cuatro
-/// bloques de croma y un DC 2×2 por componente), con muestras de 8 bits y sin listas de
-/// escalado: lo que permite el perfil Extended (cláusula A.2.3), el único que admite estos cortes.
-/// Cualquier otra combinación no tiene proceso normativo y se rechaza.
+/// La cláusula 8.6 define la reconstrucción de los cortes SP y SI para luma 4×4 y croma 4:2:0
+/// (cuatro bloques de croma y un DC 2×2 por componente), o monocromo 4:0:0 (sin croma), sin listas
+/// de escalado, sin transformada 8×8 y sin modo sin pérdidas. Se admite también profundidad mayor
+/// de 8 bits usando `QS′Y = QSY + QpBdOffsetY`. Cualquier otra combinación carece de ecuaciones
+/// normativas y se rechaza.
 ///
 /// # Errors
 /// `DecodeError::Unsupported` si el SPS o el PPS salen de ese marco.
 fn comprobar_formato_sp(sps: &Sps, pps: &Pps) -> Result<(), DecodeError> {
-    let dentro = sps.chroma_array_type() == constantes::CHROMA_ARRAY_TYPE_420
-        && sps.bit_depth_luma == BITS_SP
-        && sps.bit_depth_chroma == BITS_SP
+    let croma = sps.chroma_array_type();
+    let dentro = (croma == constantes::CHROMA_ARRAY_TYPE_420
+        || croma == constantes::CHROMA_ARRAY_TYPE_MONOCROMO)
         && !sps.has_scaling
         && !pps.pic_scaling_matrix_present
         && !pps.transform_8x8_mode_flag
@@ -355,6 +354,9 @@ pub struct Decoder {
     /// Error de la imagen retenida que decodificó [`Decoder::vaciar`], que no puede devolverlo:
     /// lo devuelve la llamada siguiente a [`Decoder::decode`] o a [`Decoder::terminar_flujo`].
     error_dp_pendiente: Option<DecodeError>,
+    /// Número de hilos para [`Decoder::decode_stream`]: `0` significa automático (paralelismo
+    /// disponible en la máquina), `1` fuerza el modo monohilo de referencia.
+    hilos: usize,
 }
 
 /// Un primer campo a la espera de su pareja.
@@ -388,6 +390,84 @@ impl Decoder {
         Self::default()
     }
 
+    /// Crea un decodificador que ejecuta [`Decoder::decode_stream`] en un solo hilo (modo de
+    /// referencia).
+    #[must_use]
+    pub fn monohilo() -> Self {
+        Self::new().con_hilos(1)
+    }
+
+    /// Fija el número de hilos que emplea [`Decoder::decode_stream`]: `0` usa el paralelismo
+    /// disponible en el sistema, `1` fuerza la decodificación en un solo hilo.
+    #[must_use]
+    pub fn con_hilos(mut self, hilos: usize) -> Self {
+        self.hilos = hilos;
+        self
+    }
+
+    /// Número efectivo de hilos para [`Decoder::decode_stream`].
+    pub(crate) fn hilos_efectivos(&self) -> usize {
+        if self.hilos == 0 {
+            std::thread::available_parallelism().map_or(1, core::num::NonZeroUsize::get)
+        } else {
+            self.hilos
+        }
+    }
+
+    /// El decodificador no tiene estado previo acumulado: seguro para repartir GOPs independientes.
+    pub(crate) fn esta_limpio_para_paralelo(&self) -> bool {
+        self.sps.is_empty()
+            && self.pps.is_empty()
+            && self.almacenes.is_empty()
+            && self.sin_pendientes_para_no_ref()
+    }
+
+    /// No hay imagen a medias, campo pendiente, particiones retenidas ni planos separados activos.
+    pub(crate) fn sin_pendientes_para_no_ref(&self) -> bool {
+        self.cur.is_none()
+            && self.campo_pendiente.is_none()
+            && !self.dp_cola.activa()
+            && self.dp_cola.bc.is_empty()
+            && self.salidas.is_empty()
+            && self.planos.is_none()
+            && self.error_dp_pendiente.is_none()
+    }
+
+    /// Carga una instantánea de solo lectura del DPB y parámetros en un trabajador reutilizable.
+    pub(crate) fn cargar_instantanea_no_ref(
+        &mut self,
+        sps: alloc::collections::BTreeMap<u32, alloc::sync::Arc<Sps>>,
+        pps: alloc::collections::BTreeMap<u32, alloc::sync::Arc<Pps>>,
+        almacenes: Vec<almacen::Almacen>,
+        poc: PocState,
+        prev_ref_frame_num: u32,
+    ) {
+        self.sps = sps;
+        self.pps = pps;
+        self.almacenes = almacenes;
+        self.poc = poc;
+        self.prev_ref_frame_num = prev_ref_frame_num;
+        self.cur = None;
+        self.campo_pendiente = None;
+        self.salidas.clear();
+        self.dp_cola.vcl.clear();
+        self.dp_cola.bc.clear();
+        self.dp_cola.a_en_curso = false;
+        self.dp_cola.clave = None;
+        self.error_dp_pendiente = None;
+    }
+
+    /// Suelta las referencias del DPB del trabajador tras decodificar una imagen no-referencia,
+    /// conservando su `grid_pool` para reutilizar memoria en el siguiente trabajo.
+    pub(crate) fn limpiar_instantanea_no_ref(&mut self) {
+        self.almacenes.clear();
+        self.retired.clear();
+        self.sps.clear();
+        self.pps.clear();
+        self.cur = None;
+        self.salidas.clear();
+    }
+
     /// La secuencia `sps` se reconstruye con muestras `u16`: si alguna profundidad pasa de 8 bits o
     /// si el decodificador se creó con [`Decoder::con_muestras_de_16_bits`].
     pub(crate) fn usa_16_bits(&self, sps: &Sps) -> bool {
@@ -417,7 +497,7 @@ impl Decoder {
     /// # Errors
     /// Returns [`DecodeError`] if the bitstream is malformed, truncated, or uses an unsupported feature.
     ///
-    /// Una imagen partida (ver [`particiones`]) se decodifica cuando acaba, en la llamada que trae
+    /// Una imagen partida (módulo interno `particiones`) se decodifica cuando acaba, en la llamada que trae
     /// la NAL que la cierra. Si falla, esa NAL y el resto de la unidad se procesan igual y la
     /// llamada devuelve el error de la imagen retenida (el primero, si hay más). Las imágenes que
     /// deje la unidad salen después por [`Decoder::otra_salida`]. Si [`Decoder::vaciar`]
@@ -645,8 +725,8 @@ impl Decoder {
     /// Se llama al acabar el flujo y antes de una unidad de acceso IDR, que nunca empareja con
     /// el campo anterior.
     ///
-    /// Antes decodifica la imagen partida que retenía la partición de datos (ver
-    /// [`particiones`]): un IDR siempre empieza otra imagen (cláusula 7.4.1.2.4), así que esa imagen es
+    /// Antes decodifica la imagen partida que retenía la partición de datos (módulo interno
+    /// `particiones`): un IDR siempre empieza otra imagen (cláusula 7.4.1.2.4), así que esa imagen es
     /// de la GOP anterior y sale aquí, no con el IDR. Si falla, el error lo devuelve la llamada
     /// siguiente a [`Decoder::decode`] o a [`Decoder::terminar_flujo`].
     pub fn vaciar(&mut self) -> Option<DecodedFrame> {
@@ -680,6 +760,18 @@ impl Decoder {
     /// # Errors
     /// Returns [`DecodeError`] if any access unit in the stream fails to decode.
     pub fn decode_stream(&mut self, annex_b: &[u8]) -> Result<Vec<DecodedFrame>, DecodeError> {
+        if self.hilos_efectivos() <= 1 {
+            self.decode_stream_monohilo(annex_b)
+        } else {
+            paralelo::decodificar_flujo_paralelo(self, annex_b)
+        }
+    }
+
+    /// Recorrido monohilo de referencia de [`Decoder::decode_stream`].
+    pub(crate) fn decode_stream_monohilo(
+        &mut self,
+        annex_b: &[u8],
+    ) -> Result<Vec<DecodedFrame>, DecodeError> {
         let mut out = Vec::new();
         let mut gop: Vec<(i32, DecodedFrame)> = Vec::new();
         for au in split_access_units(annex_b) {
@@ -717,7 +809,7 @@ impl Decoder {
     /// silencio. [`Decoder::decode_stream`] la llama sola; quien decodifique unidad a unidad
     /// con [`Decoder::decode`] debe llamarla tras la última.
     ///
-    /// Antes decodifica lo que retenía la partición de datos (ver [`particiones`]): sus imágenes
+    /// Antes decodifica lo que retenía la partición de datos (módulo interno `particiones`): sus imágenes
     /// salen después por [`Decoder::vaciar`].
     ///
     /// # Errors
@@ -820,8 +912,16 @@ impl Decoder {
                 grupo.guardar(0, f, self);
             }
         } else {
+            let a_en_curso = self.dp_cola.a_en_curso;
+            let bc = core::mem::take(&mut self.dp_cola.bc);
             let dec = grupo.decodificador(plano);
-            if let Some(f) = dec.decode_slice(rbsp, is_idr, nal_ref_idc)? {
+            dec.dp_cola.a_en_curso = a_en_curso;
+            dec.dp_cola.bc = bc;
+            let res = dec.decode_slice(rbsp, is_idr, nal_ref_idc);
+            let bc_restante = core::mem::take(&mut dec.dp_cola.bc);
+            dec.dp_cola.a_en_curso = false;
+            self.dp_cola.bc = bc_restante;
+            if let Some(f) = res? {
                 // `guardar` lee los datos de orden del decodificador del plano.
                 let dec: &Decoder = grupo.decodificador(plano);
                 let (poc, mmco5, frame_num) =
@@ -1029,15 +1129,22 @@ impl Decoder {
         };
         let slice_qp_delta = r.read_se()?;
         // sp_for_switch_flag y slice_qs_delta (cláusulas 7.3.3, 7.4.3).
+        let profundidades_sps = sps.profundidades();
+        let qp_bd_sps =
+            qp::QpBdOffset::de_profundidades(profundidades_sps.luma, profundidades_sps.croma);
         let corte_sp = if is_sp || is_si {
             let conmutacion = is_sp && r.read_bit()?;
             let qs = pps.pic_init_qs + r.read_se()?;
             comprobar_formato_sp(sps, pps)?;
+            let qsy = u8::try_from(qs)
+                .ok()
+                .filter(|&q| q <= constantes::QP_MAX)
+                .ok_or(DecodeError::Unsupported("QSY out of range"))?;
+            let qs_prima = qsy
+                .checked_add(qp_bd_sps.luma)
+                .ok_or(DecodeError::Unsupported("QSY out of range"))?;
             Some(sp_mb::CorteSp {
-                qs: u8::try_from(qs)
-                    .ok()
-                    .filter(|&q| q <= constantes::QP_MAX)
-                    .ok_or(DecodeError::Unsupported("QSY out of range"))?,
+                qs: qs_prima,
                 modo: if conmutacion || is_si {
                     crust_h264_common::sp::ModoSp::Conmutacion
                 } else {
@@ -1070,10 +1177,12 @@ impl Decoder {
         // Partición A (cláusula 7.3.2.9.1): slice_id sigue a la cabecera. Sus B y C se reclaman al leer
         // el primer residuo de su categoría.
         let particiones_dp = if self.dp_cola.a_en_curso {
-            particiones::comprobar_particion(cabac, sps.separate_colour_plane)?;
+            particiones::comprobar_particion(cabac)?;
             let slice_id = r.read_ue()?;
+            let plano_dp = sps.separate_colour_plane.then_some(self.plano_color);
             Some(particiones::ParticionesDp::nuevas(
                 slice_id,
+                plano_dp,
                 pps.redundant_pic_cnt_present_flag,
                 core::mem::take(&mut self.dp_cola.bc),
             ))
@@ -1081,12 +1190,7 @@ impl Decoder {
             None
         };
         // QP′Y del corte (ver `qp`): con 8 bits es SliceQPY.
-        let profundidades_sps = sps.profundidades();
-        let slice_qp = qp::qp_prima_de_corte(
-            pps.pic_init_qp,
-            slice_qp_delta,
-            qp::QpBdOffset::de_profundidades(profundidades_sps.luma, profundidades_sps.croma),
-        );
+        let slice_qp = qp::qp_prima_de_corte(pps.pic_init_qp, slice_qp_delta, qp_bd_sps);
 
         // Build the reference list(s) for this slice. P uses RefPicList0 only;
         // B uses RefPicList0 and RefPicList1 (POC-ordered).

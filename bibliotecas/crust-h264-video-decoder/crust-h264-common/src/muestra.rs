@@ -68,7 +68,7 @@ pub trait Muestra: Copy + Default + PartialEq + Eq + Debug + Send + Sync + 'stat
     /// muestra (un `thread_local` por tipo con `std`; en la pila sin él).
     fn con_area_mc<R>(f: impl FnOnce(&mut AreaMc<Self>) -> R) -> R;
 
-    /// Clip1 (ecuaciones 5-7 y 5-8): `v` recortado a [0, [`Muestra::maximo`]].
+    /// Clip1 (ecuaciones 5-7 y 5-8): `v` recortado al rango `0..=`[`Muestra::maximo`].
     #[inline]
     fn recortar(v: i32, bits: Self::Bits) -> Self {
         Self::de_i32(v.clamp(0, Self::maximo(bits)))

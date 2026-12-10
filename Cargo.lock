@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "banco_h264"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "crust-h264-video-decoder",
  "openh264",
@@ -61,11 +61,11 @@ dependencies = [
 
 [[package]]
 name = "crust-h264-common"
-version = "0.2.0"
+version = "0.3.0"
 
 [[package]]
 name = "crust-h264-video-decoder"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "crust-h264-common",
 ]

@@ -1,17 +1,17 @@
 //! Banco de evaluación H.264 (criterios H264-1…5) para Crust H264 Video Decoder.
 //!
 //! Uso:
-//!   banco_h264 decodificar <rusty|rusty-au|openh264> <flujo.264> [salida.yuv]
-//!       `rusty-au` decodifica unidad de acceso a unidad de acceso y ordena con el búfer de
-//!       reordenación acotado de Crust H264 Video Decoder (el mismo archivo, incluido con `#[path]`).
-//!       Decodifica el flujo Annex B y escribe una línea de resultado:
-//!       `RESULTADO <decodificador> <ok|error> fotogramas=N ancho=W alto=H ms=T pico_mb=M huellas=<sha256 de todo>`
-//!       Con `salida.yuv` vuelca los fotogramas (Y,U,V compactos, sin paso) para comparar.
-//!   banco_h264 mutar <entrada> <salida> <semilla> <tipo>
-//!       Genera una mutación determinista del flujo (tipos: bytes, truncar, duplicar, cabecera).
-//!   banco_h264 comparar <a.yuv> <b.yuv> <ancho> <alto>
-//!       Compara dos volcados fotograma a fotograma:
-//!       `COMPARACION fotogramas_a=N fotogramas_b=M iguales=K primera_diferencia=I|ninguna`
+//! - `banco_h264 decodificar <rusty|rusty-au|openh264> <flujo.264> [salida.yuv]`
+//!   `rusty-au` decodifica unidad de acceso a unidad de acceso y ordena con el búfer de
+//!   reordenación acotado de Crust H264 Video Decoder.
+//!   Decodifica el flujo Annex B y escribe una línea de resultado:
+//!   `RESULTADO <decodificador> <ok|error> fotogramas=N ancho=W alto=H ms=T pico_mb=M huellas=<sha256 de todo>`
+//!   Con `salida.yuv` vuelca los fotogramas (Y,U,V compactos, sin paso) para comparar.
+//! - `banco_h264 mutar <entrada> <salida> <semilla> <tipo>`
+//!   Genera una mutación determinista del flujo (tipos: bytes, truncar, duplicar, cabecera).
+//! - `banco_h264 comparar <a.yuv> <b.yuv> <ancho> <alto>`
+//!   Compara dos volcados fotograma a fotograma:
+//!   `COMPARACION fotogramas_a=N fotogramas_b=M iguales=K primera_diferencia=I|ninguna`
 
 use sha2::{Digest, Sha256};
 

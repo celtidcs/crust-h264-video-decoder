@@ -14,6 +14,14 @@ Manual de uso
 
 El documento manual-de-uso.md es una guía práctica. Enseña a usar el banco banco_h264 desde la consola para decodificar, guardar y comparar vídeos; a usar la biblioteca desde un programa en Rust, tanto con un vídeo completo como paquete a paquete; y a pasar la batería de conformidad de la UIT-T, la red de regresión y el fuzzing.
 
+Guía de integración
+
+El documento guia-de-integracion.md explica cómo conectar la biblioteca crust-h264-video-decoder en cualquier proyecto en Rust: declaración de la dependencia, uso de decodificación paralela y monohilo, recorrido completo unidad a unidad con vaciar, otra_salida, terminar_flujo y OrdenPresentacionH264, gestión de errores, interpretación de DecodedFrame y conversión desde contenedores MP4 o MKV a Annex B.
+
+Problemas frecuentes
+
+El documento problemas-frecuentes.md recoge los síntomas habituales al integrar la biblioteca (errores Truncated, MissingParameterSet, Unsupported e Inconsistent, imágenes perdidas o desordenadas, formatos de color y GBR, campos sin pareja y errores de compilación) junto con su causa y su solución.
+
 Historial de cambios
 
 El documento historial-de-cambios.md cuenta la evolución del proyecto versión a versión, desde los primeros arreglos sobre el código original hasta la versión actual, con lo que cambia en la salida y en la forma de usar la biblioteca.

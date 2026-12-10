@@ -44,5 +44,5 @@ test = true
 members = ["crust-h264-common"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 authors = ["celtidcs <261796974+celtidcs@users.noreply.github.com>"]

@@ -2157,19 +2157,34 @@ pub fn filter_frame_rows_pre<M: Muestra>(
     profundidades: Profundidades<M>,
     alto_croma: AltoCromaMb,
 ) -> Result<(), FueraDeRango> {
-    filter_frame_rows_impl::<M, true>(
-        y,
-        u,
-        v,
-        mb_w,
-        mb_h,
-        rows,
-        mb_qp,
-        chroma_qp_offsets,
-        info,
-        profundidades,
-        alto_croma,
-    )
+    match alto_croma {
+        AltoCromaMb::Ocho => filter_frame_rows_impl::<M, true, { crate::predict::ALTO_CROMA_420 }>(
+            y,
+            u,
+            v,
+            mb_w,
+            mb_h,
+            rows,
+            mb_qp,
+            chroma_qp_offsets,
+            info,
+            profundidades,
+        ),
+        AltoCromaMb::Dieciseis => {
+            filter_frame_rows_impl::<M, true, { crate::predict::ALTO_CROMA_422 }>(
+                y,
+                u,
+                v,
+                mb_w,
+                mb_h,
+                rows,
+                mb_qp,
+                chroma_qp_offsets,
+                info,
+                profundidades,
+            )
+        }
+    }
 }
 
 /// Altura de la croma de un macrobloque (`MbHeightC`, tabla 6-1), que fija los bordes de croma del
@@ -2229,7 +2244,7 @@ pub fn filter_frame_rows(
     chroma_qp_offsets: DesplazamientosQpCroma,
     info: &BlockInfo,
 ) -> Result<(), FueraDeRango> {
-    filter_frame_rows_impl::<u8, false>(
+    filter_frame_rows_impl::<u8, false, { crate::predict::ALTO_CROMA_420 }>(
         y,
         u,
         v,
@@ -2240,7 +2255,6 @@ pub fn filter_frame_rows(
         chroma_qp_offsets,
         info,
         Profundidades::OCHO,
-        AltoCromaMb::Ocho,
     )
 }
 
